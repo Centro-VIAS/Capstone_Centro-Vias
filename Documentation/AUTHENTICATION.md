@@ -58,12 +58,11 @@ Redeploy after changing bindings or secrets. Preview and Production bindings/sec
 
 ## Public comment moderation setup
 
-The public comment form requires a Cloudflare D1 database:
+The public comment form uses the Cloudflare D1 database `centroviasdb`:
 
-1. Create a D1 database, for example `centro-vias-comments`.
-2. In the Pages project under **Settings > Bindings**, add a D1 database binding named `COMMENTS_DB` for each environment you deploy (Production and Preview) and select the corresponding database.
-3. Before deploying, open each D1 database's SQL console and apply `Backend/migrations/0001_create_reviews.sql`.
-4. Deploy the site and Pages Functions.
+1. In the Pages project under **Settings > Bindings**, add a D1 database binding named `DB` for each environment you deploy (Production and Preview), and select `centroviasdb` (ID `6983edc0-d9a0-4362-ae1e-87a18c3e8048`).
+2. The database already has the `comments` table. To retain per-IP submission limits, run the `CREATE TABLE comment_submissions` and `CREATE INDEX idx_comment_submissions_submitter_created` statements from `Backend/migrations/0002_create_comments.sql` in the D1 console. Do not apply the legacy reviews migration.
+3. Deploy the site and Pages Functions.
 
 Comments remain pending until an authenticated administrator approves or rejects
 them on the admin dashboard. Only approved comments are shown publicly. Every

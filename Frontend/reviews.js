@@ -4,6 +4,13 @@ const emptyReviewsMessage = document.getElementById('reviews-empty-message');
 const reviewForm = document.getElementById('review-form');
 const reviewStatus = document.getElementById('review-form-status');
 const reviewSubmit = document.getElementById('review-submit');
+const pageSlug =
+  window.location.pathname
+    .replace(/\/index\.html$/i, '')
+    .replace(/\.html$/i, '')
+    .split('/')
+    .filter(Boolean)
+    .join('/') || 'home';
 
 function createApprovedReview(review) {
   const article = document.createElement('article');
@@ -36,9 +43,12 @@ function createApprovedReview(review) {
 
 async function loadApprovedReviews() {
   try {
-    const response = await fetch('/api/reviews', {
-      credentials: 'same-origin',
-    });
+    const response = await fetch(
+      `/api/reviews?pageSlug=${encodeURIComponent(pageSlug)}`,
+      {
+        credentials: 'same-origin',
+      },
+    );
     const result = await response.json();
     if (!response.ok || !Array.isArray(result.reviews)) {
       throw new Error(result.error || 'No se pudieron cargar los comentarios.');
@@ -70,6 +80,7 @@ reviewForm.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       body: JSON.stringify({
+        pageSlug,
         authorName: reviewForm.elements.authorName.value,
         message: reviewForm.elements.message.value,
       }),

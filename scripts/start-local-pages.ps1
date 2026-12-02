@@ -63,9 +63,9 @@ $wranglerConfig = @(
   "ADMIN_PASSWORD_HASH = `"$escapedPasswordHash`"",
   '',
   '[[d1_databases]]',
-  'binding = "COMMENTS_DB"',
-  'database_name = "centro-vias-comments"',
-  'database_id = "00000000-0000-0000-0000-000000000001"',
+  'binding = "DB"',
+  'database_name = "centroviasdb"',
+  'database_id = "6983edc0-d9a0-4362-ae1e-87a18c3e8048"',
   'migrations_dir = "../Backend/migrations"'
 )
 Set-Content -Path $frontendWranglerPath -Value $wranglerConfig -Encoding ASCII
@@ -76,7 +76,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $migrationArguments = @(
-  'd1', 'migrations', 'apply', 'centro-vias-comments',
+  'd1', 'migrations', 'apply', 'centroviasdb',
   '--local',
   '--force',
   '--persist-to', $localStatePath,
@@ -93,7 +93,7 @@ $wranglerArguments = @(
   '--port', '8788',
   '--persist-to', $localStatePath,
   '--kv', 'SESSION_KV',
-  '--d1', 'COMMENTS_DB=00000000-0000-0000-0000-000000000001',
+  '--d1', 'DB=6983edc0-d9a0-4362-ae1e-87a18c3e8048',
   '--binding', "ADMIN_EMAIL=$AdminEmail",
   '--binding', "ADMIN_PASSWORD_HASH=$AdminPasswordHash"
 )

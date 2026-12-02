@@ -1,29 +1,33 @@
 import { getValidSession, json } from '../../_lib/auth.js';
 
 export async function onRequestGet({ env }) {
-  if (!env.COMMENTS_DB) {
-    console.error('Admin reviews API is missing the COMMENTS_DB binding.');
+  if (!env.DB) {
+    console.error('Admin comments API is missing the DB binding.');
     return json({ error: 'La cola de comentarios no está disponible.' }, 503);
   }
 
   try {
-    const result = await env.COMMENTS_DB.prepare(
-      `SELECT id, author_name AS authorName, message, submitted_at AS submittedAt
-       FROM reviews
+    const result = await env.DB.prepare(
+      `SELECT
+         id,
+         author_name AS authorName,
+         content AS message,
+         CAST(strftime('%s', created_at) AS INTEGER) * 1000 AS submittedAt
+       FROM comments
        WHERE status = 'pending'
-       ORDER BY submitted_at ASC
+       ORDER BY created_at ASC
        LIMIT 100`,
     ).all();
     return json({ reviews: result.results || [] });
   } catch (error) {
-    console.error('Failed to load pending reviews:', error);
+    console.error('Failed to load pending comments:', error);
     return json({ error: 'No se pudieron cargar los comentarios pendientes.' }, 500);
   }
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.COMMENTS_DB) {
-    console.error('Admin reviews API is missing the COMMENTS_DB binding.');
+  if (!env.DB) {
+    console.error('Admin comments API is missing the DB binding.');
     return json({ error: 'La cola de comentarios no está disponible.' }, 503);
   }
 
@@ -40,20 +44,20 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (
-    typeof body?.id !== 'string' ||
-    !/^[0-9a-f-]{36}$/i.test(body.id) ||
+    !Number.isSafeInteger(body?.id) ||
+    body.id < 1 ||
     !['approved', 'rejected'].includes(body.status)
   ) {
     return json({ error: 'La decisión de moderación no es válida.' }, 400);
   }
 
   try {
-    const result = await env.COMMENTS_DB.prepare(
-      `UPDATE reviews
-       SET status = ?, reviewed_at = ?, reviewed_by = ?
+    const result = await env.DB.prepare(
+      `UPDATE comments
+       SET status = ?
        WHERE id = ? AND status = 'pending'`,
     )
-      .bind(body.status, Date.now(), session.email, body.id)
+      .bind(body.status, body.id)
       .run();
 
     if (result.meta.changes !== 1) {
@@ -65,7 +69,7 @@ export async function onRequestPost({ request, env }) {
 
     return json({ ok: true, status: body.status });
   } catch (error) {
-    console.error('Failed to moderate review:', error);
+    console.error('Failed to moderate comment:', error);
     return json({ error: 'No se pudo guardar la decisión.' }, 500);
   }
 }

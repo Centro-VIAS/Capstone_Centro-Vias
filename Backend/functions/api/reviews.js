@@ -1,15 +1,24 @@
-import { getClientIp, json } from '../_lib/auth.js';
+import { json } from '../_lib/auth.js';
 
 const MAX_NAME_LENGTH = 80;
 const MAX_MESSAGE_LENGTH = 2000;
+const MAX_PAGE_SLUG_LENGTH = 120;
 const MAX_MESSAGES_PER_DAY = 5;
-const DAY_MS = 24 * 60 * 60 * 1000;
-const COOLDOWN_MS = 5 * 60 * 1000;
+const DAY_SECONDS = 24 * 60 * 60;
+const COOLDOWN_SECONDS = 5 * 60;
 
 function hasCommentsDatabase(env) {
-  if (env.COMMENTS_DB) return true;
-  console.error('Public reviews API is missing the COMMENTS_DB binding.');
+  if (env.DB) return true;
+  console.error('Public comments API is missing the DB binding.');
   return false;
+}
+
+function isValidPageSlug(pageSlug) {
+  return (
+    typeof pageSlug === 'string' &&
+    pageSlug.length <= MAX_PAGE_SLUG_LENGTH &&
+    /^[a-z0-9][a-z0-9/_-]*$/i.test(pageSlug)
+  );
 }
 
 async function hashSubmitter(ip, secret) {
@@ -30,22 +39,33 @@ async function hashSubmitter(ip, secret) {
   ).join('');
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   if (!hasCommentsDatabase(env)) {
     return json({ error: 'Los comentarios no están disponibles ahora.' }, 503);
   }
 
+  const pageSlug = new URL(request.url).searchParams.get('pageSlug') || 'home';
+  if (!isValidPageSlug(pageSlug)) {
+    return json({ error: 'La página solicitada no es válida.' }, 400);
+  }
+
   try {
-    const result = await env.COMMENTS_DB.prepare(
-      `SELECT id, author_name AS authorName, message, submitted_at AS submittedAt
-       FROM reviews
-       WHERE status = 'approved'
-       ORDER BY submitted_at DESC
+    const result = await env.DB.prepare(
+      `SELECT
+         id,
+         author_name AS authorName,
+         content AS message,
+         CAST(strftime('%s', created_at) AS INTEGER) * 1000 AS submittedAt
+       FROM comments
+       WHERE page_slug = ? AND status = 'approved'
+       ORDER BY created_at DESC
        LIMIT 50`,
-    ).all();
+    )
+      .bind(pageSlug)
+      .all();
     return json({ reviews: result.results || [] });
   } catch (error) {
-    console.error('Failed to load approved reviews:', error);
+    console.error('Failed to load approved comments:', error);
     return json({ error: 'No se pudieron cargar los comentarios.' }, 500);
   }
 }
@@ -56,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.ADMIN_PASSWORD_HASH) {
-    console.error('Public reviews API is missing the ADMIN_PASSWORD_HASH secret.');
+    console.error('Public comments API is missing the ADMIN_PASSWORD_HASH secret.');
     return json({ error: 'No se pudo procesar el comentario ahora.' }, 503);
   }
 
@@ -79,23 +99,27 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Escribe tu nombre y un comentario.' }, 400);
   }
 
+  const pageSlug = body.pageSlug || 'home';
   const authorName = body.authorName.trim();
   const message = body.message.trim();
   if (
+    !isValidPageSlug(pageSlug) ||
     authorName.length < 1 ||
     authorName.length > MAX_NAME_LENGTH ||
     message.length < 1 ||
     message.length > MAX_MESSAGE_LENGTH
   ) {
     return json(
-      { error: 'Revisa el nombre y el comentario; exceden el largo permitido.' },
+      { error: 'Revisa la página, el nombre y el comentario.' },
       400,
     );
   }
 
-  const ip = getClientIp(request);
-  if (ip === 'unknown') {
-    console.error('Public reviews API could not determine the submitter IP.');
+  const ip =
+    request.headers.get('cf-connecting-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (!ip) {
+    console.error('Public comments API could not determine the submitter IP.');
     return json({ error: 'No se pudo identificar tu conexión.' }, 503);
   }
 
@@ -103,65 +127,83 @@ export async function onRequestPost({ request, env }) {
   try {
     submitterKey = await hashSubmitter(ip, env.ADMIN_PASSWORD_HASH);
   } catch (error) {
-    console.error('Failed to derive the review submitter key:', error);
+    console.error('Failed to derive the comment submitter key:', error);
     return json({ error: 'No se pudo procesar el comentario ahora.' }, 500);
   }
 
-  const now = Date.now();
-  const id = crypto.randomUUID();
-
+  const nowSeconds = Math.floor(Date.now() / 1000);
   try {
-    const insertion = await env.COMMENTS_DB.prepare(
-      `INSERT INTO reviews (
-         id, author_name, message, submitter_key, submitted_at, status
-       )
-       SELECT ?, ?, ?, ?, ?, 'pending'
-       WHERE (
-         SELECT COUNT(*)
-         FROM reviews
-         WHERE submitter_key = ? AND submitted_at > ?
-       ) < ?
-       AND (
-         SELECT COALESCE(MAX(submitted_at), 0)
-         FROM reviews
-         WHERE submitter_key = ?
-       ) <= ?
-       RETURNING id`,
-    )
-      .bind(
-        id,
+    const [, insertion] = await env.DB.batch([
+      env.DB.prepare(
+        `DELETE FROM comment_submissions
+         WHERE CAST(strftime('%s', created_at) AS INTEGER) <= ?`,
+      ).bind(nowSeconds - DAY_SECONDS),
+      env.DB.prepare(
+        `INSERT INTO comments (page_slug, author_name, content)
+         SELECT ?, ?, ?
+         WHERE (
+           SELECT COUNT(*)
+           FROM comment_submissions
+           WHERE submitter_key = ?
+             AND CAST(strftime('%s', created_at) AS INTEGER) > ?
+         ) < ?
+         AND (
+           SELECT COALESCE(
+             MAX(CAST(strftime('%s', created_at) AS INTEGER)),
+             0
+           )
+           FROM comment_submissions
+           WHERE submitter_key = ?
+         ) <= ?`,
+      ).bind(
+        pageSlug,
         authorName,
         message,
         submitterKey,
-        now,
-        submitterKey,
-        now - DAY_MS,
+        nowSeconds - DAY_SECONDS,
         MAX_MESSAGES_PER_DAY,
         submitterKey,
-        now - COOLDOWN_MS,
-      )
-      .run();
+        nowSeconds - COOLDOWN_SECONDS,
+      ),
+      env.DB.prepare(
+        `INSERT INTO comment_submissions (submitter_key)
+         SELECT ? WHERE changes() = 1`,
+      ).bind(submitterKey),
+    ]);
 
     if (insertion.meta.changes === 1) {
       return json({ ok: true, status: 'pending' }, 201);
     }
 
-    const limits = await env.COMMENTS_DB.prepare(
+    const limits = await env.DB.prepare(
       `SELECT
-         MAX(submitted_at) AS last_submitted_at,
-         SUM(CASE WHEN submitted_at > ? THEN 1 ELSE 0 END) AS recent_count,
-         MIN(CASE WHEN submitted_at > ? THEN submitted_at END) AS oldest_recent_at
-       FROM reviews
+         MAX(CAST(strftime('%s', created_at) AS INTEGER)) AS last_submitted_at,
+         SUM(
+           CASE
+             WHEN CAST(strftime('%s', created_at) AS INTEGER) > ? THEN 1
+             ELSE 0
+           END
+         ) AS recent_count,
+         MIN(
+           CASE
+             WHEN CAST(strftime('%s', created_at) AS INTEGER) > ?
+             THEN CAST(strftime('%s', created_at) AS INTEGER)
+           END
+         ) AS oldest_recent_at
+       FROM comment_submissions
        WHERE submitter_key = ?`,
     )
-      .bind(now - DAY_MS, now - DAY_MS, submitterKey)
+      .bind(
+        nowSeconds - DAY_SECONDS,
+        nowSeconds - DAY_SECONDS,
+        submitterKey,
+      )
       .first();
 
     const lastSubmittedAt = Number(limits?.last_submitted_at) || 0;
-    if (lastSubmittedAt > now - COOLDOWN_MS) {
-      const retryAfterSeconds = Math.ceil(
-        (lastSubmittedAt + COOLDOWN_MS - now) / 1000,
-      );
+    if (lastSubmittedAt > nowSeconds - COOLDOWN_SECONDS) {
+      const retryAfterSeconds =
+        lastSubmittedAt + COOLDOWN_SECONDS - nowSeconds;
       return json(
         {
           error: `Espera ${retryAfterSeconds} segundos antes de enviar otro comentario.`,
@@ -174,10 +216,10 @@ export async function onRequestPost({ request, env }) {
     }
 
     if (Number(limits?.recent_count) >= MAX_MESSAGES_PER_DAY) {
-      const oldestRecentAt = Number(limits.oldest_recent_at) || now;
+      const oldestRecentAt = Number(limits.oldest_recent_at) || nowSeconds;
       const retryAfterSeconds = Math.max(
         1,
-        Math.ceil((oldestRecentAt + DAY_MS - now) / 1000),
+        oldestRecentAt + DAY_SECONDS - nowSeconds,
       );
       return json(
         {
@@ -190,10 +232,10 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    console.error('Review submission was not inserted and no limit was reached.');
+    console.error('Comment submission was not inserted and no limit was reached.');
     return json({ error: 'No se pudo enviar el comentario.' }, 500);
   } catch (error) {
-    console.error('Failed to submit review:', error);
+    console.error('Failed to submit comment:', error);
     return json({ error: 'No se pudo enviar el comentario ahora.' }, 500);
   }
 }
