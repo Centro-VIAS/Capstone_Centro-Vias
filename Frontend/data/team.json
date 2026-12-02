@@ -71,6 +71,15 @@
       "foto": "",
       "alt": "",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-voluntario-1796172308072",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "voluntario"
     }
   ]
 }
