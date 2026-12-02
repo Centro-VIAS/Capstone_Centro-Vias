@@ -89,6 +89,10 @@ when at least one valid option has been saved; its button opens a choice dialog.
 The volunteer application link is configured separately in the same contact
 editor, and its button stays hidden until a link is saved.
 
+For the location map, update the address field to move the embedded map and use
+the regular Google Maps link field for the link that opens Maps. Admins do not
+need to create or copy an embed-specific URL.
+
 Image uploads and team profiles remain on the existing GitHub-backed workflow.
 They are still edited from their public pages while signed in and follow the
 project's existing Pages deployment behavior.

@@ -82,6 +82,17 @@ async function applySiteContent() {
         element.setAttribute('src', value);
       }
     });
+
+    document.querySelectorAll('[data-site-content-map]').forEach((element) => {
+      const address = content['shared.address'];
+      if (typeof address === 'string' && address.trim()) {
+        const embedUrl = new URL('https://maps.google.com/maps');
+        embedUrl.searchParams.set('q', address.trim());
+        embedUrl.searchParams.set('output', 'embed');
+        element.setAttribute('src', embedUrl.toString());
+      }
+    });
+
     return content;
   } catch (error) {
     console.error('Could not apply saved site content:', error);

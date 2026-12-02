@@ -171,10 +171,37 @@ nav a.on {
 }
 
 .site-content-group {
+  --section-accent: var(--g);
   margin: 12px 0;
   border: 1px solid var(--ln);
+  border-left: 5px solid var(--section-accent);
   border-radius: 12px;
   background: #fff;
+  overflow: hidden;
+}
+
+.site-content-group-shared {
+  --section-accent: var(--c);
+}
+
+.site-content-group-home {
+  --section-accent: var(--g);
+}
+
+.site-content-group-team {
+  --section-accent: var(--b);
+}
+
+.site-content-group-activities {
+  --section-accent: var(--o);
+}
+
+.site-content-group-donations {
+  --section-accent: var(--y);
+}
+
+.site-content-group-contact {
+  --section-accent: var(--gd);
 }
 
 .site-content-group summary {
@@ -182,6 +209,49 @@ nav a.on {
   color: var(--gd);
   font-weight: 700;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-content-group summary > span:first-child {
+  flex: 1;
+}
+
+.site-content-group summary::after {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--section-accent);
+  border-bottom: 2px solid var(--section-accent);
+  content: "";
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.site-content-group[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.site-content-group summary:hover {
+  background: var(--bg);
+}
+
+.site-content-group-count {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--section-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.site-content-group-description {
+  margin: 0 16px 14px;
+  color: var(--mut);
+  font-size: 14px;
 }
 
 .site-content-fields {

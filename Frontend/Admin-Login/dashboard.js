@@ -21,6 +21,15 @@ const contentGroupLabels = {
   donations: 'Página de donaciones',
   contact: 'Página de contacto y admisiones',
 };
+const contentGroupDescriptions = {
+  shared: 'Estos datos pueden aparecer en varias páginas del sitio.',
+  home: 'Estos campos solo editan el contenido de la página de inicio.',
+  team: 'Estos campos solo editan el contenido de la página del equipo.',
+  activities: 'Estos campos solo editan el contenido de la página de actividades.',
+  donations: 'Estos campos solo editan el contenido de la página de donaciones.',
+  contact:
+    'Estos campos solo editan el contenido de la página de contacto y admisiones.',
+};
 const MAX_APPLICATION_OPTIONS = 20;
 const LEGACY_APPLICATION_DESCRIPTION =
   'Una oración sobre lo que pide el formulario, para que las familias sepan qué preparar.';
@@ -247,12 +256,22 @@ function renderContentFields(content) {
 
   for (const [group, fields] of groups) {
     const details = document.createElement('details');
-    details.className = 'site-content-group';
+    details.className = `site-content-group site-content-group-${group}`;
     details.open = group === 'shared';
 
     const heading = document.createElement('summary');
-    heading.textContent = contentGroupLabels[group];
+    const headingLabel = document.createElement('span');
+    headingLabel.textContent = contentGroupLabels[group];
+    const fieldCount = document.createElement('span');
+    fieldCount.className = 'site-content-group-count';
+    fieldCount.textContent = `${fields.length} campos`;
+    heading.append(headingLabel, fieldCount);
     details.appendChild(heading);
+
+    const description = document.createElement('p');
+    description.className = 'site-content-group-description';
+    description.textContent = contentGroupDescriptions[group];
+    details.appendChild(description);
 
     const fieldGrid = document.createElement('div');
     fieldGrid.className = 'site-content-fields';

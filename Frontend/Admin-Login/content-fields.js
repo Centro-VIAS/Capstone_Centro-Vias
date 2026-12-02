@@ -1,10 +1,9 @@
 window.SITE_CONTENT_FIELDS = [
-  { group: 'shared', label: 'Dirección', key: 'shared.address', type: 'text', value: '91 Calle Sol, esquina Molina, Ponce, Puerto Rico 00730' },
+  { group: 'shared', label: 'Dirección (actualiza el mapa incrustado)', key: 'shared.address', type: 'text', value: '91 Calle Sol, esquina Molina, Ponce, Puerto Rico 00730' },
   { group: 'shared', label: 'Correo electrónico', key: 'shared.email', type: 'email', value: 'administracion@centrovias.com' },
   { group: 'shared', label: 'Teléfono', key: 'shared.phone', type: 'tel', value: '939-295-0020' },
   { group: 'shared', label: 'Horario de oficina', key: 'shared.officeHours', type: 'text', value: '9:00 a. m. a 4:00 p. m.' },
-  { group: 'shared', label: 'Enlace de Google Maps', key: 'shared.mapUrl', type: 'url', value: 'https://maps.app.goo.gl/xgUB8rw3Y96zvmx38' },
-  { group: 'shared', label: 'Mapa incrustado (URL)', key: 'shared.mapEmbedUrl', type: 'url', value: 'https://maps.google.com/maps?q=18.0306133%2C-66.6116916&z=15&output=embed' },
+  { group: 'shared', label: 'Enlace de Google Maps (para abrir la ubicación)', key: 'shared.mapUrl', type: 'url', value: 'https://maps.app.goo.gl/xgUB8rw3Y96zvmx38' },
   { group: 'shared', label: 'Facebook', key: 'shared.facebookUrl', type: 'url', value: 'https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr' },
   { group: 'shared', label: 'Instagram', key: 'shared.instagramUrl', type: 'url', value: 'https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw' },
 
