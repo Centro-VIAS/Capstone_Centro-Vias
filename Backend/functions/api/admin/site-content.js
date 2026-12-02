@@ -1,10 +1,44 @@
 import { getValidSession, json } from '../../_lib/auth.js';
 
 const MAX_CONTENT_FIELDS = 150;
-const MAX_CONTENT_LENGTH = 4000;
+const MAX_CONTENT_LENGTH = 32_768;
 const MAX_REQUEST_LENGTH = 65_536;
+const MAX_APPLICATION_OPTIONS = 20;
 const CONTENT_KEY_PATTERN =
   /^(shared|home|team|activities|donations|contact)\.[a-zA-Z0-9._-]{1,100}$/;
+
+function isValidApplicationOptions(value) {
+  let options;
+  try {
+    options = JSON.parse(value);
+  } catch (_error) {
+    return false;
+  }
+
+  return (
+    Array.isArray(options) &&
+    options.length <= MAX_APPLICATION_OPTIONS &&
+    options.every((option) => {
+      if (
+        !option ||
+        typeof option.label !== 'string' ||
+        option.label.trim().length < 1 ||
+        option.label.trim().length > 120 ||
+        typeof option.url !== 'string' ||
+        option.url.length > 1000
+      ) {
+        return false;
+      }
+
+      try {
+        const url = new URL(option.url);
+        return url.protocol === 'https:' || url.protocol === 'http:';
+      } catch (_error) {
+        return false;
+      }
+    })
+  );
+}
 
 async function hasAdminAccess(request, env) {
   return Boolean(await getValidSession(request, env));
@@ -65,7 +99,9 @@ export async function onRequestPost({ request, env }) {
       ([key, value]) =>
         !CONTENT_KEY_PATTERN.test(key) ||
         typeof value !== 'string' ||
-        value.length > MAX_CONTENT_LENGTH,
+        value.length > MAX_CONTENT_LENGTH ||
+        (key === 'contact.applicationOptions' &&
+          !isValidApplicationOptions(value)),
     )
   ) {
     return json({ error: 'Los campos de contenido no son válidos.' }, 400);

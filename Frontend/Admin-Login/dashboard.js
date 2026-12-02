@@ -21,6 +21,110 @@ const contentGroupLabels = {
   donations: 'Página de donaciones',
   contact: 'Página de contacto y admisiones',
 };
+const MAX_APPLICATION_OPTIONS = 20;
+const LEGACY_APPLICATION_DESCRIPTION =
+  'Una oración sobre lo que pide el formulario, para que las familias sepan qué preparar.';
+
+function createApplicationOptionsEditor(field, currentValue) {
+  const editor = document.createElement('div');
+  editor.className = 'site-content-field site-content-field-wide';
+
+  const heading = document.createElement('strong');
+  heading.textContent = field.label;
+  const help = document.createElement('span');
+  help.className = 'mut';
+  help.textContent =
+    'Añade categorías o rangos de edad. El público solo verá esta sección cuando haya al menos una opción completa guardada.';
+
+  const list = document.createElement('div');
+  list.className = 'application-option-editor-list';
+  const serialized = document.createElement('input');
+  serialized.type = 'hidden';
+  serialized.name = field.key;
+  serialized.value = '[]';
+
+  const addButton = document.createElement('button');
+  addButton.className = 'btn o';
+  addButton.type = 'button';
+  addButton.textContent = 'Añadir opción';
+
+  let options = [];
+  try {
+    const parsed = JSON.parse(currentValue || '[]');
+    if (Array.isArray(parsed)) {
+      options = parsed
+        .filter(
+          (option) =>
+            option &&
+            typeof option.label === 'string' &&
+            typeof option.url === 'string',
+        )
+        .slice(0, MAX_APPLICATION_OPTIONS);
+    }
+  } catch (error) {
+    console.error('Could not parse saved application form options:', error);
+  }
+
+  function updateSerializedValue() {
+    serialized.value = JSON.stringify(
+      Array.from(list.querySelectorAll('.application-option-editor-row')).map(
+        (row) => ({
+          label: row.querySelector('[data-option-label]').value.trim(),
+          url: row.querySelector('[data-option-url]').value.trim(),
+        }),
+      ),
+    );
+    addButton.disabled = list.children.length >= MAX_APPLICATION_OPTIONS;
+  }
+
+  function addOption(option = {}) {
+    const row = document.createElement('div');
+    row.className = 'application-option-editor-row';
+
+    const label = document.createElement('label');
+    label.textContent = 'Etiqueta (por ejemplo, rango de edad)';
+    const labelInput = document.createElement('input');
+    labelInput.type = 'text';
+    labelInput.maxLength = 120;
+    labelInput.required = true;
+    labelInput.placeholder = 'Ej.: 21 a 35 años';
+    labelInput.value = option.label || '';
+    labelInput.dataset.optionLabel = 'true';
+    label.appendChild(labelInput);
+
+    const url = document.createElement('label');
+    url.textContent = 'Enlace del formulario';
+    const urlInput = document.createElement('input');
+    urlInput.type = 'url';
+    urlInput.maxLength = 1000;
+    urlInput.required = true;
+    urlInput.placeholder = 'https://...';
+    urlInput.value = option.url || '';
+    urlInput.dataset.optionUrl = 'true';
+    url.appendChild(urlInput);
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'btn o';
+    removeButton.textContent = 'Eliminar';
+    removeButton.setAttribute('aria-label', 'Eliminar esta opción');
+    removeButton.addEventListener('click', () => {
+      row.remove();
+      updateSerializedValue();
+    });
+
+    labelInput.addEventListener('input', updateSerializedValue);
+    urlInput.addEventListener('input', updateSerializedValue);
+    row.append(label, url, removeButton);
+    list.appendChild(row);
+    updateSerializedValue();
+  }
+
+  options.forEach(addOption);
+  addButton.addEventListener('click', () => addOption());
+  editor.append(heading, help, list, addButton, serialized);
+  return editor;
+}
 
 function createPendingReview(review) {
   const article = document.createElement('article');
@@ -153,6 +257,19 @@ function renderContentFields(content) {
     const fieldGrid = document.createElement('div');
     fieldGrid.className = 'site-content-fields';
     for (const field of fields) {
+      if (field.type === 'application-options') {
+        const optionsEditor = createApplicationOptionsEditor(
+          field,
+          content[field.key] ?? field.value,
+        );
+        const serialized = optionsEditor.querySelector(
+          'input[type="hidden"]',
+        );
+        originalSiteContent[field.key] = serialized.value;
+        fieldGrid.appendChild(optionsEditor);
+        continue;
+      }
+
       const label = document.createElement('label');
       label.className = 'site-content-field';
       label.textContent = field.label;
@@ -164,7 +281,12 @@ function renderContentFields(content) {
       if (input instanceof HTMLInputElement) input.type = field.type;
       input.name = field.key;
       input.maxLength = 4000;
-      input.value = content[field.key] ?? field.value;
+      const savedValue = content[field.key];
+      input.value =
+        field.key === 'contact.applicationDescription' &&
+        savedValue === LEGACY_APPLICATION_DESCRIPTION
+          ? field.value
+          : savedValue ?? field.value;
       originalSiteContent[field.key] = input.value;
       label.appendChild(input);
       fieldGrid.appendChild(label);

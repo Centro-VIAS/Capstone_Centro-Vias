@@ -151,14 +151,20 @@
                 </ul>
               </div>
 
-              <div class="formcard g">
+              <div class="formcard g" id="application-form-card" hidden>
                 <h3>Formulario del participante y su encargado</h3>
-                <p data-site-content="contact.applicationDescription">Una oración sobre lo que pide el formulario, para que las familias sepan qué preparar.</p>
-                <a class="btn" href="#" data-formulario="solicitud" data-site-content-href="contact.applicationUrl" data-site-content-hide-empty><span data-site-content="contact.applicationButtonLabel">Abrir el formulario de solicitud</span><span class="sr" data-nueva></span></a>
-                <p class="alt">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
-                  <span>¿Prefieres hablar primero? Llama al <a href="tel:+19392950020" data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a>.</span>
-                </p>
+                <p data-site-content="contact.applicationDescription"></p>
+                <button class="btn" type="button" id="application-options-open" aria-haspopup="dialog" aria-controls="application-options-dialog">
+                  <span data-site-content="contact.applicationButtonLabel">Abrir el formulario de solicitud</span>
+                </button>
+                <dialog class="application-options-dialog" id="application-options-dialog" aria-labelledby="application-options-title">
+                  <div class="application-options-dialog-heading">
+                    <h2 id="application-options-title">Selecciona una opción</h2>
+                    <button class="btn o" type="button" id="application-options-close">Cerrar</button>
+                  </div>
+                  <p>Elige el formulario que corresponde:</p>
+                  <div class="application-options-list" id="application-options-list"></div>
+                </dialog>
               </div>
 
               <div>
@@ -195,7 +201,7 @@
               <div class="formcard b">
                 <h3>Formulario de interés para voluntarios</h3>
                 <p data-site-content="contact.volunteerFormDescription">[Una oración sobre lo que pide el formulario y cómo el Centro da seguimiento.]</p>
-                <a class="btn" href="#" data-formulario="voluntariado" data-site-content-href="contact.volunteerFormUrl" data-site-content-hide-empty><span data-site-content="contact.volunteerFormButtonLabel">Abrir el formulario de voluntariado</span><span class="sr" data-nueva></span></a>
+                <a class="btn" hidden data-site-content-href="contact.volunteerFormUrl" data-site-content-hide-empty><span data-site-content="contact.volunteerFormButtonLabel">Abrir el formulario de voluntariado</span></a>
                 <p class="alt">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
                   <span>¿Tienes preguntas? Escribe a <a href="mailto:administracion@centrovias.com" data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a>.</span>
@@ -315,8 +321,8 @@
         <div class="fb">© Centro VIAS</div>
       </div>
     </footer>
+    <script src="../site-content.js"></script>
     <script src="Contact-Admissions-Page.js"></script>
-  <script src="../site-content.js"></script>
   <script src="../photo-loader.js"></script>
   </body>
 </html>

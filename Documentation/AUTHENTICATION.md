@@ -83,6 +83,12 @@ text and link edits do not require a Git commit or site redeploy. The D1 binding
 must be named `DB`, and the `site_content` table from migration `0003` must
 exist in each environment.
 
+For the participant application, admins can add up to 20 labeled form links
+(for example, age ranges). The public page shows the application section only
+when at least one valid option has been saved; its button opens a choice dialog.
+The volunteer application link is configured separately in the same contact
+editor, and its button stays hidden until a link is saved.
+
 Image uploads and team profiles remain on the existing GitHub-backed workflow.
 They are still edited from their public pages while signed in and follow the
 project's existing Pages deployment behavior.

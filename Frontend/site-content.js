@@ -23,7 +23,13 @@ async function applySiteContent() {
       throw new Error(`Content API returned ${response.status}`);
     }
     const result = await response.json();
-    const content = result.content || {};
+    const content = { ...(result.content || {}) };
+    if (
+      content['contact.applicationDescription'] ===
+      'Una oración sobre lo que pide el formulario, para que las familias sepan qué preparar.'
+    ) {
+      content['contact.applicationDescription'] = '';
+    }
 
     document.querySelectorAll('[data-site-content]').forEach((element) => {
       const value = content[element.dataset.siteContent];
@@ -76,8 +82,10 @@ async function applySiteContent() {
         element.setAttribute('src', value);
       }
     });
+    return content;
   } catch (error) {
     console.error('Could not apply saved site content:', error);
+    return {};
   }
 }
 

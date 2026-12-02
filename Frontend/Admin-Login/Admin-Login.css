@@ -215,6 +215,41 @@ nav a.on {
   resize: vertical;
 }
 
+.site-content-field-wide {
+  grid-column: 1 / -1;
+}
+
+.application-option-editor-list {
+  display: grid;
+  gap: 12px;
+}
+
+.application-option-editor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+}
+
+.application-option-editor-row label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.application-option-editor-row input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
 .content-editor-tools {
   margin-top: 24px;
   padding-top: 18px;
@@ -301,6 +336,10 @@ footer a {
 
 @media (max-width: 620px) {
   .site-content-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .application-option-editor-row {
     grid-template-columns: 1fr;
   }
 }
