@@ -161,6 +161,82 @@ nav a.on {
   color: var(--mut);
 }
 
+.content-editor-intro,
+.content-editor-status {
+  margin-top: 8px;
+}
+
+.site-content-form {
+  margin-top: 18px;
+}
+
+.site-content-group {
+  margin: 12px 0;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.site-content-group summary {
+  padding: 14px 16px;
+  color: var(--gd);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-content-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 16px 16px;
+}
+
+.site-content-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-content-field input,
+.site-content-field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.site-content-field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.content-editor-tools {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ln);
+}
+
+.content-editor-tools p {
+  margin-top: 8px;
+}
+
+.content-editor-tools nav {
+  margin-top: 12px;
+}
+
+.content-editor-tools nav a {
+  color: var(--gd);
+}
+
+.content-editor-status.moderation-error {
+  color: #9a3412;
+}
+
 footer {
   background: var(--gd);
   color: #E6F0E3;
@@ -220,6 +296,12 @@ footer a {
   .g3,
   .lg {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-content-fields {
+    grid-template-columns: 1fr;
   }
 }
 

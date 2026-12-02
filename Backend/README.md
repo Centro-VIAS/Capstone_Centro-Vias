@@ -12,7 +12,8 @@ Backend/
 │   └── _middleware.js
 ├── migrations/
 │   ├── 0001_create_reviews.sql
-│   └── 0002_create_comments.sql
+│   ├── 0002_create_comments.sql
+│   └── 0003_create_site_content.sql
 └── README.md
 ```
 
@@ -31,3 +32,10 @@ Comments are scoped by `page_slug`, stored as pending, and shown publicly only
 after an administrator approves them. Per-IP submission limits use an HMAC of
 the client IP, not the raw address, stored in the separate
 `comment_submissions` table.
+
+The admin content editor stores shared site settings and page copy in the
+`site_content` table created by migration `0003`. For the existing production
+database, run the `CREATE TABLE site_content` statement from that migration in
+the D1 console. The public pages read saved text and links from D1 and apply
+them without a site rebuild. Image uploads and team profiles keep their
+existing GitHub-backed publishing workflow.
