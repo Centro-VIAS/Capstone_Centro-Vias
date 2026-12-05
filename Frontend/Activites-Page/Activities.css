@@ -76,6 +76,9 @@ header {
 .hd img {
   display: block;
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav {
@@ -657,6 +660,9 @@ header {
 
 .hd img {
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav a {
