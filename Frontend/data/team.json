@@ -35,6 +35,15 @@
       "foto": "",
       "alt": "",
       "categoria": "voluntario"
+    },
+    {
+      "id": "team-profile-1796497518252",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "encargado"
     }
   ]
 }
