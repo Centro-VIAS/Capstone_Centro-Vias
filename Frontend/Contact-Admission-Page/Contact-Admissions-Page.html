@@ -341,28 +341,46 @@
               <div class="formcard g" id="application-form-card" hidden>
                 <h3>Formulario del participante y su encargado</h3>
 
-                <p>
+                <p data-site-content="contact.applicationDescription">
                   Completa el formulario para iniciar el proceso de admisión en
                   Centro VIAS.
                 </p>
 
-                <div class="form-status" data-form-status="solicitud">
-                  <strong>Formulario próximamente disponible</strong>
-                  <p>
-                    Mientras tanto, puedes comunicarte directamente con nuestro
-                    personal.
-                  </p>
-                </div>
-
-                <a
+                <button
                   class="btn"
-                  data-formulario="solicitud"
-                  role="link"
-                  aria-disabled="true"
+                  id="application-options-open"
+                  type="button"
+                  data-site-content="contact.applicationButtonLabel"
                 >
-                  <span data-form-label>Formulario no disponible</span>
-                  <span class="sr" data-nueva></span>
-                </a>
+                  Abrir el formulario de solicitud
+                </button>
+
+                <dialog
+                  id="application-options-dialog"
+                  class="application-options-dialog"
+                  aria-labelledby="application-options-title"
+                >
+                  <div class="application-options-dialog-heading">
+                    <h2 id="application-options-title">
+                      Selecciona una opción de solicitud
+                    </h2>
+                    <button
+                      class="btn o"
+                      id="application-options-close"
+                      type="button"
+                      aria-label="Cerrar opciones de solicitud"
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+                  <p>
+                    Selecciona la categoría o el rango de edad que corresponda.
+                  </p>
+                  <div
+                    class="application-options-list"
+                    id="application-options-list"
+                  ></div>
+                </dialog>
 
                 <p class="alt">
                   ¿Prefieres hablar primero? Llama al
@@ -486,22 +504,17 @@
 
                 <p>Comparte tu interés en colaborar con Centro VIAS.</p>
 
-                <div class="form-status" data-form-status="voluntariado">
-                  <strong>Formulario próximamente disponible</strong>
-                  <p>
-                    Puedes comunicarte con nosotros para conocer las
-                    oportunidades de voluntariado.
-                  </p>
-                </div>
-
                 <a
                   class="btn"
-                  data-formulario="voluntariado"
-                  role="link"
-                  aria-disabled="true"
+                  hidden
+                  data-site-content-href="contact.volunteerFormUrl"
+                  data-site-content-hide-empty
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <span data-form-label>Formulario no disponible</span>
-                  <span class="sr" data-nueva></span>
+                  <span data-site-content="contact.volunteerFormButtonLabel"
+                    >Abrir el formulario de voluntariado</span
+                  >
                 </a>
 
                 <p class="alt">
