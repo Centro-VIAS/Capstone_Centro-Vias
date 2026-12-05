@@ -784,6 +784,17 @@ summary:focus-visible {
         padding: 20px;
     }
 
+    .formcard .alt {
+        display: block;
+        min-width: 0;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .formcard .alt a {
+        overflow-wrap: anywhere;
+    }
+
     .panel-head h2 {
         font-size: 26px;
     }
