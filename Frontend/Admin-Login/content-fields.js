@@ -29,7 +29,7 @@ window.SITE_CONTENT_FIELDS = [
   { group: 'home', label: 'Beneficio 3: descripción', key: 'home.benefit3Description', type: 'textarea', value: 'Participar en actividades significativas y fortalecer la confianza y la independencia.' },
   { group: 'home', label: 'Reseñas: encabezado', key: 'home.reviewsEyebrow', type: 'text', value: 'Tu voz es importante' },
   { group: 'home', label: 'Reseñas: título', key: 'home.reviewsTitle', type: 'text', value: 'Reseñas y comentarios' },
-  { group: 'home', label: 'Reseñas: introducción', key: 'home.reviewsDescription', type: 'textarea', value: 'Pronto podrás compartir tu experiencia con Centro VIAS.' },
+  { group: 'home', label: 'Reseñas: introducción', key: 'home.reviewsDescription', type: 'textarea', value: 'Comparte tu experiencia con Centro VIAS. Los comentarios aparecerán aquí después de que nuestro equipo los apruebe.' },
   { group: 'team', label: 'Título', key: 'team.title', type: 'text', value: 'Conoce al Equipo' },
   { group: 'team', label: 'Introducción', key: 'team.description', type: 'textarea', value: 'Una o dos oraciones sencillas que presenten a las personas que hacen de Centro VIAS un espacio acogedor y seguro.' },
   { group: 'team', label: 'Sección de encargados', key: 'team.staffTitle', type: 'text', value: 'Encargado' },

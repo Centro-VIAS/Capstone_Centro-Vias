@@ -84,18 +84,22 @@
         </div>
         <div class="review-queue" id="review-queue"></div>
       </section>
-      <section class="card moderation" aria-labelledby="approved-review-title">
-        <h2 id="approved-review-title">Comentarios publicados en inicio</h2>
+      <section class="card moderation" aria-labelledby="approved-reviews-title">
+        <h2 id="approved-reviews-title">Comentarios aprobados</h2>
         <p class="mut">
-          Edita o elimina los comentarios aprobados que aparecen en la página de inicio.
+          Estos comentarios son visibles en el sitio público. Si eliminas uno,
+          se borrará permanentemente.
         </p>
-        <div class="review-queue-toolbar">
-          <p class="mut" id="approved-review-status" role="status" aria-live="polite">
-            Cargando comentarios publicados...
-          </p>
-          <button class="btn o review-queue-refresh" id="approved-review-refresh" type="button">
-            Actualizar publicados
-          </button>
+        <p class="mut" id="approved-reviews-status" role="status" aria-live="polite">
+          Cargando comentarios aprobados...
+        </p>
+        <div class="review-queue" id="approved-review-queue"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="w" style="padding: 20px 24px">
+        <div class="fb" style="border: 0; margin: 0; padding: 0">
+          © Centro VIAS
         </div>
         <div class="review-queue" id="approved-review-list"></div>
       </section>
