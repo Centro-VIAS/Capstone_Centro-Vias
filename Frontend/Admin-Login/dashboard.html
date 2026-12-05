@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Centro VIAS – Administración</title>
+    <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <link rel="stylesheet" href="Admin-Login.css" />
   </head>
   <body>
@@ -29,6 +30,50 @@
         <h1 style="font-size: 28px">Panel administrativo</h1>
         <p class="mut">Sesión administrativa iniciada.</p>
       </section>
+      <section class="card" aria-labelledby="site-content-title">
+        <h2 id="site-content-title">Editar contenido del sitio</h2>
+        <p class="mut content-editor-intro">
+          Guarda los cambios en D1 para publicarlos de inmediato. Los enlaces,
+          datos de contacto y ubicación compartidos se actualizan en las páginas
+          donde aparecen. Abre una sección para ver qué página estás editando;
+          cada sección tiene un color y una descripción.
+        </p>
+        <p class="content-editor-status" id="site-content-status" role="status" aria-live="polite">
+          Cargando contenido...
+        </p>
+        <form id="site-content-form" class="site-content-form" hidden>
+          <div id="site-content-groups"></div>
+          <button class="btn" type="submit">Guardar cambios del sitio</button>
+        </form>
+        <div class="content-editor-tools">
+          <h3>Fotos y perfiles</h3>
+          <p>
+            Para reemplazar fotos o editar perfiles del equipo, abre la página
+            correspondiente con tu sesión iniciada y usa sus controles de
+            administración. Las fotos y perfiles conservan su flujo actual de
+            publicación.
+          </p>
+          <nav aria-label="Páginas para editar fotos y perfiles">
+            <a href="../index.html">Inicio</a>
+            <a href="../Meet-The-Team-Page/Meet-The-Team-Page.html">Equipo</a>
+            <a href="../Activites-Page/Activites.html">Actividades</a>
+            <a href="../Donations-Page/Donations-Page.html">Donaciones</a>
+            <a href="../Contact-Admission-Page/Contact-Admissions-Page.html">Contacto</a>
+          </nav>
+          <p class="mut">
+            Los enlaces guardados aquí se publican de inmediato. Las fotos y
+            perfiles siguen usando sus controles actuales y su flujo de
+            publicación existente.
+          </p>
+        </div>
+      </section>
+      <section class="card moderation" aria-labelledby="review-queue-title">
+        <h2 id="review-queue-title">Comentarios pendientes de revisión</h2>
+        <p class="mut" id="review-queue-status" role="status" aria-live="polite">
+          Cargando comentarios pendientes...
+        </p>
+        <div class="review-queue" id="review-queue"></div>
+      </section>
     </main>
     <footer>
       <div class="w" style="padding: 20px 24px">
@@ -37,6 +82,7 @@
         </div>
       </div>
     </footer>
+    <script src="content-fields.js"></script>
     <script src="dashboard.js"></script>
   </body>
 </html>

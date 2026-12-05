@@ -56,6 +56,47 @@ Copy only the printed `pbkdf2_sha256$...` value into the Cloudflare `ADMIN_PASSW
 
 Redeploy after changing bindings or secrets. Preview and Production bindings/secrets must be configured separately.
 
+## Public comment moderation setup
+
+The public comment form uses the Cloudflare D1 database `centroviasdb`:
+
+1. In the Pages project under **Settings > Bindings**, add a D1 database binding named `DB` for each environment you deploy (Production and Preview), and select `centroviasdb` (ID `6983edc0-d9a0-4362-ae1e-87a18c3e8048`).
+2. The database already has the `comments` table. To retain per-IP submission limits, run the `CREATE TABLE comment_submissions` and `CREATE INDEX idx_comment_submissions_submitter_created` statements from `Backend/migrations/0002_create_comments.sql` in the D1 console. Do not apply the legacy reviews migration.
+3. Run the `CREATE TABLE site_content` statement from `Backend/migrations/0003_create_site_content.sql` in the D1 console to enable the admin content editor.
+4. Deploy the site and Pages Functions.
+
+Comments remain pending until an authenticated administrator approves or rejects
+them on the admin dashboard. Only approved comments are shown publicly. Every
+submission, including a rejected one, counts toward the limits: five submissions
+in any rolling 24-hour period and a five-minute wait between submissions from the
+same IP address. Limits are shared by people using the same IP address. The IP is
+HMAC-hashed with the configured admin password hash before storage; the raw IP
+is not stored. Use `npm run dev` for local development; a static file server
+cannot run the Pages Functions or local D1 database.
+
+## Admin site content
+
+The admin dashboard includes shared settings for contact information, location,
+and social links, along with editable text, buttons, and links for each public
+page. These values are saved in D1 and the public pages load them directly, so
+text and link edits do not require a Git commit or site redeploy. The D1 binding
+must be named `DB`, and the `site_content` table from migration `0003` must
+exist in each environment.
+
+For the participant application, admins can add up to 20 labeled form links
+(for example, age ranges). The public page shows the application section only
+when at least one valid option has been saved; its button opens a choice dialog.
+The volunteer application link is configured separately in the same contact
+editor, and its button stays hidden until a link is saved.
+
+For the location map, update the address field to move the embedded map and use
+the regular Google Maps link field for the link that opens Maps. Admins do not
+need to create or copy an embed-specific URL.
+
+Image uploads and team profiles remain on the existing GitHub-backed workflow.
+They are still edited from their public pages while signed in and follow the
+project's existing Pages deployment behavior.
+
 ## GitHub photo management setup
 
 The dashboard photo uploader writes through the GitHub REST API. It requires:

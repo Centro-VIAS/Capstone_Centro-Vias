@@ -26,7 +26,8 @@ export async function onRequest(context) {
     path !== '/api/team' &&
     path !== '/api/photos' &&
     path !== '/api/photo' &&
-    path !== '/api/forms';
+    path !== '/api/reviews' &&
+    path !== '/api/site-content';
 
   const loginOrAsset =
     publicAdminPages.has(path) ||

@@ -11,6 +11,7 @@
       content="Conoce Centro VIAS, una comunidad para que adultos con discapacidades puedan conectar, aprender y socializar."
     />
     <title>Centro VIAS | Inicio</title>
+    <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <style>
 :root {
   --green: #5b9654;
@@ -558,6 +559,53 @@ nav a.on {
   opacity: 0.72;
 }
 
+.approved-reviews {
+  min-height: 300px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #e3ebdd;
+  border-radius: 20px;
+  background: #f5f9f1;
+}
+
+.approved-reviews[hidden] {
+  display: none;
+}
+
+.approved-review {
+  padding: 18px;
+  border: 1px solid #e3ebdd;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.approved-review p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approved-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  color: #4d4d4d;
+  font-size: 13px;
+}
+
+.review-form-status:empty {
+  display: none;
+}
+
+.review-form-status {
+  margin-top: 10px;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
 .site-footer {
   border-top: 8px solid var(--green);
 }
@@ -720,11 +768,61 @@ nav a.on {
   }
 }
 
+.hd {
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+.hd img {
+  display: block;
+  height: 68px;
+}
+
+nav a {
+  color: var(--ink);
+}
+
+nav a:hover {
+  background: #f6faf4;
+}
+
+nav a.on {
+  background: var(--green-dark);
+  color: #fff;
+}
+
+nav a:focus-visible {
+  outline: 3px solid #263fbb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .hd {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  nav {
+    justify-content: center;
+  }
+
+  nav a {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+}
+
     </style>
   </head>
   <body>
   <header>
-    <div class="hd" style="max-width: 1200px; margin: auto">
+    <div class="hd">
       <img src="Images/cropped-logo.png" alt="Logotipo de Centro VIAS" />
       <nav aria-label="Navegación principal">
         <a href="index.html" class="on">Inicio</a>
@@ -741,8 +839,8 @@ nav a.on {
       <div class="hero-art">
         <div class="hero-blue">
           <div class="welcome-sign">
-            <span class="welcome-eyebrow">Un espacio para crecer</span>
-            <h1 id="welcome-title">¡Bienvenidos!<br /><span>a Centro VIAS</span></h1>
+            <span class="welcome-eyebrow" data-site-content="home.heroEyebrow">Un espacio para crecer</span>
+            <h1 id="welcome-title"><span data-site-content="home.welcomeTitle">¡Bienvenidos!</span><br /><span data-site-content="home.welcomeSubtitle">a Centro VIAS</span></h1>
             <span class="welcome-spark" aria-hidden="true">✦</span>
           </div>
         </div>
@@ -753,25 +851,25 @@ nav a.on {
         <figure class="photo-placeholder" data-photo-slot="home-hero" role="img" aria-label="Añade aquí una foto de la comunidad de Centro VIAS">
           <span>Añade una foto de la comunidad de Centro VIAS</span>
         </figure>
-        <p>Un espacio donde los adultos con discapacidades pueden desarrollar una vida inclusiva, aprender y socializar.</p>
+        <p data-site-content="home.heroDescription">Un espacio donde los adultos con discapacidades pueden desarrollar una vida inclusiva, aprender y socializar.</p>
       </div>
     </section>
 
     <section class="about-us" id="nosotros" aria-labelledby="about-title">
         <div class="about-copy">
-          <p class="about-eyebrow">Conoce nuestra comunidad</p>
-          <h2 id="about-title">Nosotros</h2>
-          <p>Centro VIAS es un centro diurno sin fines de lucro en Ponce, Puerto Rico. Creamos un entorno inclusivo donde los adultos con discapacidades pueden desarrollar su independencia, participar en actividades grupales y conectar con su comunidad.</p>
+          <p class="about-eyebrow" data-site-content="home.aboutEyebrow">Conoce nuestra comunidad</p>
+          <h2 id="about-title" data-site-content="home.aboutTitle">Nosotros</h2>
+          <p data-site-content="home.aboutDescription">Centro VIAS es un centro diurno sin fines de lucro en Ponce, Puerto Rico. Creamos un entorno inclusivo donde los adultos con discapacidades pueden desarrollar su independencia, participar en actividades grupales y conectar con su comunidad.</p>
         </div>
         <ul class="about-values" aria-label="Lo que promovemos">
-          <li><span class="value-mark green" aria-hidden="true">✓</span><span><strong>Inclusión</strong><small>Un lugar para compartir y pertenecer.</small></span></li>
-          <li><span class="value-mark yellow" aria-hidden="true">✦</span><span><strong>Independencia</strong><small>Oportunidades para crecer a tu ritmo.</small></span></li>
-          <li><span class="value-mark blue" aria-hidden="true">♡</span><span><strong>Conexión</strong><small>Relaciones que fortalecen la comunidad.</small></span></li>
+          <li><span class="value-mark green" aria-hidden="true">✓</span><span><strong data-site-content="home.value1Title">Inclusión</strong><small data-site-content="home.value1Description">Un lugar para compartir y pertenecer.</small></span></li>
+          <li><span class="value-mark yellow" aria-hidden="true">✦</span><span><strong data-site-content="home.value2Title">Independencia</strong><small data-site-content="home.value2Description">Oportunidades para crecer a tu ritmo.</small></span></li>
+          <li><span class="value-mark blue" aria-hidden="true">♡</span><span><strong data-site-content="home.value3Title">Conexión</strong><small data-site-content="home.value3Description">Relaciones que fortalecen la comunidad.</small></span></li>
         </ul>
     </section>
 
     <section class="benefits" id="activities" aria-labelledby="benefits-title">
-      <h2 class="section-title" id="benefits-title">Beneficios de ser parte de la organización</h2>
+      <h2 class="section-title" id="benefits-title" data-site-content="home.benefitsTitle">Beneficios de ser parte de la organización</h2>
       <ul class="benefit-list">
         <li class="benefit-item">
           <span class="benefit-icon yellow" aria-hidden="true">
@@ -783,8 +881,8 @@ nav a.on {
             </svg>
           </span>
           <div>
-            <h3>Socialización</h3>
-            <p>Crear amistades, compartir experiencias y sentirse parte de una comunidad.</p>
+            <h3 data-site-content="home.benefit1Title">Socialización</h3>
+            <p data-site-content="home.benefit1Description">Crear amistades, compartir experiencias y sentirse parte de una comunidad.</p>
           </div>
         </li>
         <li class="benefit-item">
@@ -794,8 +892,8 @@ nav a.on {
             </svg>
           </span>
           <div>
-            <h3>Aprendizaje</h3>
-            <p>Explorar nuevos intereses y desarrollar habilidades a tu propio ritmo.</p>
+            <h3 data-site-content="home.benefit2Title">Aprendizaje</h3>
+            <p data-site-content="home.benefit2Description">Explorar nuevos intereses y desarrollar habilidades a tu propio ritmo.</p>
           </div>
         </li>
         <li class="benefit-item">
@@ -804,8 +902,8 @@ nav a.on {
               <path d="M24 41S5 29 5 16a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25z"/></svg>
           </span>
           <div>
-            <h3>Experiencias que transforman vidas</h3>
-            <p>Participar en actividades significativas y fortalecer la confianza y la independencia.</p>
+            <h3 data-site-content="home.benefit3Title">Experiencias que transforman vidas</h3>
+            <p data-site-content="home.benefit3Description">Participar en actividades significativas y fortalecer la confianza y la independencia.</p>
           </div>
         </li>
       </ul>
@@ -822,25 +920,27 @@ nav a.on {
 
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews-heading">
-        <p class="about-eyebrow">Tu voz es importante</p>
-        <h2 id="reviews-title">Reseñas y comentarios</h2>
-        <p>Pronto podrás compartir tu experiencia con Centro VIAS.</p>
+        <p class="about-eyebrow" data-site-content="home.reviewsEyebrow">Tu voz es importante</p>
+        <h2 id="reviews-title" data-site-content="home.reviewsTitle">Reseñas y comentarios</h2>
+        <p data-site-content="home.reviewsDescription">Pronto podrás compartir tu experiencia con Centro VIAS.</p>
       </div>
       <div class="reviews-content">
-        <div class="reviews-empty">
+        <div class="reviews-empty" id="reviews-empty">
           <span class="review-quote" aria-hidden="true">“</span>
           <h3>Un espacio para escuchar a nuestra comunidad</h3>
-          <p>Cuando esta función esté disponible, aquí podrás leer las experiencias que nuestra comunidad decida compartir.</p>
+          <p id="reviews-empty-message">Los comentarios aparecerán aquí después de que nuestro equipo los apruebe.</p>
         </div>
-        <form class="review-form" aria-labelledby="review-form-title">
+        <div class="approved-reviews" id="approved-reviews" aria-label="Comentarios aprobados" hidden></div>
+        <form class="review-form" id="review-form" aria-labelledby="review-form-title">
           <h3 id="review-form-title">Déjanos tu comentario</h3>
-          <p id="review-form-note">El formulario estará disponible próximamente.</p>
-          <fieldset disabled aria-describedby="review-form-note">
+          <p id="review-form-note">Los comentarios se envían al equipo para revisión y solo se publican si se aprueban. Se permiten hasta cinco envíos en 24 horas, con cinco minutos entre cada uno, desde la misma conexión. Los comentarios rechazados también cuentan.</p>
+          <p class="review-form-status" id="review-form-status" role="status" aria-live="polite"></p>
+          <fieldset aria-describedby="review-form-note review-form-status">
             <label for="review-name">Tu nombre</label>
-            <input id="review-name" name="name" type="text" placeholder="Escribe tu nombre" />
+            <input id="review-name" name="authorName" type="text" maxlength="80" autocomplete="name" required placeholder="Escribe tu nombre" />
             <label for="review-comment">Comentario</label>
-            <textarea id="review-comment" name="comment" rows="4" placeholder="Comparte tu experiencia"></textarea>
-            <button type="submit">Enviar comentario</button>
+            <textarea id="review-comment" name="message" rows="4" maxlength="2000" required placeholder="Comparte tu experiencia"></textarea>
+            <button id="review-submit" type="submit">Enviar para revisión</button>
           </fieldset>
         </form>
       </div>
@@ -853,7 +953,7 @@ nav a.on {
         <div>
           <strong>Dirección</strong>
           <p>
-            <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">
+            <a data-site-content="shared.address" data-site-content-href="shared.mapUrl" target="_blank" rel="noopener noreferrer">
               91 Calle Sol, esquina Molina<br />Ponce, Puerto Rico 00730
             </a>
           </p>
@@ -861,19 +961,21 @@ nav a.on {
         <div>
           <strong>Redes sociales</strong>
           <p>
-            <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-            <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" data-site-content-href="shared.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+            <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" data-site-content-href="shared.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a>
           </p>
         </div>
       </div>
       <img class="footer-logo" src="Images/logo.png" alt="Centro VIAS: vida inclusiva, aprendizaje y socialización" />
       <div class="footer-details right">
-        <div><strong>Correo electrónico</strong><p><a href="mailto:administracion@centrovias.com">administracion@centrovias.com</a></p></div>
-        <div><strong>Teléfono</strong><p><a href="tel:+19392950020">939-295-0020</a></p></div>
+        <div><strong>Correo electrónico</strong><p><a href="mailto:administracion@centrovias.com" data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a></p></div>
+        <div><strong>Teléfono</strong><p><a href="tel:+19392950020" data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a></p></div>
       </div>
     </div>
     <div class="footer-bottom">© Centro VIAS</div>
   </footer>
+<script src="site-content.js"></script>
 <script src="photo-loader.js"></script>
+<script src="reviews.js"></script>
 </body>
 </html>

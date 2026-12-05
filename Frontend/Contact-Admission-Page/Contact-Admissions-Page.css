@@ -573,6 +573,47 @@ footer a:focus-visible,
     gap: 10px;
 }
 
+#application-form-card[hidden] {
+    display: none;
+}
+
+.application-options-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: min(80vh, 640px);
+    padding: 28px;
+    border: 1px solid var(--ln);
+    border-radius: 20px;
+    color: var(--ink);
+    box-shadow: 0 18px 60px rgba(31, 42, 29, .25);
+}
+
+.application-options-dialog::backdrop {
+    background: rgba(31, 42, 29, .55);
+}
+
+.application-options-dialog-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.application-options-dialog-heading h2 {
+    font-size: 24px;
+}
+
+.application-options-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.application-option-link {
+    width: 100%;
+    text-align: center;
+}
+
 .alt {
     display: flex;
     align-items: center;
@@ -778,39 +819,68 @@ footer a:focus-visible,
     }
 }
 
-/* Estado de disponibilidad de los formularios */
-.form-status {
-    width: 100%;
-    padding: 16px 20px;
-    background: #FBF6D6;
-    border-radius: 14px;
-    color: var(--ink);
+@media (min-width: 641px) and (max-width: 900px) {
+    .paths {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.form-status strong {
-    display: block;
-    margin-bottom: 6px;
+@media (max-width: 640px) {
+    .path,
+    .panel-body,
+    .formcard {
+        padding: 20px;
+    }
+
+    .panel-head h2 {
+        font-size: 26px;
+    }
+
+    .social a {
+        padding: 0 14px;
+    }
 }
 
-.form-status p {
-    font-size: 15px;
-    color: var(--mut);
+header {
+    background: #fff;
+    border-bottom: 4px solid;
+    border-image: linear-gradient(90deg, #3ab0f5, #5878f4, #5b9654, #e7c927, #e8a71e) 1;
 }
 
-.form-status[hidden] {
-    display: none;
+.hd {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 24px;
 }
 
-/* Formularios no disponibles */
-.btn[aria-disabled="true"] {
-    background: var(--ln);
-    border-color: var(--ln);
-    color: var(--mut);
-    cursor: not-allowed;
-    pointer-events: none;
+.hd img {
+    height: 68px;
 }
 
-.formcard .alt {
-    flex-wrap: wrap;
-    overflow-wrap: anywhere;
+nav a {
+    color: #171717;
+}
+
+nav a:hover {
+    background: #f6faf4;
+}
+
+nav a.on {
+    background: #397c43;
+}
+
+nav a:focus-visible {
+    outline: 3px solid #263fbb;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 13px;
+    }
 }

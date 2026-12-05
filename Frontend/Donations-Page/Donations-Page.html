@@ -7,11 +7,12 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Centro VIAS – Donaciones</title>
+    <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <link rel="stylesheet" href="Donations-Page.css" />
   </head>
   <body>
     <header>
-      <div class="hd" style="max-width: 1200px; margin: auto">
+      <div class="hd">
         <img src="../Images/cropped-logo.png" alt="Logotipo de Centro VIAS" />
         <nav>
           <a href="../index.html">Inicio</a>
@@ -38,8 +39,8 @@
         <div class="dot b" aria-hidden="true"></div>
         <div class="dot l" aria-hidden="true"></div>
         <div class="hero-text">
-          <h1 id="titulo">Apoya a Centro VIAS</h1>
-          <p>
+          <h1 id="titulo" data-site-content="donations.title">Apoya a Centro VIAS</h1>
+          <p data-site-content="donations.description">
             Tu generosidad ayuda a adultos con discapacidades a socializar, crear amistades y desarrollar su independencia.
           </p>
         </div>
@@ -58,13 +59,13 @@
           "
         >
           <h2>ATH Móvil</h2>
-          <p class="mut">
+          <p class="mut" data-site-content="donations.athDescription">
             Abre ATH Móvil → busca el nombre de nuestra organización → ingresa el monto.
           </p>
           <div class="ph" data-photo-slot="donations-feature" style="height: 190px">
             [ código QR · nombre de la organización · logotipo de ATH Móvil ]
           </div>
-          <a class="btn" href="#">Donar con ATH Móvil</a>
+          <a class="btn" href="#" data-site-content="donations.athButtonLabel" data-site-content-href="donations.athUrl" data-site-content-hide-empty>Donar con ATH Móvil</a>
         </div>
         <div
           class="card"
@@ -75,31 +76,24 @@
             border-top: 6px solid var(--y);
           "
         >
-          <h2>Lista de deseos de Amazon</h2>
-          <p class="mut">
+          <h2 data-site-content="donations.wishlistTitle">Lista de deseos de Amazon</h2>
+          <p class="mut" data-site-content="donations.wishlistDescription">
             Elige un artículo de nuestra lista y envíalo directamente al Centro.
           </p>
-          <div
-            style="
-              display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              gap: 10px;
-              height: 190px;
-            "
-          >
+          <div class="wishlist-items">
             <div class="ph">Artículo 1</div>
             <div class="ph">Artículo 2</div>
             <div class="ph">Artículo 3</div>
             <div class="ph">Artículo 4</div>
           </div>
-          <a class="btn y" href="#">Ver lista de deseos ↗</a>
+          <a class="btn y" href="#" data-site-content="donations.wishlistButtonLabel" data-site-content-href="donations.wishlistUrl" data-site-content-hide-empty>Ver lista de deseos ↗</a>
         </div>
       </section>
       <section
         class="card"
         style="display: flex; flex-direction: column; gap: 18px"
       >
-        <h2>En qué se utiliza tu apoyo</h2>
+        <h2 data-site-content="donations.usesTitle">En qué se utiliza tu apoyo</h2>
         <div
           class="g3"
           style="
@@ -117,7 +111,7 @@
             "
           >
             <div style="font-size: 36px">🚌</div>
-            <h3 style="color: var(--b)">Actividades y excursiones</h3>
+            <h3 style="color: var(--b)" data-site-content="donations.use1">Actividades y excursiones</h3>
           </div>
           <div
             style="
@@ -128,7 +122,7 @@
             "
           >
             <div style="font-size: 36px">🎨</div>
-            <h3 style="color: #7a6a00">Materiales para actividades grupales</h3>
+            <h3 style="color: #7a6a00" data-site-content="donations.use2">Materiales para actividades grupales</h3>
           </div>
           <div
             style="
@@ -139,7 +133,7 @@
             "
           >
             <div style="font-size: 36px">🏡</div>
-            <h3>Operaciones del Centro</h3>
+            <h3 data-site-content="donations.use3">Operaciones del Centro</h3>
           </div>
         </div>
       </section>
@@ -147,7 +141,7 @@
         class="card"
         style="display: flex; flex-direction: column; gap: 16px"
       >
-        <h2>Una historia de impacto</h2>
+        <h2 data-site-content="donations.storyTitle">Una historia de impacto</h2>
         <div
           style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap"
         >
@@ -162,9 +156,8 @@
               font-style: italic;
             "
           >
-            “Breve cita de un familiar o voluntario sobre la diferencia que
-            marca el Centro.”
-            <b style="font-style: normal; color: var(--gd)">— Nombre, familiar</b>
+            <span data-site-content="donations.storyQuote">“Breve cita de un familiar o voluntario sobre la diferencia que marca el Centro.”</span>
+            <b style="font-style: normal; color: var(--gd)" data-site-content="donations.storyAuthor">— Nombre, familiar</b>
           </p>
         </div>
       </section>
@@ -179,8 +172,8 @@
           background: #eaf3e7;
         "
       >
-        <h2>Otras formas de ayudar</h2>
-        <p class="mut">
+        <h2 data-site-content="donations.otherWaysTitle">Otras formas de ayudar</h2>
+        <p class="mut" data-site-content="donations.otherWaysDescription">
           ¿No puedes donar? Ofrece tu tiempo como voluntario o contáctanos.
         </p>
         <div
@@ -191,13 +184,13 @@
             justify-content: center;
           "
         >
-          <a class="btn" href="../Contact-Admission-Page/Contact-Admissions-Page.html">Ser voluntario</a
-          ><a class="btn o" href="../Contact-Admission-Page/Contact-Admissions-Page.html">Contáctanos</a>
+          <a class="btn" href="../Contact-Admission-Page/Contact-Admissions-Page.html" data-site-content="donations.volunteerButtonLabel">Ser voluntario</a
+          ><a class="btn o" href="../Contact-Admission-Page/Contact-Admissions-Page.html" data-site-content="donations.contactButtonLabel">Contáctanos</a>
         </div>
       </section>
       <section class="card" style="border-left: 6px solid var(--c)">
-        <h3>¿Tienes preguntas sobre las donaciones?</h3>
-        <p class="mut" style="margin-top: 6px">
+        <h3 data-site-content="donations.questionsTitle">¿Tienes preguntas sobre las donaciones?</h3>
+        <p class="mut" style="margin-top: 6px" data-site-content="donations.questionsDescription">
           ¿Mi donación es deducible de impuestos? Confírmalo con el Centro:
           contáctanos y estaremos encantados de ayudarte.
         </p>
@@ -230,9 +223,9 @@
           <div>
             <h3>Contacto</h3>
             <p>
-              <a href="tel:+19392950020">939-295-0020</a><br />
-              <a href="mailto:administracion@centrovias.com">administracion@centrovias.com</a><br />
-              <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">
+              <a href="tel:+19392950020" data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a><br />
+              <a href="mailto:administracion@centrovias.com" data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a><br />
+              <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" data-site-content="shared.address" data-site-content-href="shared.mapUrl" target="_blank" rel="noopener noreferrer">
                 91 Calle Sol, esquina Molina<br />Ponce, Puerto Rico 00730
               </a>
             </p>
@@ -240,8 +233,8 @@
           <div>
             <h3>Síguenos</h3>
             <p>
-              <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-              <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" data-site-content-href="shared.facebookUrl" data-site-content-hide-empty target="_blank" rel="noopener noreferrer">Facebook</a> ·
+              <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" data-site-content-href="shared.instagramUrl" data-site-content-hide-empty target="_blank" rel="noopener noreferrer">Instagram</a>
             </p>
           </div>
         </div>
@@ -249,6 +242,7 @@
       </div>
     </footer>
     <script src="Donations-Page.js"></script>
+  <script src="../site-content.js"></script>
   <script src="../photo-loader.js"></script>
   </body>
 </html>

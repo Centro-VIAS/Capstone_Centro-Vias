@@ -161,6 +161,187 @@ nav a.on {
   color: var(--mut);
 }
 
+.content-editor-intro,
+.content-editor-status {
+  margin-top: 8px;
+}
+
+.site-content-form {
+  margin-top: 18px;
+}
+
+.site-content-group {
+  --section-accent: var(--g);
+  margin: 12px 0;
+  border: 1px solid var(--ln);
+  border-left: 5px solid var(--section-accent);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.site-content-group-shared {
+  --section-accent: var(--c);
+}
+
+.site-content-group-home {
+  --section-accent: var(--g);
+}
+
+.site-content-group-team {
+  --section-accent: var(--b);
+}
+
+.site-content-group-activities {
+  --section-accent: var(--o);
+}
+
+.site-content-group-donations {
+  --section-accent: var(--y);
+}
+
+.site-content-group-contact {
+  --section-accent: var(--gd);
+}
+
+.site-content-group summary {
+  padding: 14px 16px;
+  color: var(--gd);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-content-group summary > span:first-child {
+  flex: 1;
+}
+
+.site-content-group summary::after {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--section-accent);
+  border-bottom: 2px solid var(--section-accent);
+  content: "";
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.site-content-group[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.site-content-group summary:hover {
+  background: var(--bg);
+}
+
+.site-content-group-count {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--section-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.site-content-group-description {
+  margin: 0 16px 14px;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.site-content-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 16px 16px;
+}
+
+.site-content-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-content-field input,
+.site-content-field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.site-content-field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.site-content-field-wide {
+  grid-column: 1 / -1;
+}
+
+.application-option-editor-list {
+  display: grid;
+  gap: 12px;
+}
+
+.application-option-editor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+}
+
+.application-option-editor-row label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.application-option-editor-row input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.content-editor-tools {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ln);
+}
+
+.content-editor-tools p {
+  margin-top: 8px;
+}
+
+.content-editor-tools nav {
+  margin-top: 12px;
+}
+
+.content-editor-tools nav a {
+  color: var(--gd);
+}
+
+.content-editor-status.moderation-error {
+  color: #9a3412;
+}
+
 footer {
   background: var(--gd);
   color: #E6F0E3;
@@ -221,4 +402,68 @@ footer a {
   .lg {
     grid-template-columns: 1fr !important;
   }
+}
+
+@media (max-width: 620px) {
+  .site-content-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .application-option-editor-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.moderation {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.review-queue {
+  display: grid;
+  gap: 14px;
+}
+
+.pending-review {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.pending-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.pending-review-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pending-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pending-review-actions .btn {
+  cursor: pointer;
+}
+
+.pending-review-actions .btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.moderation-error {
+  color: #9a3412;
+  font-weight: 600;
 }

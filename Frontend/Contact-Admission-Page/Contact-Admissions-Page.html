@@ -7,12 +7,13 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Centro VIAS | Contacto y Admisiones</title>
+    <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <link rel="stylesheet" href="Contact-Admissions-Page.css" />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header>
-      <div class="hd" style="max-width: 1200px; margin: auto">
+      <div class="hd">
         <img src="../Images/cropped-logo.png" alt="Logotipo de Centro VIAS" />
         <nav aria-label="Principal">
           <a href="../index.html">Inicio</a>
@@ -33,7 +34,6 @@
         padding-top: 32px;
       "
     >
-
       <section class="card hero" aria-labelledby="titulo">
         <div class="dot y" aria-hidden="true"></div>
         <div class="dot b" aria-hidden="true"></div>
@@ -41,44 +41,116 @@
         <div class="hero-text">
           <h1 id="titulo">Contacto y Admisiones</h1>
           <p>
-            En Centro VIAS, estamos aquí para orientarte y acompañarte.
-            Conoce nuestro proceso de admisión, descubre cómo colaborar
-            como voluntario y encuentra la mejor manera de comunicarte
-            con nosotros.
+            En Centro VIAS, estamos aquí para orientarte y acompañarte. Conoce
+            nuestro proceso de admisión, descubre cómo colaborar como voluntario
+            y encuentra la mejor manera de comunicarte con nosotros.
           </p>
         </div>
       </section>
 
-      <figure class="card" data-photo-slot="contact-feature" role="img" aria-label="Espacio para añadir una foto de contacto" style="margin: 24px 0; min-height: 220px;">
+      <figure
+        class="card"
+        data-photo-slot="contact-feature"
+        role="img"
+        aria-label="Espacio para añadir una foto de contacto"
+        style="margin: 24px 0; min-height: 220px"
+      >
         <span>[Añade una foto para la página de contacto]</span>
       </figure>
 
       <section aria-labelledby="empezar">
-        <h2 id="empezar" class="sec-title">¿Por dónde quieres empezar?</h2>
+        <h2
+          id="empezar"
+          class="sec-title"
+          data-site-content="contact.pathsTitle"
+        >
+          ¿Por dónde quieres empezar?
+        </h2>
         <div class="paths">
           <div class="path g">
             <div class="ico" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c.6-.2 1.3-.3 2-.3 2.2 0 4 1.8 4 4"></path></svg>
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F2A1D"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="9" cy="8" r="3"></circle>
+                <circle cx="17" cy="9" r="2.5"></circle>
+                <path
+                  d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c.6-.2 1.3-.3 2-.3 2.2 0 4 1.8 4 4"
+                ></path>
+              </svg>
             </div>
             <span class="chip">Madres, padres y encargados</span>
-            <p>Conoce cómo funciona la admisión y comienza una solicitud.</p>
-            <a class="btn" href="#admisiones">Ir a admisiones</a>
+            <p data-site-content="contact.path1Description">
+              Conoce cómo funciona la admisión y comienza una solicitud.
+            </p>
+            <a
+              class="btn"
+              href="#admisiones"
+              data-site-content="contact.path1ButtonLabel"
+              >Ir a admisiones</a
+            >
           </div>
           <div class="path b">
             <div class="ico" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F2A1D"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                ></path>
+              </svg>
             </div>
             <span class="chip">Voluntarios</span>
-            <p>Descubre cómo puedes ayudar y comparte tu interés.</p>
-            <a class="btn" href="#voluntariado">Ir a voluntariado</a>
+            <p data-site-content="contact.path2Description">
+              Descubre cómo puedes ayudar y comparte tu interés.
+            </p>
+            <a
+              class="btn"
+              href="#voluntariado"
+              data-site-content="contact.path2ButtonLabel"
+              >Ir a voluntariado</a
+            >
           </div>
           <div class="path y">
             <div class="ico" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"></path></svg>
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F2A1D"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 5h16v11H9l-5 4V5z"></path>
+              </svg>
             </div>
             <span class="chip">Todas las demás personas</span>
-            <p>Encuentra nuestro teléfono, correo electrónico, dirección y redes sociales.</p>
-            <a class="btn" href="#contacto">Ir a datos de contacto</a>
+            <p data-site-content="contact.path3Description">
+              Encuentra nuestro teléfono, correo electrónico, dirección y redes
+              sociales.
+            </p>
+            <a
+              class="btn"
+              href="#contacto"
+              data-site-content="contact.path3ButtonLabel"
+              >Ir a datos de contacto</a
+            >
           </div>
         </div>
       </section>
@@ -88,90 +160,206 @@
           <section id="admisiones" class="panel" aria-labelledby="t-admisiones">
             <div class="panel-head g">
               <span class="chip">Para madres, padres y encargados</span>
-              <h2 id="t-admisiones">Admisiones</h2>
+              <h2 id="t-admisiones" data-site-content="contact.admissionsTitle">
+                Admisiones
+              </h2>
             </div>
             <div class="panel-body">
-              <p class="lead">
+              <p class="lead" data-site-content="contact.admissionsDescription">
                 [Dos oraciones que den la bienvenida a las familias y expliquen
                 que la admisión sigue unos pasos sencillos.]
               </p>
 
               <div>
-                <h3 class="sec-title" style="font-size: 26px">Cómo funciona la admisión</h3>
+                <h3
+                  class="sec-title"
+                  style="font-size: 26px"
+                  data-site-content="contact.admissionProcessTitle"
+                >
+                  Cómo funciona la admisión
+                </h3>
                 <ol class="steps">
                   <li>
-                    <div class="rail"><div class="num">1</div><div class="line" aria-hidden="true"></div></div>
+                    <div class="rail">
+                      <div class="num">1</div>
+                      <div class="line" aria-hidden="true"></div>
+                    </div>
                     <div class="step-body">
-                      <h4>Comunícate con el Centro</h4>
-                      <p>Completa el formulario del participante y su encargado, o llama al Centro. Cualquiera de las dos opciones inicia el proceso.</p>
+                      <h4 data-site-content="contact.admissionStep1Title">
+                        Comunícate con el Centro
+                      </h4>
+                      <p data-site-content="contact.admissionStep1">
+                        Completa el formulario del participante y su encargado,
+                        o llama al Centro. Cualquiera de las dos opciones inicia
+                        el proceso.
+                      </p>
                       <span class="chip">Comienza en línea o por teléfono</span>
                     </div>
                   </li>
                   <li>
-                    <div class="rail"><div class="num">2</div><div class="line" aria-hidden="true"></div></div>
+                    <div class="rail">
+                      <div class="num">2</div>
+                      <div class="line" aria-hidden="true"></div>
+                    </div>
                     <div class="step-body">
-                      <h4>Se registra la información</h4>
-                      <p>El personal anota los datos del encargado y del participante.</p>
+                      <h4 data-site-content="contact.admissionStep2Title">
+                        Se registra la información
+                      </h4>
+                      <p data-site-content="contact.admissionStep2">
+                        El personal anota los datos del encargado y del
+                        participante.
+                      </p>
                     </div>
                   </li>
                   <li>
-                    <div class="rail"><div class="num">3</div><div class="line" aria-hidden="true"></div></div>
+                    <div class="rail">
+                      <div class="num">3</div>
+                      <div class="line" aria-hidden="true"></div>
+                    </div>
                     <div class="step-body">
-                      <h4>Entrevistas</h4>
-                      <p>El encargado y el participante se entrevistan por separado.</p>
+                      <h4 data-site-content="contact.admissionStep3Title">
+                        Entrevistas
+                      </h4>
+                      <p data-site-content="contact.admissionStep3">
+                        El encargado y el participante se entrevistan por
+                        separado.
+                      </p>
                     </div>
                   </li>
                   <li>
-                    <div class="rail"><div class="num">4</div><div class="line" aria-hidden="true"></div></div>
+                    <div class="rail">
+                      <div class="num">4</div>
+                      <div class="line" aria-hidden="true"></div>
+                    </div>
                     <div class="step-body">
-                      <h4>Período probatorio</h4>
-                      <p>El participante se une a un grupo para ver si es una buena opción para él.</p>
+                      <h4 data-site-content="contact.admissionStep4Title">
+                        Período probatorio
+                      </h4>
+                      <p data-site-content="contact.admissionStep4">
+                        El participante se une a un grupo para ver si es una
+                        buena opción para él.
+                      </p>
                     </div>
                   </li>
                   <li>
                     <div class="rail"><div class="num">5</div></div>
                     <div class="step-body">
-                      <h4>Decisión</h4>
-                      <p>La familia recibe una respuesta: aceptación, un lugar en la lista de espera o una denegación.</p>
+                      <h4 data-site-content="contact.admissionStep5Title">
+                        Decisión
+                      </h4>
+                      <p data-site-content="contact.admissionStep5">
+                        La familia recibe una respuesta: aceptación, un lugar en
+                        la lista de espera o una denegación.
+                      </p>
                     </div>
                   </li>
                 </ol>
               </div>
 
               <div class="note">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
-                <p>El formulario en línea cubre solo el paso 1. Todos los demás pasos continúan en persona con el personal del Centro.</p>
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#1F2A1D"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 11v5M12 8h.01"></path>
+                </svg>
+                <p data-site-content="contact.admissionsNote">
+                  El formulario en línea cubre solo el paso 1. Todos los demás
+                  pasos continúan en persona con el personal del Centro.
+                </p>
               </div>
 
               <div class="box">
-                <h3>Quién puede solicitar</h3>
+                <h3 data-site-content="contact.eligibilityTitle">
+                  Quién puede solicitar
+                </h3>
                 <ul class="checks">
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55934B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Los participantes son, por lo general, adultos de 21 a 35 años.</li>
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55934B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Se pueden considerar otras edades. Comunícate con el Centro para preguntar.</li>
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55934B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>[Otro requisito por confirmar con el Centro]</li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#55934B"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.eligibility1"
+                      >Los participantes son, por lo general, adultos de 21 a 35
+                      años.</span
+                    >
+                  </li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#55934B"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.eligibility2"
+                      >Se pueden considerar otras edades. Comunícate con el
+                      Centro para preguntar.</span
+                    >
+                  </li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#55934B"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.eligibility3"
+                      >[Otro requisito por confirmar con el Centro]</span
+                    >
+                  </li>
                 </ul>
               </div>
 
-              <div class="formcard g">
+              <div class="formcard g" id="application-form-card" hidden>
                 <h3>Formulario del participante y su encargado</h3>
 
                 <p>
-                  Completa el formulario para iniciar el proceso
-                  de admisión en Centro VIAS.
+                  Completa el formulario para iniciar el proceso de admisión en
+                  Centro VIAS.
                 </p>
 
                 <div class="form-status" data-form-status="solicitud">
                   <strong>Formulario próximamente disponible</strong>
                   <p>
-                    Mientras tanto, puedes comunicarte directamente
-                    con nuestro personal.
+                    Mientras tanto, puedes comunicarte directamente con nuestro
+                    personal.
                   </p>
                 </div>
 
-                <a class="btn"
+                <a
+                  class="btn"
                   data-formulario="solicitud"
                   role="link"
-                  aria-disabled="true">
+                  aria-disabled="true"
+                >
                   <span data-form-label>Formulario no disponible</span>
                   <span class="sr" data-nueva></span>
                 </a>
@@ -183,55 +371,135 @@
               </div>
 
               <div>
-                <h3 class="sec-title" style="font-size: 26px">Preguntas frecuentes</h3>
+                <h3
+                  class="sec-title"
+                  style="font-size: 26px"
+                  data-site-content="contact.faqTitle"
+                >
+                  Preguntas frecuentes
+                </h3>
                 <div class="faq">
-                  <details><summary>[Pregunta frecuente 1]</summary><p>[Respuesta]</p></details>
-                  <details><summary>[Pregunta frecuente 2]</summary><p>[Respuesta]</p></details>
-                  <details><summary>[Pregunta frecuente 3]</summary><p>[Respuesta]</p></details>
+                  <details>
+                    <summary data-site-content="contact.faq1Question">
+                      [Pregunta frecuente 1]
+                    </summary>
+                    <p data-site-content="contact.faq1Answer">[Respuesta]</p>
+                  </details>
+                  <details>
+                    <summary data-site-content="contact.faq2Question">
+                      [Pregunta frecuente 2]
+                    </summary>
+                    <p data-site-content="contact.faq2Answer">[Respuesta]</p>
+                  </details>
+                  <details>
+                    <summary data-site-content="contact.faq3Question">
+                      [Pregunta frecuente 3]
+                    </summary>
+                    <p data-site-content="contact.faq3Answer">[Respuesta]</p>
+                  </details>
                 </div>
               </div>
             </div>
           </section>
 
-          <section id="voluntariado" class="panel" aria-labelledby="t-voluntariado">
+          <section
+            id="voluntariado"
+            class="panel"
+            aria-labelledby="t-voluntariado"
+          >
             <div class="panel-head b">
               <span class="chip">Para voluntarios</span>
-              <h2 id="t-voluntariado">Sé voluntario con nosotros</h2>
+              <h2
+                id="t-voluntariado"
+                data-site-content="contact.volunteerTitle"
+              >
+                Sé voluntario con nosotros
+              </h2>
             </div>
             <div class="panel-body">
-              <p class="lead">
+              <p class="lead" data-site-content="contact.volunteerDescription">
                 [Dos oraciones que expliquen por qué los voluntarios son
                 importantes para Centro VIAS y quién puede ayudar.]
               </p>
 
               <div class="box b">
-                <h3>Cómo pueden ayudar los voluntarios</h3>
+                <h3 data-site-content="contact.volunteerHelpTitle">
+                  Cómo pueden ayudar los voluntarios
+                </h3>
                 <ul class="checks">
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5073FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>[Una manera en que los voluntarios pueden ayudar]</li>
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5073FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>[Una manera en que los voluntarios pueden ayudar]</li>
-                  <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5073FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>[Una manera en que los voluntarios pueden ayudar]</li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#5073FF"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.volunteerHelp1"
+                      >[Una manera en que los voluntarios pueden ayudar]</span
+                    >
+                  </li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#5073FF"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.volunteerHelp2"
+                      >[Una manera en que los voluntarios pueden ayudar]</span
+                    >
+                  </li>
+                  <li>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#5073FF"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7"></path></svg
+                    ><span data-site-content="contact.volunteerHelp3"
+                      >[Una manera en que los voluntarios pueden ayudar]</span
+                    >
+                  </li>
                 </ul>
               </div>
-              
+
               <div class="formcard b">
                 <h3>Formulario de interés para voluntarios</h3>
 
-                <p>
-                  Comparte tu interés en colaborar con Centro VIAS.
-                </p>
+                <p>Comparte tu interés en colaborar con Centro VIAS.</p>
 
                 <div class="form-status" data-form-status="voluntariado">
                   <strong>Formulario próximamente disponible</strong>
                   <p>
-                    Puedes comunicarte con nosotros para conocer
-                    las oportunidades de voluntariado.
+                    Puedes comunicarte con nosotros para conocer las
+                    oportunidades de voluntariado.
                   </p>
                 </div>
 
-                <a class="btn"
+                <a
+                  class="btn"
                   data-formulario="voluntariado"
                   role="link"
-                  aria-disabled="true">
+                  aria-disabled="true"
+                >
                   <span data-form-label>Formulario no disponible</span>
                   <span class="sr" data-nueva></span>
                 </a>
@@ -239,8 +507,8 @@
                 <p class="alt">
                   ¿Tienes preguntas? Escribe a
                   <a href="mailto:administracion@centrovias.com">
-                    administracion@centrovias.com
-                  </a>.
+                    administracion@centrovias.com </a
+                  >.
                 </p>
               </div>
             </div>
@@ -255,27 +523,116 @@
           <div class="panel-body">
             <dl class="info-list">
               <div>
-                <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></div>
-                <div><dt>Teléfono</dt><dd><a href="tel:+19392950020">939-295-0020</a></dd></div>
+                <div class="ico" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1F2A1D"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <dt>Teléfono</dt>
+                  <dd>
+                    <a
+                      href="tel:+19392950020"
+                      data-site-content="shared.phone"
+                      data-site-content-phone="shared.phone"
+                      >939-295-0020</a
+                    >
+                  </dd>
+                </div>
               </div>
               <div>
-                <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
-                <div><dt>Correo electrónico</dt><dd><a href="mailto:administracion@centrovias.com">administracion@centrovias.com</a></dd></div>
+                <div class="ico" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1F2A1D"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="M3 7l9 6 9-6"></path>
+                  </svg>
+                </div>
+                <div>
+                  <dt>Correo electrónico</dt>
+                  <dd>
+                    <a
+                      href="mailto:administracion@centrovias.com"
+                      data-site-content="shared.email"
+                      data-site-content-email="shared.email"
+                      >administracion@centrovias.com</a
+                    >
+                  </dd>
+                </div>
               </div>
               <div>
-                <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></div>
+                <div class="ico" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1F2A1D"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"
+                    ></path>
+                    <circle cx="12" cy="10" r="2.5"></circle>
+                  </svg>
+                </div>
                 <div>
                   <dt>Dirección</dt>
                   <dd>
-                    <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">
+                    <a
+                      data-site-content="shared.address"
+                      data-site-content-href="shared.mapUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       91 Calle Sol, esquina Molina, Ponce, Puerto Rico 00730
                     </a>
                   </dd>
                 </div>
               </div>
               <div>
-                <div class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F2A1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
-                <div><dt>Horario de oficina</dt><dd>9:00 a. m. a 4:00 p. m.</dd></div>
+                <div class="ico" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1F2A1D"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <dt>Horario de oficina</dt>
+                  <dd data-site-content="shared.officeHours">
+                    9:00 a. m. a 4:00 p. m.
+                  </dd>
+                </div>
               </div>
             </dl>
 
@@ -283,27 +640,80 @@
               <iframe
                 title="Mapa de la ubicación en Ponce, Puerto Rico"
                 src="https://maps.google.com/maps?q=18.0306133%2C-66.6116916&z=15&output=embed"
+                data-site-content-map
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen
               ></iframe>
             </div>
-            <p class="map-link"><a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">Abrir ubicación en Google Maps</a></p>
+            <p class="map-link">
+              <a
+                href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38"
+                data-site-content-href="shared.mapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir ubicación en Google Maps</a
+              >
+            </p>
 
             <div>
               <h3>Síguenos</h3>
               <ul class="social">
-                <li><a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr">Facebook</a></li>
-                <li><a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw">Instagram</a></li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr"
+                    data-site-content-href="shared.facebookUrl"
+                    data-site-content-hide-empty
+                    >Facebook</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw"
+                    data-site-content-href="shared.instagramUrl"
+                    data-site-content-hide-empty
+                    >Instagram</a
+                  >
+                </li>
               </ul>
             </div>
 
             <div class="box">
               <h3>¿Qué opción debo usar?</h3>
               <ul class="which">
-                <li><span class="d" style="background: #55934B" aria-hidden="true"></span><span><strong>Madres, padres y encargados:</strong> usen el formulario de solicitud o llamen.</span></li>
-                <li><span class="d" style="background: #5073FF" aria-hidden="true"></span><span><strong>Voluntarios:</strong> usen el formulario de voluntariado o escriban un correo.</span></li>
-                <li><span class="d" style="background: #E3C514" aria-hidden="true"></span><span><strong>Todas las demás personas:</strong> llamen o escriban un correo.</span></li>
+                <li>
+                  <span
+                    class="d"
+                    style="background: #55934b"
+                    aria-hidden="true"
+                  ></span
+                  ><span
+                    ><strong>Madres, padres y encargados:</strong> usen el
+                    formulario de solicitud o llamen.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    class="d"
+                    style="background: #5073ff"
+                    aria-hidden="true"
+                  ></span
+                  ><span
+                    ><strong>Voluntarios:</strong> usen el formulario de
+                    voluntariado o escriban un correo.</span
+                  >
+                </li>
+                <li>
+                  <span
+                    class="d"
+                    style="background: #e3c514"
+                    aria-hidden="true"
+                  ></span
+                  ><span
+                    ><strong>Todas las demás personas:</strong> llamen o
+                    escriban un correo.</span
+                  >
+                </li>
               </ul>
             </div>
           </div>
@@ -319,7 +729,8 @@
               alt="Logotipo de Centro VIAS"
             />
             <p>
-              Creando conexiones e independencia para adultos con discapacidades.
+              Creando conexiones e independencia para adultos con
+              discapacidades.
             </p>
           </div>
           <div>
@@ -327,8 +738,10 @@
             <p>
               <a href="../index.html">Inicio</a> ·
               <a href="../index.html#nosotros">Nosotros</a> ·
-              <a href="../Meet-The-Team-Page/Meet-The-Team-Page.html#titulo">Equipo</a> ·
-              <a href="../Activites-Page/Activites.html">Actividades</a> ·
+              <a href="../Meet-The-Team-Page/Meet-The-Team-Page.html#titulo"
+                >Equipo</a
+              >
+              · <a href="../Activites-Page/Activites.html">Actividades</a> ·
               <a href="#admisiones">Admisiones</a> ·
               <a href="../Donations-Page/Donations-Page.html">Donaciones</a> ·
               <a href="#contacto">Contacto</a>
@@ -337,9 +750,25 @@
           <div>
             <h3>Contacto</h3>
             <p>
-              <a href="tel:+19392950020">939-295-0020</a><br />
-              <a href="mailto:administracion@centrovias.com">administracion@centrovias.com</a><br />
-              <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">
+              <a
+                href="tel:+19392950020"
+                data-site-content="shared.phone"
+                data-site-content-phone="shared.phone"
+                >939-295-0020</a
+              ><br />
+              <a
+                href="mailto:administracion@centrovias.com"
+                data-site-content="shared.email"
+                data-site-content-email="shared.email"
+                >administracion@centrovias.com</a
+              ><br />
+              <a
+                href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38"
+                data-site-content="shared.address"
+                data-site-content-href="shared.mapUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 91 Calle Sol, esquina Molina<br />Ponce, Puerto Rico 00730
               </a>
             </p>
@@ -347,15 +776,27 @@
           <div>
             <h3>Síguenos</h3>
             <p>
-              <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr">Facebook</a> ·
-              <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw">Instagram</a>
+              <a
+                href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr"
+                data-site-content-href="shared.facebookUrl"
+                data-site-content-hide-empty
+                >Facebook</a
+              >
+              ·
+              <a
+                href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw"
+                data-site-content-href="shared.instagramUrl"
+                data-site-content-hide-empty
+                >Instagram</a
+              >
             </p>
           </div>
         </div>
         <div class="fb">© Centro VIAS</div>
       </div>
     </footer>
+    <script src="../site-content.js"></script>
     <script src="Contact-Admissions-Page.js"></script>
-  <script src="../photo-loader.js"></script>
+    <script src="../photo-loader.js"></script>
   </body>
 </html>
