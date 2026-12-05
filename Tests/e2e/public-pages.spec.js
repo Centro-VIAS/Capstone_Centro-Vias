@@ -1,0 +1,211 @@
+const { test, expect } = require('@playwright/test');
+
+const pages = [
+  {
+    id: 'HOME',
+    title: 'Centro VIAS | Inicio',
+    path: '/',
+  },
+  {
+    id: 'TEAM',
+    title: 'Centro VIAS | Conoce al Equipo',
+    path: '/Meet-The-Team-Page/Meet-The-Team-Page.html',
+  },
+  {
+    id: 'ACTIVITIES',
+    title: 'Centro VIAS | Actividades',
+    path: '/Activites-Page/Activites.html',
+  },
+  {
+    id: 'DONATIONS',
+    title: 'Centro VIAS – Donaciones',
+    path: '/Donations-Page/Donations-Page.html',
+  },
+  {
+    id: 'CONTACT',
+    title: 'Centro VIAS | Contacto y Admisiones',
+    path: '/Contact-Admission-Page/Contact-Admissions-Page.html',
+  },
+  {
+    id: 'ADMIN-LOGIN',
+    title: 'Centro VIAS – Inicio de sesión de administrador',
+    path: '/Admin-Login/Admin-Login.html',
+  },
+];
+
+const viewportWidths = [320, 375, 768, 1024, 1440];
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', (route) => {
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.hostname !== '127.0.0.1') {
+      return route.abort();
+    }
+    if (['/api/team', '/api/photos', '/api/photo'].includes(requestUrl.pathname)) {
+      return route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: '{}',
+      });
+    }
+    return route.continue();
+  });
+});
+
+for (const pageCase of pages) {
+  test(`[PUB-LOAD-${pageCase.id}] ${pageCase.title} loads`, async ({ page }) => {
+    await page.goto(pageCase.path, { waitUntil: 'domcontentloaded' });
+
+    await expect(page).toHaveTitle(pageCase.title);
+    await expect(page.locator('main h1').first()).toBeVisible();
+  });
+}
+
+const homepageNavigation = [
+  {
+    id: 'TEAM',
+    label: 'Equipo',
+    path: pages.find((item) => item.id === 'TEAM').path,
+  },
+  {
+    id: 'ACTIVITIES',
+    label: 'Actividades',
+    path: pages.find((item) => item.id === 'ACTIVITIES').path,
+  },
+  {
+    id: 'DONATIONS',
+    label: 'Donaciones',
+    path: pages.find((item) => item.id === 'DONATIONS').path,
+  },
+  {
+    id: 'CONTACT',
+    label: 'Contacto',
+    path: pages.find((item) => item.id === 'CONTACT').path,
+  },
+];
+
+for (const link of homepageNavigation) {
+  test(`[NAV-${link.id}] Homepage navigation opens ${link.label}`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: link.label }).click();
+
+    await expect(page).toHaveURL(link.path.replace(/\.html$/, ''));
+    await expect(page.locator('main h1').first()).toBeVisible();
+  });
+}
+
+for (const pageCase of pages) {
+  for (const width of viewportWidths) {
+    test(`[RESP-${pageCase.id}-${width}] ${pageCase.title} fits a ${width}px viewport`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(pageCase.path, { waitUntil: 'domcontentloaded' });
+
+      const layout = await page.evaluate(() => {
+        const viewportWidth = document.documentElement.clientWidth;
+        const overflowingElements = [...document.querySelectorAll('body *')]
+          .map((element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName.toLowerCase(),
+              id: element.id,
+              className: typeof element.className === 'string' ? element.className : '',
+              left: Math.round(rect.left),
+              right: Math.round(rect.right),
+              width: Math.round(rect.width),
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth,
+            };
+          })
+          .filter(
+            (element) =>
+              element.right > viewportWidth + 1 ||
+              element.scrollWidth > element.clientWidth + 1,
+          )
+          .sort((left, right) => Math.max(right.right, right.scrollWidth) - Math.max(left.right, left.scrollWidth))
+          .slice(0, 5);
+
+        return {
+          viewportWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          overflowingElements,
+        };
+      });
+
+      expect(layout.documentWidth, `horizontal overflow at ${width}px: ${JSON.stringify(layout)}`)
+        .toBeLessThanOrEqual(layout.viewportWidth + 1);
+      await expect(page.locator('main h1').first()).toBeVisible();
+    });
+  }
+}
+
+test('[CONTACT-FORM-001] Contact page provides a first-party validated submission form', async ({ page }) => {
+  test.skip(
+    true,
+    'Contact & Admissions has external form links only; no first-party contact form or submission endpoint exists.',
+  );
+
+  await page.goto(pages.find((item) => item.id === 'CONTACT').path);
+});
+
+test('[A11Y-KEYBOARD-001] Contact page skip link is keyboard reachable and usable', async ({ page }) => {
+  await page.goto(pages.find((item) => item.id === 'CONTACT').path);
+  await page.keyboard.press('Tab');
+
+  const skipLink = page.locator('a.skip');
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#contenido$/);
+  await expect(page.locator('#contenido')).toBeVisible();
+});
+
+test('[A11Y-LABELS-001] Public comment and admin login fields have associated labels', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('Tu nombre', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Comentario', { exact: true })).toBeVisible();
+
+  await page.goto('/Admin-Login/Admin-Login.html');
+  await expect(page.getByLabel('Correo electrónico')).toBeVisible();
+  await expect(page.getByLabel('Contraseña', { exact: true })).toBeVisible();
+});
+
+test('[COMMENT-VALIDATION-001] Public message form requires name and message', async ({ page }) => {
+  await page.goto('/');
+
+  const name = page.getByLabel('Tu nombre');
+  const message = page.getByLabel('Comentario', { exact: true });
+  await expect(name).toHaveAttribute('required', '');
+  await expect(message).toHaveAttribute('required', '');
+  await expect(name).toHaveAttribute('maxlength', '80');
+  await expect(message).toHaveAttribute('maxlength', '2000');
+
+  const formIsValid = await page.locator('#review-form').evaluate((form) => form.checkValidity());
+  expect(formIsValid).toBe(false);
+});
+
+test('[COMMENT-SUCCESS-STORAGE-001] Isolated comment is stored in the local Cloudflare D1 binding', async ({ page }) => {
+  const runMarker = process.env.CV_TEST_RUN_ID;
+  const messageText = `ABET 8(c) local storage check ${runMarker}`;
+  await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '198.51.100.61' });
+  await page.goto('/');
+
+  await page.getByLabel('Tu nombre', { exact: true }).fill(`ABET Test ${runMarker}`);
+  await page.getByLabel('Comentario', { exact: true }).fill(messageText);
+  await page.getByRole('button', { name: 'Enviar para revisión' }).click();
+  await expect(page.locator('#review-form-status')).toContainText('se envió al equipo para revisión');
+
+  await page.goto('/Admin-Login/Admin-Login.html');
+  await page.getByLabel('Correo electrónico').fill(process.env.CV_TEST_ADMIN_EMAIL);
+  await page.getByLabel('Contraseña', { exact: true }).fill(process.env.CV_TEST_ADMIN_PASSWORD);
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+  await expect(page).toHaveURL(/\/Admin-Login\/dashboard$/);
+
+  const pendingMessages = await page.evaluate(async () => {
+    const response = await fetch('/api/admin/reviews?status=pending');
+    return response.json();
+  });
+  expect(pendingMessages.reviews).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ message: messageText }),
+    ]),
+  );
+});

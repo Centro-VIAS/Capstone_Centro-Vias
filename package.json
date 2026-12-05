@@ -1,9 +1,11 @@
 {
   "scripts": {
     "prepare:pages": "node scripts/prepare-pages.js",
-    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-pages.ps1"
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-pages.ps1",
+    "test:e2e": "node Tests/run-e2e.js"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "wrangler": "^4.166.0"
   }
 }
