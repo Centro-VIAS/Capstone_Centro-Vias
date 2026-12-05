@@ -9,6 +9,8 @@ async function verifySession() {
 
 const reviewQueue = document.getElementById('review-queue');
 const reviewQueueStatus = document.getElementById('review-queue-status');
+const approvedReviewQueue = document.getElementById('approved-review-queue');
+const approvedReviewStatus = document.getElementById('approved-reviews-status');
 const siteContentForm = document.getElementById('site-content-form');
 const siteContentGroups = document.getElementById('site-content-groups');
 const siteContentStatus = document.getElementById('site-content-status');
@@ -176,10 +178,10 @@ function createPendingReview(review) {
   );
 
   approveButton.addEventListener('click', () =>
-    moderateReview(review.id, 'approved', article),
+    moderateReview(review, 'approved', article),
   );
   rejectButton.addEventListener('click', () =>
-    moderateReview(review.id, 'rejected', article),
+    moderateReview(review, 'rejected', article),
   );
 
   metadata.append(author, date);
@@ -188,15 +190,62 @@ function createPendingReview(review) {
   return article;
 }
 
-async function loadPendingReviews() {
+function createApprovedReview(review) {
+  const article = document.createElement('article');
+  article.className = 'approved-review';
+
+  const metadata = document.createElement('div');
+  metadata.className = 'approved-review-meta';
+
+  const author = document.createElement('strong');
+  author.textContent = review.authorName;
+
+  const date = document.createElement('time');
+  const submittedAt = new Date(Number(review.submittedAt));
+  if (!Number.isNaN(submittedAt.getTime())) {
+    date.dateTime = submittedAt.toISOString();
+    date.textContent = submittedAt.toLocaleString('es-PR');
+  }
+
+  const message = document.createElement('p');
+  message.className = 'approved-review-message';
+  message.textContent = review.message;
+
+  const actions = document.createElement('div');
+  actions.className = 'approved-review-actions';
+  const deleteButton = document.createElement('button');
+  deleteButton.className = 'btn o';
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Eliminar permanentemente';
+  deleteButton.setAttribute(
+    'aria-label',
+    `Eliminar permanentemente el comentario de ${review.authorName}`,
+  );
+  deleteButton.addEventListener('click', () =>
+    deleteApprovedReview(review.id, review.authorName, article),
+  );
+
+  metadata.append(author, date);
+  actions.append(deleteButton);
+  article.append(metadata, message, actions);
+  return article;
+}
+
+async function loadCommentQueues() {
   reviewQueueStatus.textContent = 'Cargando comentarios pendientes...';
   reviewQueueStatus.classList.remove('moderation-error');
+  approvedReviewStatus.textContent = 'Cargando comentarios aprobados...';
+  approvedReviewStatus.classList.remove('moderation-error');
   try {
     const response = await fetch('/api/admin/reviews', {
       credentials: 'same-origin',
     });
     const result = await response.json();
-    if (!response.ok || !Array.isArray(result.reviews)) {
+    if (
+      !response.ok ||
+      !Array.isArray(result.reviews) ||
+      !Array.isArray(result.approvedReviews)
+    ) {
       throw new Error(result.error || 'No se pudieron cargar los comentarios.');
     }
 
@@ -204,15 +253,24 @@ async function loadPendingReviews() {
     reviewQueueStatus.textContent = result.reviews.length
       ? `${result.reviews.length} comentario(s) pendiente(s).`
       : 'No hay comentarios pendientes.';
+    approvedReviewQueue.replaceChildren(
+      ...result.approvedReviews.map(createApprovedReview),
+    );
+    approvedReviewStatus.textContent = result.approvedReviews.length
+      ? `${result.approvedReviews.length} comentario(s) aprobado(s).`
+      : 'No hay comentarios aprobados.';
   } catch (error) {
-    console.error('Could not load pending comments:', error);
+    console.error('Could not load admin comments:', error);
     reviewQueueStatus.textContent =
-      error.message || 'No se pudieron cargar los comentarios pendientes.';
+      error.message || 'No se pudieron cargar los comentarios.';
     reviewQueueStatus.classList.add('moderation-error');
+    approvedReviewStatus.textContent =
+      error.message || 'No se pudieron cargar los comentarios aprobados.';
+    approvedReviewStatus.classList.add('moderation-error');
   }
 }
 
-async function moderateReview(id, status, article) {
+async function moderateReview(review, status, article) {
   const buttons = article.querySelectorAll('button');
   buttons.forEach((button) => {
     button.disabled = true;
@@ -224,7 +282,7 @@ async function moderateReview(id, status, article) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ id, status }),
+      body: JSON.stringify({ id: review.id, status }),
     });
     const result = await response.json();
     if (!response.ok) {
@@ -232,9 +290,7 @@ async function moderateReview(id, status, article) {
     }
 
     article.remove();
-    reviewQueueStatus.textContent = reviewQueue.children.length
-      ? 'La decisión se guardó. Quedan comentarios pendientes.'
-      : 'La decisión se guardó. No hay comentarios pendientes.';
+    await loadCommentQueues();
   } catch (error) {
     console.error('Could not moderate comment:', error);
     reviewQueueStatus.textContent =
@@ -243,6 +299,44 @@ async function moderateReview(id, status, article) {
     buttons.forEach((button) => {
       button.disabled = false;
     });
+  }
+}
+
+async function deleteApprovedReview(id, authorName, article) {
+  if (
+    !window.confirm(
+      `¿Eliminar permanentemente el comentario de ${authorName}? Esta acción no se puede deshacer.`,
+    )
+  ) {
+    return;
+  }
+
+  const deleteButton = article.querySelector('button');
+  deleteButton.disabled = true;
+  approvedReviewStatus.classList.remove('moderation-error');
+
+  try {
+    const response = await fetch('/api/admin/reviews', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'No se pudo eliminar el comentario.');
+    }
+
+    article.remove();
+    approvedReviewStatus.textContent = approvedReviewQueue.children.length
+      ? 'Comentario eliminado. Quedan comentarios aprobados.'
+      : 'Comentario eliminado. No hay comentarios aprobados.';
+  } catch (error) {
+    console.error('Could not delete approved comment:', error);
+    approvedReviewStatus.textContent =
+      error.message || 'No se pudo eliminar el comentario.';
+    approvedReviewStatus.classList.add('moderation-error');
+    deleteButton.disabled = false;
   }
 }
 
@@ -389,7 +483,7 @@ document.getElementById('logoutButton').addEventListener('click', async function
 
 verifySession().then((authenticated) => {
   if (authenticated) {
-    loadPendingReviews();
+    loadCommentQueues();
     loadSiteContent();
   }
 });
