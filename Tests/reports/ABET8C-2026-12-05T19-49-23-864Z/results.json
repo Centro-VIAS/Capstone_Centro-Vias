@@ -1,0 +1,2019 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\playwright.config.js"
+    ],
+    "configFile": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\playwright.config.js",
+    "rootDir": "C:/Users/Pitito/Documents/Capstone/Capstone_Centro-Vias/Tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Pitito/Documents/Capstone/Capstone_Centro-Vias/Tests/reports/ABET8C-2026-12-05T19-49-23-864Z/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Pitito/Documents/Capstone/Capstone_Centro-Vias/Tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\reports\\ABET8C-2026-12-05T19-49-23-864Z\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e",
+        "snapshotDir": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:58506",
+          "browserName": "chromium",
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\reports\\ABET8C-2026-12-05T19-49-23-864Z\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\reports\\ABET8C-2026-12-05T19-49-23-864Z\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "backend-admin.spec.js",
+      "file": "backend-admin.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "[AUTH-UNAUTHORIZED-001] Protected dashboard and admin APIs reject unauthenticated access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 151,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:28.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-4089b02573ab51e4a524",
+          "file": "backend-admin.spec.js",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "[AUTH-INVALID-001] Invalid administrator credentials are rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 224,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:28.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-66f5830e02718ab8b01a",
+          "file": "backend-admin.spec.js",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "[AUTH-VALID-SESSION-001] Generated test administrator can sign in and retain session after refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 301,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:28.937Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-74d98984e808b6727dc2",
+          "file": "backend-admin.spec.js",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "[AUTH-LOGOUT-001] Logout clears the local session and protects the dashboard again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 334,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:29.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-0b898ab5976c20382206",
+          "file": "backend-admin.spec.js",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "[AUTH-RATE-LIMIT-001] Sixth failed login attempt is rate limited",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:29.586Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-897d777f8b2529ccb74b",
+          "file": "backend-admin.spec.js",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "[AUTH-COMMENT-RATE-001] Repeated public message is rejected during the cooldown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:29.906Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-f357eacc61e5c9cb0ed7",
+          "file": "backend-admin.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "[PHOTO-VALIDATION-001] Invalid photo slot, MIME type, and file size are rejected before GitHub writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:30.026Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-2467dfb552a47fb0331f",
+          "file": "backend-admin.spec.js",
+          "line": 122,
+          "column": 1
+        },
+        {
+          "title": "[FORMS-VALIDATION-001] Unsafe Google Forms URLs are rejected without changing stored links",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:30.520Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-e1c57d36d81eba37cf0c",
+          "file": "backend-admin.spec.js",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "[FORMS-SAVE-001] Valid Google Forms link can be saved to an isolated GitHub test repository",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "A successful save writes to GitHub; no isolated GitHub test repository/token is configured, so no remote write is attempted.",
+                  "location": {
+                    "file": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e\\backend-admin.spec.js",
+                    "line": 172,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:30.752Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "A successful save writes to GitHub; no isolated GitHub test repository/token is configured, so no remote write is attempted.",
+                      "location": {
+                        "file": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e\\backend-admin.spec.js",
+                        "line": 172,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "bb626c9984a4366bec6e-653f2393001e054e69fc",
+          "file": "backend-admin.spec.js",
+          "line": 171,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "public-pages.spec.js",
+      "file": "public-pages.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "[PUB-LOAD-HOME] Centro VIAS | Inicio loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:30.799Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-b416eebef42c80f146b8",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[PUB-LOAD-TEAM] Centro VIAS | Conoce al Equipo loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:30.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-d511271753b3abf5b483",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[PUB-LOAD-ACTIVITIES] Centro VIAS | Actividades loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.033Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-1d04395ae8cf41ab0c58",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[PUB-LOAD-DONATIONS] Centro VIAS – Donaciones loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.156Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-33faa76342323815dfd6",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[PUB-LOAD-CONTACT] Centro VIAS | Contacto y Admisiones loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.282Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-fd1b7b0168127d9cf9e1",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[PUB-LOAD-ADMIN-LOGIN] Centro VIAS – Inicio de sesión de administrador loads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 87,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-4a66b29eb01366d9d99b",
+          "file": "public-pages.spec.js",
+          "line": 56,
+          "column": 3
+        },
+        {
+          "title": "[NAV-TEAM] Homepage navigation opens Equipo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 163,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.504Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-e44bfe553f1a8f98f7e6",
+          "file": "public-pages.spec.js",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "[NAV-ACTIVITIES] Homepage navigation opens Actividades",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.672Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-615a86bb5935f21e3ab7",
+          "file": "public-pages.spec.js",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "[NAV-DONATIONS] Homepage navigation opens Donaciones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:31.867Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-8c02f8eeb2b0be8ffec2",
+          "file": "public-pages.spec.js",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "[NAV-CONTACT] Homepage navigation opens Contacto",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.052Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-644a48b9a24e68ab1bc4",
+          "file": "public-pages.spec.js",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "[RESP-HOME-320] Centro VIAS | Inicio fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.229Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-426eca7a0327b606e0d9",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-HOME-375] Centro VIAS | Inicio fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.350Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-21f7e463e87199ecdbf0",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-HOME-768] Centro VIAS | Inicio fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.469Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-f029fd04f2f966eff43b",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-HOME-1024] Centro VIAS | Inicio fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.593Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-0d38080f3ce7446cc869",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-HOME-1440] Centro VIAS | Inicio fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-9c5c8b795f79227cce2a",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-TEAM-320] Centro VIAS | Conoce al Equipo fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.826Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-434a34951aad821b4de6",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-TEAM-375] Centro VIAS | Conoce al Equipo fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:32.942Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-1e57dcbe77df3de80785",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-TEAM-768] Centro VIAS | Conoce al Equipo fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 98,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.052Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-26af4e4a36fc7495504d",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-TEAM-1024] Centro VIAS | Conoce al Equipo fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 108,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.155Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-5bf34209976fb56bb28b",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-TEAM-1440] Centro VIAS | Conoce al Equipo fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 110,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.269Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-80ee9693ea491681fc20",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ACTIVITIES-320] Centro VIAS | Actividades fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 110,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.386Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-8454bf3e1249d8f05f6d",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ACTIVITIES-375] Centro VIAS | Actividades fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 112,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.500Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-a723ce3eea293c889ffd",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ACTIVITIES-768] Centro VIAS | Actividades fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 114,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-46cb646d4d49fd116c5b",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ACTIVITIES-1024] Centro VIAS | Actividades fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-42a73853a7f1eeceaee5",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ACTIVITIES-1440] Centro VIAS | Actividades fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.857Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-e3ba10f7f0ac9c314378",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-DONATIONS-320] Centro VIAS – Donaciones fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:33.979Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-7cad8992e1e94f083dc0",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-DONATIONS-375] Centro VIAS – Donaciones fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.102Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-67802c2046b2a45a4d5a",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-DONATIONS-768] Centro VIAS – Donaciones fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.224Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-bdb32613f916c6aff021",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-DONATIONS-1024] Centro VIAS – Donaciones fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-575bc5ed8193f9f97329",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-DONATIONS-1440] Centro VIAS – Donaciones fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-4ef6a8a67ab5ff738f99",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-CONTACT-320] Centro VIAS | Contacto y Admisiones fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-112d94241698f11879e6",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-CONTACT-375] Centro VIAS | Contacto y Admisiones fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-748fb585671b695a0e3f",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-CONTACT-768] Centro VIAS | Contacto y Admisiones fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.858Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-55a185b4fd27966f6c1b",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-CONTACT-1024] Centro VIAS | Contacto y Admisiones fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:34.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-4591c73a9ad2f814c813",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-CONTACT-1440] Centro VIAS | Contacto y Admisiones fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.134Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-079c4e0987daa62ba59d",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ADMIN-LOGIN-320] Centro VIAS – Inicio de sesión de administrador fits a 320px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 95,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.280Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-e65e2b5cf11268843049",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ADMIN-LOGIN-375] Centro VIAS – Inicio de sesión de administrador fits a 375px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.382Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-5e251ef1728749bd51e4",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ADMIN-LOGIN-768] Centro VIAS – Inicio de sesión de administrador fits a 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 98,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.492Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-ac882720a0e5cb7bcc9f",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ADMIN-LOGIN-1024] Centro VIAS – Inicio de sesión de administrador fits a 1024px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 95,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.596Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-ec776cec1fcbf24bba2a",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[RESP-ADMIN-LOGIN-1440] Centro VIAS – Inicio de sesión de administrador fits a 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 92,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.699Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-d167aa2c8554b6e8db67",
+          "file": "public-pages.spec.js",
+          "line": 99,
+          "column": 5
+        },
+        {
+          "title": "[CONTACT-FORM-001] Contact page provides a first-party validated submission form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Contact & Admissions has external form links only; no first-party contact form or submission endpoint exists.",
+                  "location": {
+                    "file": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e\\public-pages.spec.js",
+                    "line": 142,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 33,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.797Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Contact & Admissions has external form links only; no first-party contact form or submission endpoint exists.",
+                      "location": {
+                        "file": "C:\\Users\\Pitito\\Documents\\Capstone\\Capstone_Centro-Vias\\Tests\\e2e\\public-pages.spec.js",
+                        "line": 142,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-e3dcf7ecb7af3a70d820",
+          "file": "public-pages.spec.js",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "[A11Y-KEYBOARD-001] Contact page skip link is keyboard reachable and usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.837Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-deff75776d4e4688e223",
+          "file": "public-pages.spec.js",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "[A11Y-LABELS-001] Public comment and admin login fields have associated labels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:35.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-8972177a07b1876a699b",
+          "file": "public-pages.spec.js",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "[COMMENT-VALIDATION-001] Public message form requires name and message",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:36.175Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-6f96cfdbca8153cf7fa6",
+          "file": "public-pages.spec.js",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "[COMMENT-SUCCESS-STORAGE-001] Isolated comment is stored in the local Cloudflare D1 binding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T19:49:36.319Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50a101a379cf1a2f5b99-4556be282f055ba29cf9",
+          "file": "public-pages.spec.js",
+          "line": 185,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T19:49:28.195Z",
+    "duration": 8583.976,
+    "expected": 52,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

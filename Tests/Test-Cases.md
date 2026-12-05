@@ -115,3 +115,19 @@ The purpose is to verify that the pages display correctly, navigation works as e
 | TC-005 | Responsive Layout | Fail |
 | TC-006 | Image Display | Not Tested |
 | TC-007 | Lighthouse Performance Audit | Completed |
+
+## 4. Automated ABET 8(c) Results
+
+The automated Playwright cases are defined in `e2e/`. Each execution writes a separate `case-results.md` with a test ID, feature, procedure, expected and actual result, Pass/Fail/Skipped status, execution date, and an HTML report reference. Result folders are timestamped under `reports/`; older manual results and Lighthouse reports remain unchanged.
+
+Automated coverage includes public page loading and navigation, five viewport widths, the existing public comments form and local D1 storage, admin login/session/logout/authorization/rate limiting, photo and Google Forms validation, keyboard navigation, and form labels.
+
+The Contact & Admissions page has external application-form links but no first-party contact submission endpoint; first-party contact form tests are therefore recorded as skipped. Successful GitHub-backed form saves and photo uploads are also skipped unless a dedicated isolated test repository is configured. No automated test writes to production or deletes real messages/photos.
+
+### Latest automated run — 2026-12-05
+
+The local Wrangler/Chromium run executed 54 cases: **52 passed, 0 failed, and 2 were skipped**. All homepage and public-page responsive checks passed at 320, 375, 768, 1024, and 1440 pixels. The two skipped cases are the first-party Contact form test (that feature is not implemented) and a successful Google Forms save (which requires a dedicated isolated GitHub test repository and token).
+
+The per-case status, procedure, expected/actual results, execution date, and evidence links are recorded in [the generated case results](./reports/ABET8C-2026-12-05T19-47-02-134Z/case-results.md) and [the interactive Playwright report](./reports/ABET8C-2026-12-05T19-47-02-134Z/playwright-report/index.html).
+
+The earlier run remains preserved at [its case results](./reports/ABET8C-2026-12-05T19-45-00-923Z/case-results.md) and [its interactive Playwright report](./reports/ABET8C-2026-12-05T19-45-00-923Z/playwright-report/index.html). It recorded 48 passed, 4 failed, and 2 skipped; the four responsive failures were the homepage checks at 320, 375, 768, and 1024 pixels. A narrowly scoped homepage CSS correction was subsequently made, and the latest run verified those checks now pass.

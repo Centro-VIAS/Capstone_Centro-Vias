@@ -76,6 +76,9 @@ header {
 .hd img {
   display: block;
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav {
@@ -497,22 +500,6 @@ nav a.on {
   background: var(--green);
 }
 
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  padding: 24px;
-  background: var(--green-dark);
-  color: #fff;
-  font-size: 14px;
-}
-
-.site-footer a {
-  color: #fff;
-  font-weight: 700;
-}
-
 @media (max-width: 900px) {
   .hd {
     flex-direction: column;
@@ -543,17 +530,45 @@ nav a.on {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 42px 24px 30px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: clamp(32px, 8vw, 42px) clamp(18px, 6vw, 24px) 26px;
+    text-align: center;
+  }
+
+  .hero-content {
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 0.08em;
   }
 
   .hero h1 {
-    font-size: clamp(38px, 11vw, 54px);
+    margin-right: auto;
+    margin-left: auto;
+    font-size: clamp(32px, 10vw, 46px);
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    margin: 16px auto 0;
+    font-size: 16px;
+  }
+
+  .button-light {
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 10px 14px;
+    white-space: normal;
+    flex-wrap: wrap;
   }
 
   .hero-art {
     height: 235px;
+    margin: 8px auto 0;
     transform: scale(0.88);
   }
 
@@ -563,6 +578,10 @@ nav a.on {
     width: 226px;
     height: 174px;
     padding: 28px 42px;
+  }
+
+  .art-caption {
+    font-size: 20px;
   }
 
   .activity-section {
@@ -631,6 +650,18 @@ nav a.on {
   }
 }
 
+@media (max-width: 360px) {
+  .hero {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .art-caption {
+    padding: 24px 34px;
+    font-size: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -657,6 +688,9 @@ header {
 
 .hd img {
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav a {

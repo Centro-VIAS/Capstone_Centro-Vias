@@ -11,6 +11,7 @@
       content="Conoce Centro VIAS, una comunidad para que adultos con discapacidades puedan conectar, aprender y socializar."
     />
     <title>Centro VIAS | Inicio</title>
+    <link rel="canonical" href="https://centrovias.com/" />
     <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <style>
 :root {
@@ -77,6 +78,9 @@ header {
 .hd img {
   display: block;
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav {
@@ -437,6 +441,12 @@ nav a.on {
   background: var(--blue);
 }
 
+@media (max-width: 1280px) {
+  .gallery::after {
+    right: 0;
+  }
+}
+
 .gallery .photo-placeholder {
   min-height: 270px;
   box-shadow: 0 4px 14px #00000012;
@@ -606,48 +616,6 @@ nav a.on {
   font-weight: 600;
 }
 
-.site-footer {
-  border-top: 8px solid var(--green);
-}
-
-.footer-content {
-  width: min(1120px, calc(100% - 48px));
-  min-height: 180px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 28px;
-  margin: 0 auto;
-  padding: 28px 0;
-}
-
-.footer-details {
-  display: grid;
-  gap: 18px;
-  font-size: 14px;
-}
-
-.footer-details.right {
-  text-align: right;
-}
-
-.footer-details p {
-  margin-top: 4px;
-}
-
-.footer-logo {
-  width: 190px;
-  max-height: 130px;
-  object-fit: contain;
-}
-
-.footer-bottom {
-  padding: 12px 24px;
-  background: #f5f7f2;
-  text-align: center;
-  font-size: 13px;
-}
-
 @media (max-width: 760px) {
   .hd {
     flex-direction: column;
@@ -752,20 +720,6 @@ nav a.on {
     grid-template-columns: 1fr;
   }
 
-  .footer-content {
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-    gap: 24px 14px;
-  }
-
-  .footer-logo {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .footer-details.right {
-    text-align: right;
-  }
 }
 
 .hd {
@@ -781,6 +735,9 @@ nav a.on {
 .hd img {
   display: block;
   height: 68px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 nav a {
@@ -819,11 +776,12 @@ nav a:focus-visible {
 }
 
     </style>
+    <link rel="stylesheet" href="/footer.css" />
   </head>
   <body>
   <header>
     <div class="hd">
-      <img src="Images/cropped-logo.png" alt="Logotipo de Centro VIAS" />
+      <img src="Images/cropped-logo.png" alt="Logotipo de Centro VIAS" width="993" height="610" />
       <nav aria-label="Navegación principal">
         <a href="index.html" class="on">Inicio</a>
         <a href="Meet-The-Team-Page/Meet-The-Team-Page.html">Equipo</a>
@@ -966,7 +924,7 @@ nav a:focus-visible {
           </p>
         </div>
       </div>
-      <img class="footer-logo" src="Images/logo.png" alt="Centro VIAS: vida inclusiva, aprendizaje y socialización" />
+      <img class="footer-logo" src="Images/logo.png" alt="Centro VIAS: vida inclusiva, aprendizaje y socialización" width="1280" height="1024" loading="lazy" decoding="async" />
       <div class="footer-details right">
         <div><strong>Correo electrónico</strong><p><a href="mailto:administracion@centrovias.com" data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a></p></div>
         <div><strong>Teléfono</strong><p><a href="tel:+19392950020" data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a></p></div>
@@ -974,8 +932,8 @@ nav a:focus-visible {
     </div>
     <div class="footer-bottom">© Centro VIAS</div>
   </footer>
-<script src="site-content.js"></script>
-<script src="photo-loader.js"></script>
-<script src="reviews.js"></script>
+<script src="site-content.js" defer></script>
+<script src="photo-loader.js" defer></script>
+<script src="reviews.js" defer></script>
 </body>
 </html>

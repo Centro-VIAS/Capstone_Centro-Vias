@@ -22,6 +22,9 @@ async function loadPublicPhotos() {
       : `/${entry.path}`;
     image.alt = entry.alt || '';
     image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 1280;
+    image.height = 1024;
     image.style.width = '100%';
     image.style.height = '100%';
     image.style.objectFit = 'cover';
@@ -117,6 +120,10 @@ async function uploadInlinePhoto(slot, file) {
     const image = document.createElement('img');
     image.src = preview;
     image.alt = slot.dataset.imageAlt || '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 1280;
+    image.height = 1024;
     image.style.width = '100%';
     image.style.height = '100%';
     image.style.objectFit = 'cover';

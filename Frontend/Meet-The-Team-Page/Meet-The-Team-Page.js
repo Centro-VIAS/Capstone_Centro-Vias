@@ -121,6 +121,9 @@ function crearTarjeta(persona, indice) {
 
     img.alt = persona.alt || persona.nombre;
     img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 1280;
+    img.height = 1024;
 
     if (persona.foto.startsWith("Images/photos/")) {
       img.onerror = () => {

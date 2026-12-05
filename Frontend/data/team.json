@@ -1,4 +1,3 @@
-
 {
   "profiles": [
     {
@@ -20,15 +19,6 @@
       "categoria": "encargado"
     },
     {
-      "id": "team-profile-1795555767319",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona.]",
-      "foto": "",
-      "alt": "",
-      "categoria": "encargado"
-    },
-    {
       "id": "team-profile-voluntario-1795558923228",
       "nombre": "[Nombre completo]",
       "rol": "[Cargo]",
@@ -45,6 +35,15 @@
       "foto": "",
       "alt": "",
       "categoria": "voluntario"
+    },
+    {
+      "id": "team-profile-1796497518252",
+      "nombre": "Saul",
+      "rol": "[SE]",
+      "bio": "Testing",
+      "foto": "Images/photos/team-profile-1796497518252-2bbf63ad-9dfc-459d-a9d3-3b1951238ed1.jpg",
+      "alt": "Saul",
+      "categoria": "encargado"
     }
   ]
 }

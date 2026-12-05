@@ -10,10 +10,15 @@
   </head>
   <body>
     <header>
-      <div class="hd" style="max-width: 1200px; margin: auto">
-        <div style="display: flex; align-items: center; gap: 14px">
-          <img src="../Images/cropped-logo.png" alt="Logotipo de Centro VIAS" />
-          <b style="color: var(--gd); font-size: 18px">Centro VIAS · Administración</b>
+      <div class="hd dashboard-header" style="max-width: 1200px; margin: auto">
+        <div class="dashboard-brand">
+          <img
+            src="../Images/cropped-logo.png"
+            alt="Logotipo de Centro VIAS"
+            width="993"
+            height="610"
+          />
+          <b class="dashboard-brand-title">Centro VIAS · Administración</b>
         </div>
         <nav aria-label="Navegación de administración">
           <a href="../index.html">Inicio</a>
@@ -22,7 +27,7 @@
           <a href="../Donations-Page/Donations-Page.html">Donaciones</a>
           <a href="../Contact-Admission-Page/Contact-Admissions-Page.html">Contacto</a>
         </nav>
-        <button class="btn o" id="logoutButton" type="button" style="min-height: 40px">Cerrar sesión</button>
+        <button class="btn o dashboard-logout" id="logoutButton" type="button" style="min-height: 40px">Cerrar sesión</button>
       </div>
     </header>
     <main class="w" style="min-height: 620px; padding-top: 32px">
@@ -69,9 +74,14 @@
       </section>
       <section class="card moderation" aria-labelledby="review-queue-title">
         <h2 id="review-queue-title">Comentarios pendientes de revisión</h2>
-        <p class="mut" id="review-queue-status" role="status" aria-live="polite">
-          Cargando comentarios pendientes...
-        </p>
+        <div class="review-queue-toolbar">
+          <p class="mut" id="review-queue-status" role="status" aria-live="polite">
+            Cargando comentarios pendientes...
+          </p>
+          <button class="btn o review-queue-refresh" id="review-queue-refresh" type="button">
+            Actualizar comentarios
+          </button>
+        </div>
         <div class="review-queue" id="review-queue"></div>
       </section>
       <section class="card moderation" aria-labelledby="approved-reviews-title">
@@ -91,9 +101,10 @@
         <div class="fb" style="border: 0; margin: 0; padding: 0">
           © Centro VIAS
         </div>
-      </div>
-    </footer>
-    <script src="content-fields.js"></script>
-    <script src="dashboard.js"></script>
+        <div class="review-queue" id="approved-review-list"></div>
+      </section>
+    </main>
+    <script src="content-fields.js" defer></script>
+    <script src="dashboard.js" defer></script>
   </body>
 </html>
