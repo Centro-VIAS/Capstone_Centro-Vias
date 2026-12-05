@@ -1,4 +1,3 @@
-
 {
   "profiles": [
     {
@@ -21,11 +20,11 @@
     },
     {
       "id": "team-profile-1795555767319",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona.]",
-      "foto": "",
-      "alt": "",
+      "nombre": "Saul E",
+      "rol": "[SE]",
+      "bio": "Test",
+      "foto": "Images/photos/team-profile-1795555767319-18d310b5-41a7-4100-be7d-51bed7161498.jpg",
+      "alt": "Saul E",
       "categoria": "encargado"
     },
     {
