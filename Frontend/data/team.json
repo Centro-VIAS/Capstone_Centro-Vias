@@ -1,55 +1,20 @@
+
 {
   "profiles": [
     {
       "id": "team-profile-1",
-      "nombre": "Saul E. Caban Torres",
-      "rol": "[S.E.]",
-      "bio": "Testing message saves",
-      "foto": "Images/photos/team-profile-1-0c18106d-c2f1-419a-ad3a-bc91d19e1724.jpg",
-      "alt": "Saul E. Caban Torres",
-      "categoria": "encargado"
-    },
-    {
-      "id": "team-profile-6",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona y lo que hace en Centro Vías.]",
+      "nombre": "Stephanie Suárez Ortiz",
+      "rol": "Directora",
+      "bio": "",
       "foto": "",
       "alt": "",
       "categoria": "encargado"
     },
     {
-      "id": "team-profile-3",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona y lo que hace en Centro Vías.]",
-      "foto": "",
-      "alt": "",
-      "categoria": "encargado"
-    },
-    {
-      "id": "team-profile-4",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona y lo que hace en Centro Vías.]",
-      "foto": "",
-      "alt": "",
-      "categoria": "encargado"
-    },
-    {
-      "id": "team-profile-5",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona y lo que hace en Centro Vías.]",
-      "foto": "",
-      "alt": "",
-      "categoria": "encargado"
-    },
-    {
-      "id": "team-profile-6",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona y lo que hace en Centro Vías.]",
+      "id": "team-profile-2",
+      "nombre": "Natalia María Ramírez",
+      "rol": "Subdirectora",
+      "bio": "",
       "foto": "",
       "alt": "",
       "categoria": "encargado"
@@ -71,6 +36,15 @@
       "foto": "",
       "alt": "",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-voluntario-1796172308072",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "voluntario"
     }
   ]
 }
