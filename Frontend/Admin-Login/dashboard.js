@@ -9,10 +9,13 @@ async function verifySession() {
 
 const reviewQueue = document.getElementById('review-queue');
 const reviewQueueStatus = document.getElementById('review-queue-status');
+const reviewQueueRefresh = document.getElementById('review-queue-refresh');
 const siteContentForm = document.getElementById('site-content-form');
 const siteContentGroups = document.getElementById('site-content-groups');
 const siteContentStatus = document.getElementById('site-content-status');
 let originalSiteContent = {};
+let pendingReviewLoadInProgress = false;
+let reviewModerationInProgress = false;
 const contentGroupLabels = {
   shared: 'Información compartida',
   home: 'Página de inicio',
@@ -188,12 +191,24 @@ function createPendingReview(review) {
   return article;
 }
 
-async function loadPendingReviews() {
-  reviewQueueStatus.textContent = 'Cargando comentarios pendientes...';
+async function loadPendingReviews(announceLoading = false) {
+  if (pendingReviewLoadInProgress || reviewModerationInProgress) return;
+
+  pendingReviewLoadInProgress = true;
+  reviewQueueRefresh.disabled = true;
+  const originalRefreshText = reviewQueueRefresh.textContent;
+  reviewQueueRefresh.textContent = 'Actualizando...';
+  reviewQueue.querySelectorAll('button').forEach((button) => {
+    button.disabled = true;
+  });
+  if (announceLoading) {
+    reviewQueueStatus.textContent = 'Actualizando comentarios...';
+  }
   reviewQueueStatus.classList.remove('moderation-error');
   try {
     const response = await fetch('/api/admin/reviews', {
       credentials: 'same-origin',
+      cache: 'no-store',
     });
     const result = await response.json();
     if (!response.ok || !Array.isArray(result.reviews)) {
@@ -209,10 +224,20 @@ async function loadPendingReviews() {
     reviewQueueStatus.textContent =
       error.message || 'No se pudieron cargar los comentarios pendientes.';
     reviewQueueStatus.classList.add('moderation-error');
+  } finally {
+    pendingReviewLoadInProgress = false;
+    reviewQueueRefresh.disabled = false;
+    reviewQueueRefresh.textContent = originalRefreshText;
+    reviewQueue.querySelectorAll('button').forEach((button) => {
+      button.disabled = false;
+    });
   }
 }
 
 async function moderateReview(id, status, article) {
+  if (pendingReviewLoadInProgress || reviewModerationInProgress) return;
+
+  reviewModerationInProgress = true;
   const buttons = article.querySelectorAll('button');
   buttons.forEach((button) => {
     button.disabled = true;
@@ -243,6 +268,8 @@ async function moderateReview(id, status, article) {
     buttons.forEach((button) => {
       button.disabled = false;
     });
+  } finally {
+    reviewModerationInProgress = false;
   }
 }
 
@@ -342,11 +369,12 @@ async function loadSiteContent() {
 
 siteContentForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  siteContentStatus.classList.remove(
+    'moderation-error',
+    'save-success',
+    'is-saving',
+  );
   const submitButton = siteContentForm.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-  siteContentStatus.textContent = 'Guardando cambios...';
-  siteContentStatus.classList.remove('moderation-error', 'save-success');
-
   const content = Object.fromEntries(
     Array.from(new FormData(siteContentForm).entries()).filter(
       ([key, value]) => value !== originalSiteContent[key],
@@ -354,9 +382,15 @@ siteContentForm.addEventListener('submit', async (event) => {
   );
   if (Object.keys(content).length === 0) {
     siteContentStatus.textContent = 'No hay cambios para guardar.';
-    submitButton.disabled = false;
     return;
   }
+
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Guardando...';
+  siteContentForm.setAttribute('aria-busy', 'true');
+  siteContentStatus.textContent = 'Guardando cambios...';
+  siteContentStatus.classList.add('is-saving');
 
   try {
     const response = await fetch('/api/admin/site-content', {
@@ -380,8 +414,15 @@ siteContentForm.addEventListener('submit', async (event) => {
     siteContentStatus.classList.add('moderation-error');
   } finally {
     submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+    siteContentForm.setAttribute('aria-busy', 'false');
+    siteContentStatus.classList.remove('is-saving');
   }
 });
+
+reviewQueueRefresh.addEventListener('click', () =>
+  loadPendingReviews(true),
+);
 
 document.getElementById('logoutButton').addEventListener('click', async function () {
   await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
@@ -392,5 +433,8 @@ verifySession().then((authenticated) => {
   if (authenticated) {
     loadPendingReviews();
     loadSiteContent();
+    window.setInterval(() => {
+      if (!document.hidden) loadPendingReviews();
+    }, 30000);
   }
 });

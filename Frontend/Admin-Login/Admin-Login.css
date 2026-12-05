@@ -364,9 +364,31 @@ nav a.on {
   color: #9a3412;
 }
 
+.content-editor-status.is-saving {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-editor-status.is-saving::before {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  animation: content-save-spin 700ms linear infinite;
+}
+
 .content-editor-status.save-success {
   color: #276749;
   animation: content-save-confirmation 650ms ease-out;
+}
+
+@keyframes content-save-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes content-save-confirmation {
@@ -384,7 +406,8 @@ nav a.on {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .content-editor-status.save-success {
+  .content-editor-status.save-success,
+  .content-editor-status.is-saving::before {
     animation: none;
   }
 }
@@ -462,6 +485,19 @@ nav a.on {
   display: grid;
   gap: 16px;
   margin-top: 24px;
+}
+
+.review-queue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.review-queue-refresh:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .review-queue {

@@ -7,7 +7,6 @@
     <title>Centro VIAS – Administración</title>
     <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <link rel="stylesheet" href="Admin-Login.css" />
-    <link rel="stylesheet" href="/footer.css" />
   </head>
   <body>
     <header>
@@ -75,39 +74,17 @@
       </section>
       <section class="card moderation" aria-labelledby="review-queue-title">
         <h2 id="review-queue-title">Comentarios pendientes de revisión</h2>
-        <p class="mut" id="review-queue-status" role="status" aria-live="polite">
-          Cargando comentarios pendientes...
-        </p>
+        <div class="review-queue-toolbar">
+          <p class="mut" id="review-queue-status" role="status" aria-live="polite">
+            Cargando comentarios pendientes...
+          </p>
+          <button class="btn o review-queue-refresh" id="review-queue-refresh" type="button">
+            Actualizar comentarios
+          </button>
+        </div>
         <div class="review-queue" id="review-queue"></div>
       </section>
     </main>
-    <footer class="site-footer" id="contact">
-      <div class="footer-content">
-        <div class="footer-details">
-          <div>
-            <strong>Dirección</strong>
-            <p>
-              <a href="https://maps.app.goo.gl/xgUB8rw3Y96zvmx38" target="_blank" rel="noopener noreferrer">
-                91 Calle Sol, esquina Molina<br />Ponce, Puerto Rico 00730
-              </a>
-            </p>
-          </div>
-          <div>
-            <strong>Redes sociales</strong>
-            <p>
-              <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a> ·
-              <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" target="_blank" rel="noopener noreferrer">Instagram</a>
-            </p>
-          </div>
-        </div>
-        <img class="footer-logo" src="/Images/logo.png" alt="Centro VIAS: vida inclusiva, aprendizaje y socialización" width="1280" height="1024" loading="lazy" decoding="async" />
-        <div class="footer-details right">
-          <div><strong>Correo electrónico</strong><p><a href="mailto:administracion@centrovias.com">administracion@centrovias.com</a></p></div>
-          <div><strong>Teléfono</strong><p><a href="tel:+19392950020">939-295-0020</a></p></div>
-        </div>
-      </div>
-      <div class="footer-bottom">© Centro VIAS</div>
-    </footer>
     <script src="content-fields.js" defer></script>
     <script src="dashboard.js" defer></script>
   </body>
