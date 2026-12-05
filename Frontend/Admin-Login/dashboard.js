@@ -10,12 +10,17 @@ async function verifySession() {
 const reviewQueue = document.getElementById('review-queue');
 const reviewQueueStatus = document.getElementById('review-queue-status');
 const reviewQueueRefresh = document.getElementById('review-queue-refresh');
+const approvedReviewList = document.getElementById('approved-review-list');
+const approvedReviewStatus = document.getElementById('approved-review-status');
+const approvedReviewRefresh = document.getElementById('approved-review-refresh');
 const siteContentForm = document.getElementById('site-content-form');
 const siteContentGroups = document.getElementById('site-content-groups');
 const siteContentStatus = document.getElementById('site-content-status');
 let originalSiteContent = {};
 let pendingReviewLoadInProgress = false;
 let reviewModerationInProgress = false;
+let approvedReviewLoadInProgress = false;
+let approvedReviewMutationInProgress = false;
 const contentGroupLabels = {
   shared: 'Información compartida',
   home: 'Página de inicio',
@@ -189,6 +194,246 @@ function createPendingReview(review) {
   actions.append(approveButton, rejectButton);
   article.append(metadata, message, actions);
   return article;
+}
+
+function createApprovedReview(review) {
+  const article = document.createElement('article');
+  article.className = 'pending-review';
+
+  const metadata = document.createElement('div');
+  metadata.className = 'pending-review-meta';
+
+  const author = document.createElement('strong');
+  author.textContent = review.authorName;
+
+  const date = document.createElement('time');
+  const submittedAt = new Date(Number(review.submittedAt));
+  if (!Number.isNaN(submittedAt.getTime())) {
+    date.dateTime = submittedAt.toISOString();
+    date.textContent = submittedAt.toLocaleString('es-PR');
+  }
+
+  const message = document.createElement('p');
+  message.className = 'pending-review-message';
+  message.textContent = review.message;
+
+  const actions = document.createElement('div');
+  actions.className = 'pending-review-actions';
+  const editButton = document.createElement('button');
+  editButton.className = 'btn';
+  editButton.type = 'button';
+  editButton.textContent = 'Editar';
+  editButton.setAttribute(
+    'aria-label',
+    `Editar comentario de ${review.authorName}`,
+  );
+  editButton.addEventListener('click', () =>
+    startApprovedReviewEdit(review, article),
+  );
+
+  const deleteButton = document.createElement('button');
+  deleteButton.className = 'btn o';
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Eliminar';
+  deleteButton.setAttribute(
+    'aria-label',
+    `Eliminar comentario de ${review.authorName}`,
+  );
+  deleteButton.addEventListener('click', () =>
+    deleteApprovedReview(review.id, article),
+  );
+
+  metadata.append(author, date);
+  actions.append(editButton, deleteButton);
+  article.append(metadata, message, actions);
+  return article;
+}
+
+function startApprovedReviewEdit(review, article) {
+  const form = document.createElement('form');
+  form.className = 'approved-review-edit';
+
+  const authorLabel = document.createElement('label');
+  authorLabel.textContent = 'Nombre';
+  const authorInput = document.createElement('input');
+  authorInput.type = 'text';
+  authorInput.name = 'authorName';
+  authorInput.maxLength = 80;
+  authorInput.required = true;
+  authorInput.value = review.authorName;
+  authorLabel.appendChild(authorInput);
+
+  const messageLabel = document.createElement('label');
+  messageLabel.textContent = 'Comentario';
+  const messageInput = document.createElement('textarea');
+  messageInput.name = 'message';
+  messageInput.maxLength = 2000;
+  messageInput.required = true;
+  messageInput.value = review.message;
+  messageLabel.appendChild(messageInput);
+
+  const actions = document.createElement('div');
+  actions.className = 'pending-review-actions';
+  const saveButton = document.createElement('button');
+  saveButton.className = 'btn';
+  saveButton.type = 'submit';
+  saveButton.textContent = 'Guardar';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.className = 'btn o';
+  cancelButton.type = 'button';
+  cancelButton.textContent = 'Cancelar';
+  cancelButton.addEventListener('click', () => {
+    article.replaceWith(createApprovedReview(review));
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    saveApprovedReview(review.id, {
+      authorName: authorInput.value,
+      message: messageInput.value,
+    }, article);
+  });
+
+  actions.append(saveButton, cancelButton);
+  form.append(authorLabel, messageLabel, actions);
+  article.replaceChildren(form);
+  authorInput.focus();
+}
+
+async function loadApprovedReviews(announceLoading = false) {
+  if (approvedReviewLoadInProgress || approvedReviewMutationInProgress) {
+    return false;
+  }
+
+  approvedReviewLoadInProgress = true;
+  approvedReviewRefresh.disabled = true;
+  const originalRefreshText = approvedReviewRefresh.textContent;
+  approvedReviewRefresh.textContent = 'Actualizando...';
+  approvedReviewList.querySelectorAll('button').forEach((button) => {
+    button.disabled = true;
+  });
+  if (announceLoading) {
+    approvedReviewStatus.textContent = 'Actualizando comentarios publicados...';
+  }
+  approvedReviewStatus.classList.remove('moderation-error');
+
+  try {
+    const response = await fetch('/api/admin/reviews?status=approved', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    const result = await response.json();
+    if (!response.ok || !Array.isArray(result.reviews)) {
+      throw new Error(result.error || 'No se pudieron cargar los comentarios.');
+    }
+
+    approvedReviewList.replaceChildren(
+      ...result.reviews.map(createApprovedReview),
+    );
+    approvedReviewStatus.textContent = result.reviews.length
+      ? `${result.reviews.length} comentario(s) publicado(s) en inicio.`
+      : 'No hay comentarios aprobados en inicio.';
+    return true;
+  } catch (error) {
+    console.error('Could not load approved comments:', error);
+    approvedReviewStatus.textContent =
+      error.message || 'No se pudieron cargar los comentarios publicados.';
+    approvedReviewStatus.classList.add('moderation-error');
+    return false;
+  } finally {
+    approvedReviewLoadInProgress = false;
+    approvedReviewRefresh.disabled = false;
+    approvedReviewRefresh.textContent = originalRefreshText;
+    approvedReviewList.querySelectorAll('button').forEach((button) => {
+      button.disabled = false;
+    });
+  }
+}
+
+async function saveApprovedReview(id, content, article) {
+  if (approvedReviewLoadInProgress || approvedReviewMutationInProgress) return;
+
+  approvedReviewMutationInProgress = true;
+  const buttons = article.querySelectorAll('button');
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+  approvedReviewStatus.classList.remove('moderation-error');
+  approvedReviewStatus.textContent = 'Guardando comentario...';
+
+  let saved = false;
+  try {
+    const response = await fetch('/api/admin/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id, action: 'edit', ...content }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'No se pudo editar el comentario.');
+    }
+    saved = true;
+  } catch (error) {
+    console.error('Could not edit approved comment:', error);
+    approvedReviewStatus.textContent =
+      error.message || 'No se pudo editar el comentario.';
+    approvedReviewStatus.classList.add('moderation-error');
+  } finally {
+    approvedReviewMutationInProgress = false;
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
+  }
+
+  if (saved && (await loadApprovedReviews())) {
+    approvedReviewStatus.textContent = 'Comentario actualizado.';
+  }
+}
+
+async function deleteApprovedReview(id, article) {
+  if (approvedReviewLoadInProgress || approvedReviewMutationInProgress) return;
+  if (!window.confirm('¿Eliminar este comentario aprobado? Esta acción no se puede deshacer.')) {
+    return;
+  }
+
+  approvedReviewMutationInProgress = true;
+  const buttons = article.querySelectorAll('button');
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+  approvedReviewStatus.classList.remove('moderation-error');
+  approvedReviewStatus.textContent = 'Eliminando comentario...';
+
+  let deleted = false;
+  try {
+    const response = await fetch('/api/admin/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id, action: 'delete' }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'No se pudo eliminar el comentario.');
+    }
+    deleted = true;
+  } catch (error) {
+    console.error('Could not delete approved comment:', error);
+    approvedReviewStatus.textContent =
+      error.message || 'No se pudo eliminar el comentario.';
+    approvedReviewStatus.classList.add('moderation-error');
+  } finally {
+    approvedReviewMutationInProgress = false;
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
+  }
+
+  if (deleted && (await loadApprovedReviews())) {
+    approvedReviewStatus.textContent = 'Comentario eliminado.';
+  }
 }
 
 async function loadPendingReviews(announceLoading = false) {
@@ -423,6 +668,9 @@ siteContentForm.addEventListener('submit', async (event) => {
 reviewQueueRefresh.addEventListener('click', () =>
   loadPendingReviews(true),
 );
+approvedReviewRefresh.addEventListener('click', () =>
+  loadApprovedReviews(true),
+);
 
 document.getElementById('logoutButton').addEventListener('click', async function () {
   await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
@@ -432,9 +680,13 @@ document.getElementById('logoutButton').addEventListener('click', async function
 verifySession().then((authenticated) => {
   if (authenticated) {
     loadPendingReviews();
+    loadApprovedReviews();
     loadSiteContent();
     window.setInterval(() => {
-      if (!document.hidden) loadPendingReviews();
+      if (!document.hidden) {
+        loadPendingReviews();
+        loadApprovedReviews();
+      }
     }, 30000);
   }
 });

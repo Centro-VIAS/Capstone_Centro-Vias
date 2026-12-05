@@ -543,6 +543,33 @@ nav a.on {
   opacity: 0.7;
 }
 
+.approved-review-edit {
+  display: grid;
+  gap: 12px;
+}
+
+.approved-review-edit label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.approved-review-edit input,
+.approved-review-edit textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.approved-review-edit textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
 .moderation-error {
   color: #9a3412;
   font-weight: 600;

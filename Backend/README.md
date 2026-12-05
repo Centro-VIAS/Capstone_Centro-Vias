@@ -31,7 +31,9 @@ D1 console. Do not apply the legacy reviews migration to it.
 Comments are scoped by `page_slug`, stored as pending, and shown publicly only
 after an administrator approves them. Per-IP submission limits use an HMAC of
 the client IP, not the raw address, stored in the separate
-`comment_submissions` table.
+`comment_submissions` table. Administrators can edit or remove approved
+homepage comments from the dashboard; those changes update the D1 records used
+by the public page.
 
 The admin content editor stores shared site settings and page copy in the
 `site_content` table created by migration `0003`. For the existing production

@@ -84,6 +84,21 @@
         </div>
         <div class="review-queue" id="review-queue"></div>
       </section>
+      <section class="card moderation" aria-labelledby="approved-review-title">
+        <h2 id="approved-review-title">Comentarios publicados en inicio</h2>
+        <p class="mut">
+          Edita o elimina los comentarios aprobados que aparecen en la página de inicio.
+        </p>
+        <div class="review-queue-toolbar">
+          <p class="mut" id="approved-review-status" role="status" aria-live="polite">
+            Cargando comentarios publicados...
+          </p>
+          <button class="btn o review-queue-refresh" id="approved-review-refresh" type="button">
+            Actualizar publicados
+          </button>
+        </div>
+        <div class="review-queue" id="approved-review-list"></div>
+      </section>
     </main>
     <script src="content-fields.js" defer></script>
     <script src="dashboard.js" defer></script>
