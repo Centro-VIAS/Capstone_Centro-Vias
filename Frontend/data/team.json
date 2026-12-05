@@ -38,11 +38,11 @@
     },
     {
       "id": "team-profile-1796497518252",
-      "nombre": "[Nombre completo]",
-      "rol": "[Cargo]",
-      "bio": "[Dos o tres oraciones sobre esta persona.]",
-      "foto": "",
-      "alt": "",
+      "nombre": "Saul",
+      "rol": "[SE]",
+      "bio": "Testing",
+      "foto": "Images/photos/team-profile-1796497518252-2bbf63ad-9dfc-459d-a9d3-3b1951238ed1.jpg",
+      "alt": "Saul",
       "categoria": "encargado"
     }
   ]
