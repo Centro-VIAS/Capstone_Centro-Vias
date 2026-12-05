@@ -90,10 +90,15 @@
           Estos comentarios son visibles en el sitio público. Si eliminas uno,
           se borrará permanentemente.
         </p>
-        <p class="mut" id="approved-reviews-status" role="status" aria-live="polite">
-          Cargando comentarios aprobados...
-        </p>
-        <div class="review-queue" id="approved-review-queue"></div>
+        <div class="review-queue-toolbar">
+          <p class="mut" id="approved-review-status" role="status" aria-live="polite">
+            Cargando comentarios aprobados...
+          </p>
+          <button class="btn o review-queue-refresh" id="approved-review-refresh" type="button">
+            Actualizar comentarios aprobados
+          </button>
+        </div>
+        <div class="review-queue" id="approved-review-list"></div>
       </section>
     </main>
     <footer>
@@ -101,9 +106,8 @@
         <div class="fb" style="border: 0; margin: 0; padding: 0">
           © Centro VIAS
         </div>
-        <div class="review-queue" id="approved-review-list"></div>
-      </section>
-    </main>
+      </div>
+    </footer>
     <script src="content-fields.js" defer></script>
     <script src="dashboard.js" defer></script>
   </body>
