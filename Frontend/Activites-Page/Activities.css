@@ -500,22 +500,6 @@ nav a.on {
   background: var(--green);
 }
 
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  padding: 24px;
-  background: var(--green-dark);
-  color: #fff;
-  font-size: 14px;
-}
-
-.site-footer a {
-  color: #fff;
-  font-weight: 700;
-}
-
 @media (max-width: 900px) {
   .hd {
     flex-direction: column;

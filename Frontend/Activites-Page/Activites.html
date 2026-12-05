@@ -11,6 +11,7 @@
     <link rel="canonical" href="https://centrovias.com/Activites-Page/Activites" />
     <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
     <link rel="stylesheet" href="Activities.css" />
+    <link rel="stylesheet" href="/footer.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -166,17 +167,32 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <a href="../index.html">Volver al inicio</a>
-      <p>Centro VIAS · <span data-site-content="shared.address">Ponce, Puerto Rico</span></p>
-      <p>
-        <a data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a> ·
-        <a data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a>
-      </p>
-      <p>
-        <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" data-site-content-href="shared.facebookUrl" data-site-content-hide-empty>Facebook</a> ·
-        <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" data-site-content-href="shared.instagramUrl" data-site-content-hide-empty>Instagram</a>
-      </p>
+    <footer class="site-footer" id="contact">
+      <div class="footer-content">
+        <div class="footer-details">
+          <div>
+            <strong>Dirección</strong>
+            <p>
+              <a data-site-content="shared.address" data-site-content-href="shared.mapUrl" target="_blank" rel="noopener noreferrer">
+                91 Calle Sol, esquina Molina<br />Ponce, Puerto Rico 00730
+              </a>
+            </p>
+          </div>
+          <div>
+            <strong>Redes sociales</strong>
+            <p>
+              <a href="https://www.facebook.com/share/1A2rkoNvem/?mibextid=wwXIfr" data-site-content-href="shared.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+              <a href="https://www.instagram.com/centroviasinc?cnvx=OXQwOTVlcnNybWZw" data-site-content-href="shared.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
+        </div>
+        <img class="footer-logo" src="/Images/logo.png" alt="Centro VIAS: vida inclusiva, aprendizaje y socialización" width="1280" height="1024" loading="lazy" decoding="async" />
+        <div class="footer-details right">
+          <div><strong>Correo electrónico</strong><p><a href="mailto:administracion@centrovias.com" data-site-content="shared.email" data-site-content-email="shared.email">administracion@centrovias.com</a></p></div>
+          <div><strong>Teléfono</strong><p><a href="tel:+19392950020" data-site-content="shared.phone" data-site-content-phone="shared.phone">939-295-0020</a></p></div>
+        </div>
+      </div>
+      <div class="footer-bottom">© Centro VIAS</div>
     </footer>
   <script src="../site-content.js" defer></script>
   <script src="../photo-loader.js" defer></script>

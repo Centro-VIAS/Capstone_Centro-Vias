@@ -164,55 +164,6 @@ nav a.on {
   color: var(--mut);
 }
 
-footer {
-  background: var(--gd);
-  color: #E6F0E3;
-  margin-top: 48px;
-}
-
-footer .w {
-  padding: 40px 24px 20px;
-}
-
-footer h3 {
-  color: #fff;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-footer a {
-  color: #fff;
-}
-
-.fg {
-  display: grid;
-  grid-template-columns: 1.2fr 1.4fr 1.2fr 1fr;
-  gap: 28px;
-}
-
-.fg>div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-}
-
-.fg img {
-  height: 72px;
-  background: #fff;
-  border-radius: 12px;
-  padding: 4px;
-  align-self: flex-start;
-}
-
-.fb {
-  border-top: 1px solid rgba(255, 255, 255, .25);
-  margin-top: 24px;
-  padding-top: 14px;
-  text-align: center;
-  font-size: 14px;
-}
-
 .wishlist-items {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -225,7 +176,6 @@ footer a {
     flex-direction: column;
   }
 
-  .fg,
   .g2,
   .g3,
   .lg {
@@ -294,7 +244,6 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
-footer a:focus-visible,
 .hero a:focus-visible {
     outline-color: #fff;
 }

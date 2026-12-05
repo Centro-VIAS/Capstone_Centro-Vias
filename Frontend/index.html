@@ -610,48 +610,6 @@ nav a.on {
   font-weight: 600;
 }
 
-.site-footer {
-  border-top: 8px solid var(--green);
-}
-
-.footer-content {
-  width: min(1120px, calc(100% - 48px));
-  min-height: 180px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 28px;
-  margin: 0 auto;
-  padding: 28px 0;
-}
-
-.footer-details {
-  display: grid;
-  gap: 18px;
-  font-size: 14px;
-}
-
-.footer-details.right {
-  text-align: right;
-}
-
-.footer-details p {
-  margin-top: 4px;
-}
-
-.footer-logo {
-  width: 190px;
-  max-height: 130px;
-  object-fit: contain;
-}
-
-.footer-bottom {
-  padding: 12px 24px;
-  background: #f5f7f2;
-  text-align: center;
-  font-size: 13px;
-}
-
 @media (max-width: 760px) {
   .hd {
     flex-direction: column;
@@ -756,20 +714,6 @@ nav a.on {
     grid-template-columns: 1fr;
   }
 
-  .footer-content {
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-    gap: 24px 14px;
-  }
-
-  .footer-logo {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .footer-details.right {
-    text-align: right;
-  }
 }
 
 .hd {
@@ -826,6 +770,7 @@ nav a:focus-visible {
 }
 
     </style>
+    <link rel="stylesheet" href="/footer.css" />
   </head>
   <body>
   <header>
