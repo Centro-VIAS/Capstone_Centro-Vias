@@ -345,7 +345,7 @@ siteContentForm.addEventListener('submit', async (event) => {
   const submitButton = siteContentForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   siteContentStatus.textContent = 'Guardando cambios...';
-  siteContentStatus.classList.remove('moderation-error');
+  siteContentStatus.classList.remove('moderation-error', 'save-success');
 
   const content = Object.fromEntries(
     Array.from(new FormData(siteContentForm).entries()).filter(
@@ -372,6 +372,7 @@ siteContentForm.addEventListener('submit', async (event) => {
     Object.assign(originalSiteContent, content);
     siteContentStatus.textContent =
       'Cambios guardados. Se mostrarán en las páginas al recargarlas.';
+    siteContentStatus.classList.add('save-success');
   } catch (error) {
     console.error('Could not save editable site content:', error);
     siteContentStatus.textContent =

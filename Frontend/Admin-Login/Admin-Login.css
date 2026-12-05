@@ -342,6 +342,31 @@ nav a.on {
   color: #9a3412;
 }
 
+.content-editor-status.save-success {
+  color: #276749;
+  animation: content-save-confirmation 650ms ease-out;
+}
+
+@keyframes content-save-confirmation {
+  0% {
+    opacity: 0.55;
+    transform: translateY(4px) scale(0.99);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-editor-status.save-success {
+    animation: none;
+  }
+}
+
 footer {
   background: var(--gd);
   color: #E6F0E3;
