@@ -785,6 +785,7 @@ summary:focus-visible {
     }
 
     .formcard .alt {
+        align-self: stretch;
         display: block;
         min-width: 0;
         line-height: 1.5;
