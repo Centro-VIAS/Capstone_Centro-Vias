@@ -89,6 +89,15 @@
       "foto": "Images/photos/team-profile-adjunta-directores-1796696810460-ca796ec2-d7d0-4bbe-a0df-0754292274f3.png",
       "alt": "Dra. Iris H. Pons Cruz, PhD, BCBA-D",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-adjunta-directores-1796696868451",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "adjunta-directores"
     }
   ]
 }
