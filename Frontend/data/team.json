@@ -116,6 +116,15 @@
       "foto": "",
       "alt": "",
       "categoria": "encargado"
+    },
+    {
+      "id": "team-profile-1796697217481",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "encargado"
     }
   ]
 }
