@@ -53,6 +53,15 @@
       "foto": "Images/photos/team-profile-adjunta-directores-1796696604601-e83cc381-8fbb-4b78-be98-e0cfaf897906.png",
       "alt": "Ernesto L. Ramírez López de Victoria, DMD",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-adjunta-directores-1796696666190",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "adjunta-directores"
     }
   ]
 }
