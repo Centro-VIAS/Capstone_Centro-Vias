@@ -62,6 +62,15 @@
       "foto": "Images/photos/team-profile-adjunta-directores-1796696666190-c1ab3e1e-7198-4329-bc9d-81bf6ead91c9.jpg",
       "alt": "Lcda. Carolyn Costas",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-adjunta-directores-1796696721717",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "adjunta-directores"
     }
   ]
 }
