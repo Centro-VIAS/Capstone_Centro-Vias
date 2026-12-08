@@ -71,6 +71,15 @@
       "foto": "Images/photos/team-profile-adjunta-directores-1796696721717-7fd67717-ccfc-49f8-ac05-c6087f409192.jpg",
       "alt": "Dr. Orlando Torres",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-adjunta-directores-1796696767517",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "adjunta-directores"
     }
   ]
 }
