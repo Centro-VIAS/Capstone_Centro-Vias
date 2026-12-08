@@ -98,6 +98,15 @@
       "foto": "Images/photos/team-profile-adjunta-directores-1796696868451-c8c15a36-faa0-4bfd-8535-1e37b0688040.png",
       "alt": "Rosa Torres",
       "categoria": "adjunta-directores"
+    },
+    {
+      "id": "team-profile-1796697181992",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "encargado"
     }
   ]
 }
