@@ -16,9 +16,9 @@ This implementation uses Cloudflare Pages Functions and a Workers KV namespace. 
 - `scripts/prepare-pages.js`: stages backend source at the repository-root `functions` location required by Cloudflare Pages.
 - `Backend/functions/_lib/github.js`: authenticated GitHub API helpers for photo commits.
 - `Backend/functions/api/admin/photos/upload.js`: validates and commits uploaded photos.
-- `Backend/functions/api/admin/photos/remove.js`: removes an image and restores its placeholder state.
-- `Frontend/photo-loader.js`: applies the photo manifest to public page slots.
-- `Frontend/data/photos.json`: image-to-public-slot manifest updated by GitHub commits.
+- `Backend/functions/api/admin/photos/remove.js`: removes a selected gallery photo or restores a placeholder.
+- `Frontend/photo-loader.js`: applies the photo manifest and provides activity galleries with authenticated admin controls.
+- `Frontend/data/photos.json`: image-to-public-slot manifest; activity entries contain ordered photo lists.
 - `Documentation/AUTHENTICATION.md`: Cloudflare configuration and test instructions.
 
 The public pages and their navigation are unchanged. The existing `Admin-Login` folder is retained rather than renamed.
@@ -94,8 +94,9 @@ the regular Google Maps link field for the link that opens Maps. Admins do not
 need to create or copy an embed-specific URL.
 
 Image uploads and team profiles remain on the existing GitHub-backed workflow.
-They are still edited from their public pages while signed in and follow the
-project's existing Pages deployment behavior.
+They are edited from their public pages while signed in. Activity galleries
+allow administrators to add photos with alternative text or remove the current
+photo; visitors can only browse the galleries.
 
 ## GitHub photo management setup
 
@@ -123,12 +124,11 @@ Do not place the GitHub token in `.env`, `.dev.vars`, frontend files, or Git.
 ## Photo testing
 
 1. Deploy the Cloudflare changes and configure `GITHUB_TOKEN`.
-2. Log in and open the protected dashboard.
-3. Select a page and image slot, enter alternative text, and upload a JPG, PNG, WebP, or GIF under 5 MB.
+2. Log in, then open the page whose photos you want to manage.
+3. For an activity, enter alternative text, select a JPG, PNG, WebP, or GIF under 5 MB, and choose **Subir foto**. Repeat to add more photos to that activity's carousel.
 4. Confirm GitHub receives commits for the image and `Frontend/data/photos.json`.
-5. Wait for Cloudflare Pages to complete its rebuild.
-6. Open the public page and confirm the picture replaces the placeholder.
-7. Return to the dashboard, select **Eliminar**, and confirm the placeholder returns after the rebuild.
+5. Browse the activity carousel as a visitor and confirm visitors can navigate the photos but cannot see photo-management controls.
+6. While signed in, choose **Eliminar foto actual** to remove the displayed photo. The placeholder returns when the last photo is removed.
 
 ## Session and attempt protection
 

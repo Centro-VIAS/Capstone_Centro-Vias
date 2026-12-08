@@ -107,50 +107,130 @@
 
         <div class="story-list">
           <article class="activity-story">
-            <figure class="story-photo cooking-photo" data-photo-slot="activities-cooking" role="img" aria-label="Espacio para añadir una foto de participantes cocinando juntos">
-              <span>Añade una foto de cocina en grupo</span>
-            </figure>
+            <div class="story-photo cooking-photo activity-gallery" data-activity-gallery="activities-cooking" role="group" aria-label="Galería de fotos: cocina en grupo">
+              <div class="activity-gallery-content" aria-live="polite">
+                <span>Aún no hay fotos de cocina en grupo</span>
+              </div>
+              <div class="activity-gallery-navigation" hidden>
+                <button class="gallery-previous" type="button" aria-label="Foto anterior">←</button>
+                <span class="gallery-position" aria-live="polite"></span>
+                <button class="gallery-next" type="button" aria-label="Foto siguiente">→</button>
+              </div>
+            </div>
             <div class="story-copy">
               <p class="card-label" data-site-content="activities.cookingLabel">Crear y compartir</p>
               <h3 data-site-content="activities.cookingTitle">Cocina en grupo</h3>
               <p data-site-content="activities.cookingDescription">Preparar recetas juntos ofrece una forma divertida de colaborar, explorar sabores y disfrutar lo que hacemos en equipo.</p>
               <p class="story-details"><strong>Detalles de la actividad:</strong> <span data-site-content="activities.cookingDetails">Añade aquí información sobre las recetas, la participación o los momentos especiales.</span></p>
+              <div class="activity-photo-admin" data-activity-photo-admin="activities-cooking" hidden>
+                <label>Texto alternativo de la foto
+                  <input type="text" data-gallery-alt maxlength="250" required placeholder="Describe brevemente la foto">
+                </label>
+                <label>Selecciona una foto
+                  <input type="file" data-gallery-file accept="image/jpeg,image/png,image/webp,image/gif" required>
+                </label>
+                <div class="activity-photo-admin-actions">
+                  <button type="button" class="button button-green" data-gallery-upload>Subir foto</button>
+                  <button type="button" class="button gallery-remove" data-gallery-remove>Eliminar foto actual</button>
+                </div>
+                <p class="gallery-admin-status" data-gallery-status role="status" aria-live="polite"></p>
+              </div>
             </div>
           </article>
 
           <article class="activity-story reverse">
-            <figure class="story-photo puzzles-photo" data-photo-slot="activities-puzzles" role="img" aria-label="Espacio para añadir una foto de participantes jugando">
-              <span>Añade una foto de rompecabezas y juegos</span>
-            </figure>
+            <div class="story-photo puzzles-photo activity-gallery" data-activity-gallery="activities-puzzles" role="group" aria-label="Galería de fotos: rompecabezas y juegos">
+              <div class="activity-gallery-content" aria-live="polite">
+                <span>Aún no hay fotos de rompecabezas y juegos</span>
+              </div>
+              <div class="activity-gallery-navigation" hidden>
+                <button class="gallery-previous" type="button" aria-label="Foto anterior">←</button>
+                <span class="gallery-position" aria-live="polite"></span>
+                <button class="gallery-next" type="button" aria-label="Foto siguiente">→</button>
+              </div>
+            </div>
             <div class="story-copy">
               <p class="card-label" data-site-content="activities.puzzlesLabel">Explorar y resolver</p>
               <h3 data-site-content="activities.puzzlesTitle">Rompecabezas y juegos</h3>
               <p data-site-content="activities.puzzlesDescription">Los juegos compartidos invitan a conversar, pensar en equipo y celebrar cada pequeño logro.</p>
               <p class="story-details"><strong>Detalles de la actividad:</strong> <span data-site-content="activities.puzzlesDetails">Añade aquí información sobre los juegos favoritos o cómo participan todos.</span></p>
+              <div class="activity-photo-admin" data-activity-photo-admin="activities-puzzles" hidden>
+                <label>Texto alternativo de la foto
+                  <input type="text" data-gallery-alt maxlength="250" required placeholder="Describe brevemente la foto">
+                </label>
+                <label>Selecciona una foto
+                  <input type="file" data-gallery-file accept="image/jpeg,image/png,image/webp,image/gif" required>
+                </label>
+                <div class="activity-photo-admin-actions">
+                  <button type="button" class="button button-green" data-gallery-upload>Subir foto</button>
+                  <button type="button" class="button gallery-remove" data-gallery-remove>Eliminar foto actual</button>
+                </div>
+                <p class="gallery-admin-status" data-gallery-status role="status" aria-live="polite"></p>
+              </div>
             </div>
           </article>
 
           <article class="activity-story">
-            <figure class="story-photo recreation-photo" data-photo-slot="activities-recreation" role="img" aria-label="Espacio para añadir una foto de participantes en actividades recreativas">
-              <span>Añade una foto de actividades recreativas</span>
-            </figure>
+            <div class="story-photo recreation-photo activity-gallery" data-activity-gallery="activities-recreation" role="group" aria-label="Galería de fotos: actividades recreativas">
+              <div class="activity-gallery-content" aria-live="polite">
+                <span>Aún no hay fotos de actividades recreativas</span>
+              </div>
+              <div class="activity-gallery-navigation" hidden>
+                <button class="gallery-previous" type="button" aria-label="Foto anterior">←</button>
+                <span class="gallery-position" aria-live="polite"></span>
+                <button class="gallery-next" type="button" aria-label="Foto siguiente">→</button>
+              </div>
+            </div>
             <div class="story-copy">
               <p class="card-label" data-site-content="activities.recreationLabel">Moverse y disfrutar</p>
               <h3 data-site-content="activities.recreationTitle">Actividades recreativas</h3>
               <p data-site-content="activities.recreationDescription">Compartimos actividades recreativas que animan el día, fortalecen los lazos y hacen espacio para la diversión.</p>
               <p class="story-details"><strong>Detalles de la actividad:</strong> <span data-site-content="activities.recreationDetails">Añade aquí información sobre las actividades y experiencias que disfrutan.</span></p>
+              <div class="activity-photo-admin" data-activity-photo-admin="activities-recreation" hidden>
+                <label>Texto alternativo de la foto
+                  <input type="text" data-gallery-alt maxlength="250" required placeholder="Describe brevemente la foto">
+                </label>
+                <label>Selecciona una foto
+                  <input type="file" data-gallery-file accept="image/jpeg,image/png,image/webp,image/gif" required>
+                </label>
+                <div class="activity-photo-admin-actions">
+                  <button type="button" class="button button-green" data-gallery-upload>Subir foto</button>
+                  <button type="button" class="button gallery-remove" data-gallery-remove>Eliminar foto actual</button>
+                </div>
+                <p class="gallery-admin-status" data-gallery-status role="status" aria-live="polite"></p>
+              </div>
             </div>
           </article>
 
           <article class="activity-story reverse">
-            <figure class="story-photo outings-photo" data-photo-slot="activities-outings" role="img" aria-label="Espacio para añadir una foto de participantes en una salida grupal">
-              <span>Añade una foto de salidas grupales</span>
-            </figure>
+            <div class="story-photo outings-photo activity-gallery" data-activity-gallery="activities-outings" role="group" aria-label="Galería de fotos: salidas grupales">
+              <div class="activity-gallery-content" aria-live="polite">
+                <span>Aún no hay fotos de salidas grupales</span>
+              </div>
+              <div class="activity-gallery-navigation" hidden>
+                <button class="gallery-previous" type="button" aria-label="Foto anterior">←</button>
+                <span class="gallery-position" aria-live="polite"></span>
+                <button class="gallery-next" type="button" aria-label="Foto siguiente">→</button>
+              </div>
+            </div>
             <div class="story-copy">
               <p class="card-label" data-site-content="activities.outingsLabel">Descubrir en comunidad</p>
               <h3 data-site-content="activities.outingsTitle">Salidas grupales</h3>
               <p data-site-content="activities.outingsDescription">Las salidas nos permiten conocer lugares, vivir nuevas experiencias y disfrutar juntos fuera del Centro.</p>
               <p class="story-details"><strong>Detalles de la actividad:</strong> <span data-site-content="activities.outingsDetails">Añade aquí información sobre los lugares visitados y las experiencias compartidas.</span></p>
+              <div class="activity-photo-admin" data-activity-photo-admin="activities-outings" hidden>
+                <label>Texto alternativo de la foto
+                  <input type="text" data-gallery-alt maxlength="250" required placeholder="Describe brevemente la foto">
+                </label>
+                <label>Selecciona una foto
+                  <input type="file" data-gallery-file accept="image/jpeg,image/png,image/webp,image/gif" required>
+                </label>
+                <div class="activity-photo-admin-actions">
+                  <button type="button" class="button button-green" data-gallery-upload>Subir foto</button>
+                  <button type="button" class="button gallery-remove" data-gallery-remove>Eliminar foto actual</button>
+                </div>
+                <p class="gallery-admin-status" data-gallery-status role="status" aria-live="polite"></p>
+              </div>
             </div>
           </article>
         </div>

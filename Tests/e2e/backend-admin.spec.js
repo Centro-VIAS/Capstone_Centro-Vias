@@ -141,10 +141,14 @@ test('[PHOTO-VALIDATION-001] Invalid photo slot, MIME type, and file size are re
         'home-hero',
         new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'large.png', { type: 'image/png' }),
       ),
+      await upload(
+        'activities-cooking',
+        new File(['image'], 'activity.png', { type: 'image/png' }),
+      ),
     ];
   });
 
-  expect(validationStatuses).toEqual([400, 400, 400]);
+  expect(validationStatuses).toEqual([400, 400, 400, 400]);
 });
 
 test('[FORMS-VALIDATION-001] Unsafe Google Forms URLs are rejected without changing stored links', async ({ page }) => {
