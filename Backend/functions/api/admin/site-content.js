@@ -6,6 +6,8 @@ const MAX_REQUEST_LENGTH = 65_536;
 const MAX_APPLICATION_OPTIONS = 20;
 const CONTENT_KEY_PATTERN =
   /^(shared|home|team|activities|donations|contact)\.[a-zA-Z0-9._-]{1,100}$/;
+const ACTIVITY_ITEM_KEY_PATTERN =
+  /^activities\.item\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
 
 function isValidApplicationOptions(value) {
   let options;
@@ -37,6 +39,36 @@ function isValidApplicationOptions(value) {
         return false;
       }
     })
+  );
+}
+
+function isValidActivityItem(key, value) {
+  const match = key.match(ACTIVITY_ITEM_KEY_PATTERN);
+  if (!match) return false;
+
+  let activity;
+  try {
+    activity = JSON.parse(value);
+  } catch (_error) {
+    return false;
+  }
+
+  return (
+    activity &&
+    typeof activity === 'object' &&
+    !Array.isArray(activity) &&
+    activity.id === match[1].toLowerCase() &&
+    typeof activity.label === 'string' &&
+    activity.label.trim().length > 0 &&
+    activity.label.trim().length <= 80 &&
+    typeof activity.title === 'string' &&
+    activity.title.trim().length > 0 &&
+    activity.title.trim().length <= 100 &&
+    typeof activity.description === 'string' &&
+    activity.description.trim().length > 0 &&
+    activity.description.trim().length <= 1000 &&
+    typeof activity.details === 'string' &&
+    activity.details.length <= 2000
   );
 }
 
@@ -100,6 +132,8 @@ export async function onRequestPost({ request, env }) {
         !CONTENT_KEY_PATTERN.test(key) ||
         typeof value !== 'string' ||
         value.length > MAX_CONTENT_LENGTH ||
+        (key.startsWith('activities.item.') &&
+          !isValidActivityItem(key, value)) ||
         (key === 'contact.applicationOptions' &&
           !isValidApplicationOptions(value)),
     )

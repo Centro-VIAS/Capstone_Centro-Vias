@@ -3,8 +3,8 @@ async function loadPublicPhotos() {
   try {
     const response = await fetch('/api/photos', { cache: 'no-store' });
     if (response.ok) manifest = await response.json();
-  } catch (_error) {
-    return;
+  } catch (error) {
+    console.error('Could not load public photos:', error);
   }
 
   document.querySelectorAll('[data-photo-slot]').forEach((slot) => {
@@ -31,7 +31,6 @@ async function loadPublicPhotos() {
     slot.appendChild(image);
   });
 
-  setupActivityGalleries(manifest);
   return manifest;
 }
 
@@ -420,8 +419,9 @@ function setupAdminNavigation() {
 }
 
 async function initializePhotoManager() {
+  await (window.activityListReady || Promise.resolve());
   const manifest = await loadPublicPhotos();
-  if (!manifest) return;
+  setupActivityGalleries(manifest);
 
   try {
     const session = await fetch('/api/session', { credentials: 'same-origin' });

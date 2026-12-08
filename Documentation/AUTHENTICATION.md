@@ -94,9 +94,13 @@ the regular Google Maps link field for the link that opens Maps. Admins do not
 need to create or copy an embed-specific URL.
 
 Image uploads and team profiles remain on the existing GitHub-backed workflow.
-They are edited from their public pages while signed in. Activity galleries
-allow administrators to add photos with alternative text or remove the current
-photo; visitors can only browse the galleries.
+They are edited from their public pages while signed in. Administrators can
+create, edit, or remove activities in the activities page's lower photo/story
+section; the summary cards at the top remain read-only. Activity content is
+saved in the existing `site_content` table and displayed publicly after the
+page reloads. Activity galleries allow administrators to add photos with
+alternative text or remove the current photo; visitors can only browse the
+galleries.
 
 ## GitHub photo management setup
 
@@ -125,10 +129,12 @@ Do not place the GitHub token in `.env`, `.dev.vars`, frontend files, or Git.
 
 1. Deploy the Cloudflare changes and configure `GITHUB_TOKEN`.
 2. Log in, then open the page whose photos you want to manage.
-3. For an activity, enter alternative text, select a JPG, PNG, WebP, or GIF under 5 MB, and choose **Subir foto**. Repeat to add more photos to that activity's carousel.
-4. Confirm GitHub receives commits for the image and `Frontend/data/photos.json`.
-5. Browse the activity carousel as a visitor and confirm visitors can navigate the photos but cannot see photo-management controls.
-6. While signed in, choose **Eliminar foto actual** to remove the displayed photo. The placeholder returns when the last photo is removed.
+3. On the activities page, use **Agregar una actividad** at the bottom of the photo/story section to enter a name and description. The new activity appears there after the page reloads.
+4. Use **Editar actividad** or **Eliminar actividad** next to any activity in the photo/story section to manage it. The summary cards at the top are not management controls.
+5. For an activity, enter alternative text, select a JPG, PNG, WebP, or GIF under 5 MB, and choose **Subir foto**. Repeat to add more photos to that activity's carousel.
+6. Confirm GitHub receives commits for each image and `Frontend/data/photos.json`.
+7. Browse the activity carousel as a visitor and confirm visitors can navigate the photos but cannot see activity or photo-management controls.
+8. While signed in, choose **Eliminar foto actual** to remove the displayed photo. The placeholder returns when the last photo is removed.
 
 ## Session and attempt protection
 

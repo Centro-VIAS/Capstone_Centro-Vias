@@ -12,6 +12,15 @@ const ACTIVITY_SLOT_IDS = new Set([
   'activities-recreation',
   'activities-outings',
 ]);
+const DYNAMIC_ACTIVITY_SLOT_PATTERN =
+  /^activity-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isActivityPhotoSlot(slot) {
+  return (
+    ACTIVITY_SLOT_IDS.has(slot) ||
+    (typeof slot === 'string' && DYNAMIC_ACTIVITY_SLOT_PATTERN.test(slot))
+  );
+}
 
 function decodeManifest(file) {
   if (!file?.content) return { manifest: {}, sha: file?.sha };
@@ -57,7 +66,7 @@ export async function onRequestPost(context) {
 
   let photosToRemove;
   let remainingPhotos;
-  if (ACTIVITY_SLOT_IDS.has(body.slot) && Array.isArray(entry)) {
+  if (isActivityPhotoSlot(body.slot) && Array.isArray(entry)) {
     if (typeof body.photoId === 'string') {
       const photoIndex = entry.findIndex((photo) => photo.id === body.photoId);
       if (photoIndex < 0) {
@@ -68,7 +77,7 @@ export async function onRequestPost(context) {
     } else {
       photosToRemove = entry;
     }
-  } else if (ACTIVITY_SLOT_IDS.has(body.slot) && typeof body.photoId === 'string') {
+  } else if (isActivityPhotoSlot(body.slot) && typeof body.photoId === 'string') {
     if (body.photoId !== 'legacy') {
       return json({ error: 'La foto seleccionada no existe.' }, 404);
     }

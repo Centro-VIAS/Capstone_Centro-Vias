@@ -24,6 +24,7 @@ test('[AUTH-UNAUTHORIZED-001] Protected dashboard and admin APIs reject unauthen
     { method: 'get', path: '/api/admin/site-content' },
     { method: 'get', path: '/api/admin/photos/remove' },
     { method: 'post', path: '/api/admin/photos/upload' },
+    { method: 'post', path: '/api/admin/site-content' },
     { method: 'post', path: '/api/admin/forms/save' },
   ];
 
@@ -145,10 +146,48 @@ test('[PHOTO-VALIDATION-001] Invalid photo slot, MIME type, and file size are re
         'activities-cooking',
         new File(['image'], 'activity.png', { type: 'image/png' }),
       ),
+      await upload(
+        'activity-123e4567-e89b-12d3-a456-426614174000',
+        new File(['image'], 'activity.png', { type: 'image/png' }),
+      ),
     ];
   });
 
-  expect(validationStatuses).toEqual([400, 400, 400, 400]);
+  expect(validationStatuses).toEqual([400, 400, 400, 400, 400]);
+});
+
+test('[ACTIVITY-ADMIN-001] Admin can save a new activity record', async ({ page }) => {
+  await signIn(page);
+
+  const activity = {
+    id: '123e4567-e89b-12d3-a456-426614174000',
+    label: 'Explorar',
+    title: `Actividad de prueba ${process.env.CV_TEST_RUN_ID}`,
+    description: 'Descripción de prueba de una nueva actividad.',
+    details: 'Detalles de prueba.',
+  };
+  const result = await page.evaluate(async (savedActivity) => {
+    const key = `activities.item.${savedActivity.id}`;
+    const response = await fetch('/api/admin/site-content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: { [key]: JSON.stringify(savedActivity) },
+      }),
+    });
+    const body = await response.json();
+    const publicContent = await fetch('/api/site-content');
+    const contentBody = await publicContent.json();
+    return {
+      status: response.status,
+      body,
+      savedRecord: contentBody.content?.[key],
+    };
+  }, activity);
+
+  expect(result.status).toBe(200);
+  expect(result.body).toEqual({ ok: true, saved: 1 });
+  expect(JSON.parse(result.savedRecord)).toEqual(activity);
 });
 
 test('[FORMS-VALIDATION-001] Unsafe Google Forms URLs are rejected without changing stored links', async ({ page }) => {

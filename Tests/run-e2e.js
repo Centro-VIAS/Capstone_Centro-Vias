@@ -54,6 +54,7 @@ function featureForTestId(id) {
   if (id.startsWith('COMMENT-')) return 'Public message form';
   if (id.startsWith('AUTH-')) return 'Administrator authentication';
   if (id.startsWith('PHOTO-')) return 'Photo management';
+  if (id.startsWith('ACTIVITY-')) return 'Activity management';
   if (id.startsWith('FORMS-')) return 'Google Forms link management';
   if (id.startsWith('CONTACT-FORM-')) return 'Contact form';
   return 'Application behavior';
@@ -74,6 +75,9 @@ function expectedForTestId(id) {
   if (id === 'AUTH-RATE-LIMIT-001') return 'The sixth failed login attempt receives HTTP 429.';
   if (id === 'AUTH-COMMENT-RATE-001') return 'The immediate repeat submission receives HTTP 429.';
   if (id === 'PHOTO-VALIDATION-001') return 'Invalid slot, unsupported MIME type, and oversized file are rejected with HTTP 400.';
+  if (id === 'ACTIVITY-ADMIN-001') return 'An authenticated administrator adds an activity record to D1 site content.';
+  if (id === 'ACTIVITY-ADMIN-PANEL-001') return 'Activity management appears only in the lower story section for administrators.';
+  if (id === 'ACTIVITY-PUBLIC-001') return 'A saved activity appears on the public activity page with its photo gallery.';
   if (id === 'FORMS-VALIDATION-001') return 'An unsafe form URL is rejected with HTTP 400 without a GitHub write.';
   if (id === 'FORMS-SAVE-001') return 'A valid form link can be saved using an isolated GitHub test repository.';
   if (id === 'CONTACT-FORM-001') return 'A first-party contact form validates and submits successfully.';

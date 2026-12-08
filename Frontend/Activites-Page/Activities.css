@@ -336,6 +336,180 @@ nav a.on {
   background: #dff3fc;
 }
 
+.custom-activity .activity-icon {
+  background: #e4efdf;
+}
+
+.custom-activity .activity-icon span {
+  color: var(--green-dark);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.activity-create-panel {
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px #253d1b0d;
+}
+
+.activity-create-panel[hidden] {
+  display: none;
+}
+
+.activity-management[hidden],
+.activity-edit-form[hidden] {
+  display: none;
+}
+
+.activity-management {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.activity-management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.activity-management-actions .button {
+  cursor: pointer;
+}
+
+.activity-management-actions .button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.activity-delete {
+  border: 1px solid #a93c35;
+  background: #fff;
+  color: #8b2924;
+}
+
+.activity-delete:hover {
+  background: #fff3f1;
+}
+
+.activity-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f6faf4;
+}
+
+.activity-edit-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.activity-edit-form input,
+.activity-edit-form textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #aebda8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.activity-edit-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.activity-edit-form .activity-management-actions {
+  grid-column: 1 / -1;
+}
+
+.activity-management-status {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.activity-create-panel h3 {
+  color: var(--green-dark);
+  font-size: 22px;
+}
+
+.activity-create-panel > p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.activity-create-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.activity-create-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.activity-create-form input,
+.activity-create-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.activity-create-form textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.activity-create-wide {
+  grid-column: 1 / -1;
+}
+
+.activity-create-form .button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.activity-create-form .button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.activity-management button:focus-visible,
+.activity-edit-form input:focus-visible,
+.activity-edit-form textarea:focus-visible {
+  outline: 3px solid #263fbb;
+  outline-offset: 3px;
+}
+
+.activity-create-status {
+  align-self: center;
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .card-label {
   margin-bottom: 6px;
   color: var(--muted);
@@ -733,6 +907,26 @@ nav a.on {
   .activity-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .activity-create-panel {
+    padding: 20px;
+  }
+
+  .activity-create-form {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-edit-form .activity-management-actions {
+    grid-column: auto;
+  }
+
+  .activity-create-wide {
+    grid-column: auto;
   }
 
   .activity-card {
