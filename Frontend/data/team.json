@@ -44,6 +44,15 @@
       "foto": "Images/photos/team-profile-1796497518252-2bbf63ad-9dfc-459d-a9d3-3b1951238ed1.jpg",
       "alt": "Saul",
       "categoria": "encargado"
+    },
+    {
+      "id": "team-profile-adjunta-directores-1796696604601",
+      "nombre": "[Nombre completo]",
+      "rol": "[Cargo]",
+      "bio": "[Dos o tres oraciones sobre esta persona.]",
+      "foto": "",
+      "alt": "",
+      "categoria": "adjunta-directores"
     }
   ]
 }
