@@ -166,6 +166,12 @@ nav a.on {
   align-self: center;
 }
 
+.donation-qr.has-photo {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
 .impact-story {
   display: flex;
   flex-wrap: wrap;
