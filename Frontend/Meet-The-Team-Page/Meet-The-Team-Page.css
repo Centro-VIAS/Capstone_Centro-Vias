@@ -283,6 +283,10 @@ a:focus-visible,
     margin-top: 32px;
 }
 
+.team-section:last-child {
+    padding-bottom: 40px;
+}
+
 .team-section h2 {
     margin: 0 0 18px;
     color: var(--ink);
