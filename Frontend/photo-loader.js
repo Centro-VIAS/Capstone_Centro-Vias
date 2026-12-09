@@ -28,6 +28,7 @@ async function loadPublicPhotos() {
     image.style.width = '100%';
     image.style.height = '100%';
     image.style.objectFit = 'cover';
+    slot.classList.add('has-photo');
     slot.appendChild(image);
   });
 
