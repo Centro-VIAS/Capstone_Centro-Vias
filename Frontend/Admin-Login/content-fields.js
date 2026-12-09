@@ -10,7 +10,6 @@ window.SITE_CONTENT_FIELDS = [
   { group: 'home', label: 'Texto pequeño de bienvenida', key: 'home.heroEyebrow', type: 'text', value: 'Un espacio para crecer' },
   { group: 'home', label: 'Título de bienvenida', key: 'home.welcomeTitle', type: 'text', value: '¡Bienvenidos!' },
   { group: 'home', label: 'Subtítulo de bienvenida', key: 'home.welcomeSubtitle', type: 'text', value: 'a Centro VIAS' },
-  { group: 'home', label: 'Introducción', key: 'home.heroDescription', type: 'textarea', value: 'Un espacio donde los adultos con discapacidades pueden desarrollar una vida inclusiva, aprender y socializar.' },
   { group: 'home', label: 'Texto pequeño de Nosotros', key: 'home.aboutEyebrow', type: 'text', value: 'Conoce nuestra comunidad' },
   { group: 'home', label: 'Título de Nosotros', key: 'home.aboutTitle', type: 'text', value: 'Nosotros' },
   { group: 'home', label: 'Descripción de Nosotros', key: 'home.aboutDescription', type: 'textarea', value: 'Centro VIAS es un centro diurno sin fines de lucro en Ponce, Puerto Rico. Creamos un entorno inclusivo donde los adultos con discapacidades pueden desarrollar su independencia, participar en actividades grupales y conectar con su comunidad.' },

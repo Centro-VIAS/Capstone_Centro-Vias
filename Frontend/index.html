@@ -240,15 +240,13 @@ nav a.on {
   font-size: 14px;
 }
 
-.hero-copy .photo-placeholder {
+.home-hero-logo {
+  display: block;
+  width: 100%;
   max-width: 460px;
-  min-height: 260px;
-}
-
-.hero-copy .photo-placeholder.has-photo {
-  padding: 0;
-  border: 0;
-  background: none;
+  height: 260px;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .hero-copy p {
@@ -653,8 +651,8 @@ nav a.on {
     width: 108px;
   }
 
-  .hero-copy .photo-placeholder {
-    min-height: 220px;
+  .home-hero-logo {
+    height: 220px;
   }
 
   .about-us {
@@ -812,10 +810,7 @@ nav a:focus-visible {
         <div class="hero-green" aria-hidden="true"></div>
       </div>
       <div class="hero-copy">
-        <figure class="photo-placeholder" data-photo-slot="home-hero" role="img" aria-label="Añade aquí una foto de la comunidad de Centro VIAS">
-          <span>Añade una foto de la comunidad de Centro VIAS</span>
-        </figure>
-        <p data-site-content="home.heroDescription">Un espacio donde los adultos con discapacidades pueden desarrollar una vida inclusiva, aprender y socializar.</p>
+        <img class="home-hero-logo" src="Images/logo.png" alt="Logotipo de Centro VIAS" width="1280" height="1024" />
       </div>
     </section>
 
