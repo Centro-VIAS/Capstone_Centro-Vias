@@ -287,12 +287,6 @@ a:focus-visible,
     padding-bottom: 40px;
 }
 
-.team-section h2 {
-    margin: 0 0 18px;
-    color: var(--ink);
-    font-size: 32px;
-}
-
 .member {
     display: flex;
     flex-direction: column;
@@ -528,5 +522,15 @@ nav a:focus-visible {
     nav a {
         padding: 7px 9px;
         font-size: 13px;
+    }
+}
+
+main.w {
+    padding-bottom: 48px;
+}
+
+@media (max-width: 640px) {
+    main.w {
+        padding-bottom: 32px;
     }
 }
