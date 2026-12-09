@@ -18,6 +18,21 @@ const SLOT_IDS = new Set([
   'donations-feature',
   'contact-feature',
 ]);
+const ACTIVITY_SLOT_IDS = new Set([
+  'activities-cooking',
+  'activities-puzzles',
+  'activities-recreation',
+  'activities-outings',
+]);
+const DYNAMIC_ACTIVITY_SLOT_PATTERN =
+  /^activity-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isActivityPhotoSlot(slot) {
+  return (
+    ACTIVITY_SLOT_IDS.has(slot) ||
+    (typeof slot === 'string' && DYNAMIC_ACTIVITY_SLOT_PATTERN.test(slot))
+  );
+}
 
 const MIME_EXTENSIONS = {
   'image/jpeg': 'jpg',
@@ -54,10 +69,18 @@ export async function onRequestPost(context) {
 
   const slot = form.get('slot');
   const file = form.get('file');
+  const isActivitySlot = typeof slot === 'string' && isActivityPhotoSlot(slot);
   const isTeamProfileSlot =
     typeof slot === 'string' && /^team-profile-[a-zA-Z0-9-]+$/.test(slot);
-  if ((!SLOT_IDS.has(slot) && !isTeamProfileSlot) || !(file instanceof File)) {
+  if (
+    (!SLOT_IDS.has(slot) && !isActivitySlot && !isTeamProfileSlot) ||
+    !(file instanceof File)
+  ) {
     return json({ error: 'Slot o archivo no válido.' }, 400);
+  }
+  const alt = String(form.get('alt') || '').trim();
+  if (isActivitySlot && (!alt || alt.length > 250)) {
+    return json({ error: 'Escribe un texto alternativo de hasta 250 caracteres.' }, 400);
   }
   if (!MIME_EXTENSIONS[file.type]) {
     return json({ error: 'Solo se permiten JPG, PNG, WebP o GIF.' }, 400);
@@ -75,12 +98,14 @@ export async function onRequestPost(context) {
   }
 
   const { manifest, sha } = decodeManifest(manifestFile);
-  if (manifest[slot]?.path) {
+  const activityPhotoId = isActivitySlot ? crypto.randomUUID() : null;
+  const previousEntry = manifest[slot];
+  if (!activityPhotoId && previousEntry?.path) {
     try {
-      const oldFile = await getGitHubFile(config, manifest[slot].path);
+      const oldFile = await getGitHubFile(config, previousEntry.path);
       await deleteGitHubFile(
         config,
-        manifest[slot].path,
+        previousEntry.path,
         oldFile.sha,
         `Remove previous photo for ${slot}`,
       );
@@ -90,7 +115,7 @@ export async function onRequestPost(context) {
   }
 
   const extension = MIME_EXTENSIONS[file.type];
-  const path = `Frontend/Images/photos/${slot}-${crypto.randomUUID()}.${extension}`;
+  const path = `Frontend/Images/photos/${slot}-${activityPhotoId || crypto.randomUUID()}.${extension}`;
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -113,12 +138,21 @@ export async function onRequestPost(context) {
     );
   }
 
+  const newPhoto = {
+    id: activityPhotoId,
+    path: `Images/photos/${path.split('/').pop()}`,
+    alt,
+  };
+  const currentActivityPhotos = Array.isArray(previousEntry)
+    ? previousEntry
+    : previousEntry?.path
+      ? [{ ...previousEntry, id: 'legacy' }]
+      : [];
   const updatedManifest = {
     ...manifest,
-    [slot]: {
-      path: `Images/photos/${path.split('/').pop()}`,
-      alt: String(form.get('alt') || '').trim(),
-    },
+    [slot]: activityPhotoId
+      ? [...currentActivityPhotos, newPhoto]
+      : { path: newPhoto.path, alt },
   };
   await putGitHubFile(
     config,
@@ -128,7 +162,9 @@ export async function onRequestPost(context) {
     sha,
   );
 
-  return json({ ok: true, slot, path: updatedManifest[slot].path }, 200);
+  const result = { ok: true, slot, path: newPhoto.path };
+  if (activityPhotoId) result.id = activityPhotoId;
+  return json(result, 200);
 }
 
 export function onRequest() {

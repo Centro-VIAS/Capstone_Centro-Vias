@@ -3,8 +3,8 @@ async function loadPublicPhotos() {
   try {
     const response = await fetch('/api/photos', { cache: 'no-store' });
     if (response.ok) manifest = await response.json();
-  } catch (_error) {
-    return;
+  } catch (error) {
+    console.error('Could not load public photos:', error);
   }
 
   document.querySelectorAll('[data-photo-slot]').forEach((slot) => {
@@ -32,6 +32,205 @@ async function loadPublicPhotos() {
   });
 
   return manifest;
+}
+
+function getActivityPhotoUrl(path) {
+  return path.startsWith('Images/photos/')
+    ? `/api/photo?path=${encodeURIComponent(path)}`
+    : `/${path}`;
+}
+
+function getActivityPhotos(entry) {
+  const photos = Array.isArray(entry)
+    ? entry
+    : entry?.path
+      ? [{ ...entry, id: 'legacy' }]
+      : [];
+  return photos
+    .filter((photo) => photo && typeof photo.path === 'string')
+    .map((photo, index) => ({
+      id: typeof photo.id === 'string' ? photo.id : `legacy-${index}`,
+      path: photo.path,
+      alt: typeof photo.alt === 'string' ? photo.alt : '',
+    }));
+}
+
+function renderActivityGallery(gallery) {
+  const state = activityGalleryStates.get(gallery);
+  const content = gallery.querySelector('.activity-gallery-content');
+  const navigation = gallery.querySelector('.activity-gallery-navigation');
+  const previousButton = gallery.querySelector('.gallery-previous');
+  const nextButton = gallery.querySelector('.gallery-next');
+  const position = gallery.querySelector('.gallery-position');
+  if (!state || !content || !navigation || !previousButton || !nextButton || !position) return;
+
+  if (state.photos.length === 0) {
+    content.innerHTML = state.placeholder;
+  } else {
+    const photo = state.photos[state.index];
+    const image = document.createElement('img');
+    image.src = getActivityPhotoUrl(photo.path);
+    image.alt = photo.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.width = 1280;
+    image.height = 1024;
+    content.replaceChildren(image);
+  }
+
+  navigation.hidden = false;
+  previousButton.disabled = state.photos.length < 2;
+  nextButton.disabled = state.photos.length < 2;
+  position.textContent = state.photos.length
+    ? `${state.index + 1} de ${state.photos.length}`
+    : 'Sin fotos';
+  if (state.photos.length > 1) {
+    gallery.tabIndex = 0;
+  } else {
+    gallery.removeAttribute('tabindex');
+  }
+
+  const adminPanel = document.querySelector(
+    `[data-activity-photo-admin="${gallery.dataset.activityGallery}"]`,
+  );
+  const removeButton = adminPanel?.querySelector('[data-gallery-remove]');
+  if (removeButton) removeButton.hidden = state.photos.length === 0;
+}
+
+const activityGalleryStates = new WeakMap();
+
+function setupActivityGalleries(manifest) {
+  document.querySelectorAll('[data-activity-gallery]').forEach((gallery) => {
+    const content = gallery.querySelector('.activity-gallery-content');
+    const previousButton = gallery.querySelector('.gallery-previous');
+    const nextButton = gallery.querySelector('.gallery-next');
+    if (!content || !previousButton || !nextButton) return;
+
+    const state = {
+      photos: getActivityPhotos(manifest[gallery.dataset.activityGallery]),
+      index: 0,
+      placeholder: content.innerHTML,
+    };
+    activityGalleryStates.set(gallery, state);
+
+    previousButton.addEventListener('click', () => {
+      state.index = (state.index - 1 + state.photos.length) % state.photos.length;
+      renderActivityGallery(gallery);
+    });
+    nextButton.addEventListener('click', () => {
+      state.index = (state.index + 1) % state.photos.length;
+      renderActivityGallery(gallery);
+    });
+    gallery.addEventListener('keydown', (event) => {
+      if (state.photos.length < 2) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        previousButton.click();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        nextButton.click();
+      }
+    });
+
+    renderActivityGallery(gallery);
+  });
+}
+
+function setupActivityGalleryEditors() {
+  document.querySelectorAll('[data-activity-photo-admin]').forEach((panel) => {
+    const slot = panel.dataset.activityPhotoAdmin;
+    const gallery = [...document.querySelectorAll('[data-activity-gallery]')].find(
+      (candidate) => candidate.dataset.activityGallery === slot,
+    );
+    const fileInput = panel.querySelector('[data-gallery-file]');
+    const altInput = panel.querySelector('[data-gallery-alt]');
+    const uploadButton = panel.querySelector('[data-gallery-upload]');
+    const removeButton = panel.querySelector('[data-gallery-remove]');
+    const status = panel.querySelector('[data-gallery-status]');
+    const state = gallery && activityGalleryStates.get(gallery);
+    if (!gallery || !fileInput || !altInput || !uploadButton || !removeButton || !status || !state) {
+      return;
+    }
+
+    panel.hidden = false;
+    uploadButton.addEventListener('click', async () => {
+      if (!fileInput.reportValidity() || !altInput.reportValidity()) return;
+
+      uploadButton.disabled = true;
+      removeButton.disabled = true;
+      status.textContent = 'Guardando foto...';
+
+      const formData = new FormData();
+      formData.set('slot', slot);
+      formData.set('file', fileInput.files[0]);
+      formData.set('alt', altInput.value.trim());
+
+      try {
+        const response = await fetch('/api/admin/photos/upload', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: formData,
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          status.textContent = result.error || 'No se pudo guardar la foto.';
+          return;
+        }
+        if (typeof result.id !== 'string' || typeof result.path !== 'string') {
+          status.textContent = 'El servidor no devolvió los datos de la foto.';
+          return;
+        }
+
+        state.photos.push({
+          id: result.id,
+          path: result.path,
+          alt: altInput.value.trim(),
+        });
+        state.index = state.photos.length - 1;
+        renderActivityGallery(gallery);
+        fileInput.value = '';
+        altInput.value = '';
+        status.textContent = 'Foto guardada.';
+      } catch (_error) {
+        status.textContent = 'Error de conexión al guardar la foto.';
+      } finally {
+        uploadButton.disabled = false;
+        removeButton.disabled = false;
+      }
+    });
+
+    removeButton.addEventListener('click', async () => {
+      const photo = state.photos[state.index];
+      if (!photo) return;
+
+      uploadButton.disabled = true;
+      removeButton.disabled = true;
+      status.textContent = 'Eliminando foto...';
+      try {
+        const response = await fetch('/api/admin/photos/remove', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slot, photoId: photo.id }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          status.textContent = result.error || 'No se pudo eliminar la foto.';
+          return;
+        }
+
+        state.photos.splice(state.index, 1);
+        state.index = Math.min(state.index, state.photos.length - 1);
+        renderActivityGallery(gallery);
+        status.textContent = 'Foto eliminada.';
+      } catch (_error) {
+        status.textContent = 'Error de conexión al eliminar la foto.';
+      } finally {
+        uploadButton.disabled = false;
+        removeButton.disabled = false;
+      }
+    });
+  });
 }
 
 function injectInlineEditorStyles() {
@@ -220,14 +419,16 @@ function setupAdminNavigation() {
 }
 
 async function initializePhotoManager() {
+  await (window.activityListReady || Promise.resolve());
   const manifest = await loadPublicPhotos();
-  if (!manifest) return;
+  setupActivityGalleries(manifest);
 
   try {
     const session = await fetch('/api/session', { credentials: 'same-origin' });
     if (session.ok) {
       setupAdminNavigation();
       setupInlineEditors(manifest);
+      setupActivityGalleryEditors();
     }
   } catch (_error) {
     // Public visitors keep the normal photo experience.
