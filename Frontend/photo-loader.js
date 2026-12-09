@@ -27,7 +27,8 @@ async function loadPublicPhotos() {
     image.height = 1024;
     image.style.width = '100%';
     image.style.height = '100%';
-    image.style.objectFit = 'cover';
+    image.style.objectFit =
+      slot.dataset.photoSlot === 'donations-feature' ? 'contain' : 'cover';
     slot.classList.add('has-photo');
     slot.appendChild(image);
   });

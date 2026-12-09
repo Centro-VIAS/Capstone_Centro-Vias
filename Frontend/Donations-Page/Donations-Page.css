@@ -160,6 +160,12 @@ nav a.on {
   padding: 12px;
 }
 
+.donation-qr {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  align-self: center;
+}
+
 .impact-story {
   display: flex;
   flex-wrap: wrap;
