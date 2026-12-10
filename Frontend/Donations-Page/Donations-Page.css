@@ -185,6 +185,31 @@ nav a.on {
   width: 100%;
 }
 
+.donation-tutorial-panel #close-donation-tutorial {
+  margin-top: 12px;
+}
+
+.donation-tutorial-panel.is-opening {
+  animation: donation-tutorial-reveal 240ms ease-out both;
+}
+
+@keyframes donation-tutorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donation-tutorial-panel.is-opening {
+    animation: none;
+  }
+}
+
 .impact-story {
   display: flex;
   flex-wrap: wrap;

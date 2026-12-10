@@ -17,12 +17,14 @@ let savingStory = false;
 if (tutorialToggle && tutorialPanel && tutorialVideo && closeTutorialButton) {
   tutorialToggle.addEventListener('click', () => {
     tutorialPanel.hidden = false;
+    tutorialPanel.classList.add('is-opening');
     tutorialToggle.setAttribute('aria-expanded', 'true');
     tutorialVideo.focus();
   });
 
   closeTutorialButton.addEventListener('click', () => {
     tutorialVideo.pause();
+    tutorialPanel.classList.remove('is-opening');
     tutorialPanel.hidden = true;
     tutorialToggle.setAttribute('aria-expanded', 'false');
     tutorialToggle.focus();
