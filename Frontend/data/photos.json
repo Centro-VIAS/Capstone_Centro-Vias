@@ -108,5 +108,12 @@
       "path": "Images/photos/activities-recreation-344e7775-37e2-4f01-8057-de8c43cf3c96.jpg",
       "alt": "Goofy Games"
     }
+  ],
+  "activities-outings": [
+    {
+      "id": "40ed4f4e-f9b9-4c0f-b4a0-3850cd2a3e3a",
+      "path": "Images/photos/activities-outings-40ed4f4e-f9b9-4c0f-b4a0-3850cd2a3e3a.jpg",
+      "alt": "Sitra"
+    }
   ]
 }
