@@ -80,7 +80,6 @@ window.SITE_CONTENT_FIELDS = [
   { group: 'donations', label: 'Título de historia de impacto', key: 'donations.storyTitle', type: 'text', value: 'Una historia de impacto' },
   { group: 'donations', label: 'Cita de impacto', key: 'donations.storyQuote', type: 'textarea', value: '“Breve cita de un familiar o voluntario sobre la diferencia que marca el Centro.”' },
   { group: 'donations', label: 'Autor de la cita', key: 'donations.storyAuthor', type: 'text', value: '— Nombre, familiar' },
-  { group: 'donations', label: 'Historias de impacto adicionales', key: 'donations.impactStories', type: 'impact-stories', value: '[]' },
   { group: 'donations', label: 'Título de otras formas de ayudar', key: 'donations.otherWaysTitle', type: 'text', value: 'Otras formas de ayudar' },
   { group: 'donations', label: 'Descripción de otras formas de ayudar', key: 'donations.otherWaysDescription', type: 'textarea', value: '¿No puedes donar? Ofrece tu tiempo como voluntario o contáctanos.' },
   { group: 'donations', label: 'Botón de voluntariado', key: 'donations.volunteerButtonLabel', type: 'text', value: 'Ser voluntario' },

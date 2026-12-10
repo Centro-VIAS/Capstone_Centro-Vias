@@ -370,45 +370,54 @@ async function removeInlinePhoto(slot) {
   }
 }
 
-function setupInlineEditors(manifest) {
+function setupInlinePhotoEditor(slot, manifest = {}) {
+  if (slot.querySelector('.inline-photo-editor')) return;
+
   injectInlineEditorStyles();
+  slot.style.position = 'relative';
+  const editor = document.createElement('div');
+  editor.className = 'inline-photo-editor';
 
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/jpeg,image/png,image/webp,image/gif';
+  fileInput.hidden = true;
+
+  const addButton = document.createElement('button');
+  addButton.type = 'button';
+  addButton.className = 'inline-add-photo';
+  addButton.textContent = manifest[slot.dataset.photoSlot]?.path ? 'Reemplazar' : 'Añadir';
+
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.className = 'inline-remove-photo remove';
+  removeButton.textContent = 'Eliminar';
+  removeButton.hidden = !manifest[slot.dataset.photoSlot]?.path;
+
+  const status = document.createElement('span');
+  status.className = 'inline-photo-status';
+  status.setAttribute('role', 'status');
+
+  addButton.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (file) uploadInlinePhoto(slot, file);
+  });
+  removeButton.addEventListener('click', () => removeInlinePhoto(slot));
+
+  editor.append(fileInput, addButton, removeButton, status);
+  slot.appendChild(editor);
+}
+
+function setupInlineEditors(manifest) {
   document.querySelectorAll('[data-photo-slot]').forEach((slot) => {
-    slot.style.position = 'relative';
-    const editor = document.createElement('div');
-    editor.className = 'inline-photo-editor';
-
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/jpeg,image/png,image/webp,image/gif';
-    fileInput.hidden = true;
-
-    const addButton = document.createElement('button');
-    addButton.type = 'button';
-    addButton.className = 'inline-add-photo';
-    addButton.textContent = manifest[slot.dataset.photoSlot]?.path ? 'Reemplazar' : 'Añadir';
-
-    const removeButton = document.createElement('button');
-    removeButton.type = 'button';
-    removeButton.className = 'inline-remove-photo remove';
-    removeButton.textContent = 'Eliminar';
-    removeButton.hidden = !manifest[slot.dataset.photoSlot]?.path;
-
-    const status = document.createElement('span');
-    status.className = 'inline-photo-status';
-    status.setAttribute('role', 'status');
-
-    addButton.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (file) uploadInlinePhoto(slot, file);
-    });
-    removeButton.addEventListener('click', () => removeInlinePhoto(slot));
-
-    editor.append(fileInput, addButton, removeButton, status);
-    slot.appendChild(editor);
+    setupInlinePhotoEditor(slot, manifest);
   });
 }
+
+window.setupInlinePhotoEditor = (slot) => {
+  if (slot instanceof HTMLElement) setupInlinePhotoEditor(slot);
+};
 
 function setupAdminNavigation() {
   if (document.querySelector('[data-admin-navigation-link]')) return;

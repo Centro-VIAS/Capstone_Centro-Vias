@@ -41,9 +41,6 @@ const contentGroupDescriptions = {
 const MAX_APPLICATION_OPTIONS = 20;
 const LEGACY_APPLICATION_DESCRIPTION =
   'Una oración sobre lo que pide el formulario, para que las familias sepan qué preparar.';
-const IMPACT_STORY_ID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-let impactStoryEditor = null;
 
 function createApplicationOptionsEditor(field, currentValue) {
   const editor = document.createElement('div');
@@ -144,125 +141,6 @@ function createApplicationOptionsEditor(field, currentValue) {
   addButton.addEventListener('click', () => addOption());
   editor.append(heading, help, list, addButton, serialized);
   return editor;
-}
-
-function createImpactStoriesEditor(field, currentValue) {
-  const editor = document.createElement('div');
-  editor.className = 'site-content-field site-content-field-wide';
-
-  const heading = document.createElement('strong');
-  heading.textContent = field.label;
-  const help = document.createElement('span');
-  help.className = 'mut';
-  help.textContent =
-    'Añade citas y autores. Para subir una foto, abre Donaciones con tu sesión administrativa iniciada.';
-
-  const list = document.createElement('div');
-  list.className = 'impact-story-editor-list';
-  const serialized = document.createElement('input');
-  serialized.type = 'hidden';
-  serialized.name = field.key;
-  serialized.value = '[]';
-
-  const addButton = document.createElement('button');
-  addButton.className = 'btn o';
-  addButton.type = 'button';
-  addButton.textContent = 'Añadir otra historia';
-
-  let stories = [];
-  try {
-    const parsed = JSON.parse(currentValue || '[]');
-    if (Array.isArray(parsed)) {
-      stories = parsed.filter(
-        (story) =>
-          story &&
-          typeof story.id === 'string' &&
-          IMPACT_STORY_ID_PATTERN.test(story.id) &&
-          typeof story.quote === 'string' &&
-          typeof story.author === 'string',
-      );
-    }
-  } catch (error) {
-    console.error('Could not parse saved impact stories:', error);
-  }
-
-  const knownIds = new Set(stories.map((story) => story.id.toLowerCase()));
-
-  function updateSerializedValue() {
-    serialized.value = JSON.stringify(
-      Array.from(list.querySelectorAll('.impact-story-editor-row')).map(
-        (row) => ({
-          id: row.dataset.storyId,
-          quote: row.querySelector('[data-story-quote]').value.trim(),
-          author: row.querySelector('[data-story-author]').value.trim(),
-        }),
-      ),
-    );
-  }
-
-  function addStory(story) {
-    const row = document.createElement('div');
-    row.className = 'impact-story-editor-row';
-    row.dataset.storyId = story.id;
-
-    const quoteLabel = document.createElement('label');
-    quoteLabel.textContent = 'Cita';
-    const quoteInput = document.createElement('textarea');
-    quoteInput.maxLength = 2000;
-    quoteInput.required = true;
-    quoteInput.value = story.quote;
-    quoteInput.dataset.storyQuote = 'true';
-    quoteLabel.appendChild(quoteInput);
-
-    const authorLabel = document.createElement('label');
-    authorLabel.textContent = 'Autor';
-    const authorInput = document.createElement('input');
-    authorInput.type = 'text';
-    authorInput.maxLength = 200;
-    authorInput.required = true;
-    authorInput.value = story.author;
-    authorInput.dataset.storyAuthor = 'true';
-    authorLabel.appendChild(authorInput);
-
-    const removeButton = document.createElement('button');
-    removeButton.type = 'button';
-    removeButton.className = 'btn o';
-    removeButton.textContent = 'Eliminar historia';
-    removeButton.setAttribute('aria-label', 'Eliminar historia de impacto');
-    removeButton.addEventListener('click', () => {
-      row.remove();
-      updateSerializedValue();
-    });
-
-    quoteInput.addEventListener('input', updateSerializedValue);
-    authorInput.addEventListener('input', updateSerializedValue);
-    row.append(quoteLabel, authorLabel, removeButton);
-    list.appendChild(row);
-    updateSerializedValue();
-  }
-
-  stories.forEach((story) => addStory(story));
-  addButton.addEventListener('click', () => {
-    const id = crypto.randomUUID();
-    knownIds.add(id.toLowerCase());
-    addStory({ id, quote: '', author: '' });
-  });
-
-  editor.append(heading, help, list, addButton, serialized);
-  return {
-    element: editor,
-    serialized,
-    getRemovedPhotoSlots() {
-      const currentIds = new Set(
-        Array.from(list.querySelectorAll('.impact-story-editor-row')).map(
-          (row) => row.dataset.storyId.toLowerCase(),
-        ),
-      );
-      return [...knownIds]
-        .filter((id) => !currentIds.has(id))
-        .map((id) => `donations-story-${id}`);
-    },
-  };
 }
 
 function createPendingReview(review) {
@@ -649,7 +527,6 @@ async function moderateReview(review, status, article) {
 
 function renderContentFields(content) {
   originalSiteContent = {};
-  impactStoryEditor = null;
   const groups = new Map();
   for (const field of window.SITE_CONTENT_FIELDS) {
     if (!groups.has(field.group)) groups.set(field.group, []);
@@ -688,16 +565,6 @@ function renderContentFields(content) {
         );
         originalSiteContent[field.key] = serialized.value;
         fieldGrid.appendChild(optionsEditor);
-        continue;
-      }
-
-      if (field.type === 'impact-stories') {
-        impactStoryEditor = createImpactStoriesEditor(
-          field,
-          content[field.key] ?? field.value,
-        );
-        originalSiteContent[field.key] = impactStoryEditor.serialized.value;
-        fieldGrid.appendChild(impactStoryEditor.element);
         continue;
       }
 
@@ -795,32 +662,9 @@ siteContentForm.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'No se pudieron guardar los cambios.');
     }
     Object.assign(originalSiteContent, content);
-    let photoCleanupFailed = false;
-    for (const slot of impactStoryEditor?.getRemovedPhotoSlots() || []) {
-      try {
-        const cleanupResponse = await fetch('/api/admin/photos/remove', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({ slot }),
-        });
-        if (!cleanupResponse.ok) {
-          photoCleanupFailed = true;
-          console.error(`Could not remove photo for ${slot}.`);
-        }
-      } catch (error) {
-        photoCleanupFailed = true;
-        console.error(`Could not remove photo for ${slot}:`, error);
-      }
-    }
-    siteContentStatus.textContent = photoCleanupFailed
-      ? 'Historias guardadas, pero no se pudieron eliminar todas las fotos asociadas.'
-      : 'Cambios guardados. Se mostrarán en las páginas al recargarlas.';
+    siteContentStatus.textContent =
+      'Cambios guardados. Se mostrarán en las páginas al recargarlas.';
     siteContentStatus.classList.add('save-success');
-    if (photoCleanupFailed) {
-      siteContentStatus.classList.add('moderation-error');
-      siteContentStatus.classList.remove('save-success');
-    }
   } catch (error) {
     console.error('Could not save editable site content:', error);
     siteContentStatus.textContent =
