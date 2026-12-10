@@ -82,5 +82,12 @@
   "home-activity": {
     "path": "Images/photos/home-activity-4400c04f-6baf-4593-844c-7b77b7c5e7c0.jpg",
     "alt": ""
-  }
+  },
+  "activities-cooking": [
+    {
+      "id": "f9100019-0277-4efa-9186-e266227fcd38",
+      "path": "Images/photos/activities-cooking-f9100019-0277-4efa-9186-e266227fcd38.jpg",
+      "alt": "Actividad de cocina"
+    }
+  ]
 }
