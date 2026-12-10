@@ -778,6 +778,7 @@ summary:focus-visible {
 }
 
 @media (max-width: 640px) {
+
     .path,
     .panel-body,
     .formcard {
@@ -849,5 +850,15 @@ nav a:focus-visible {
     nav a {
         padding: 7px 9px;
         font-size: 13px;
+    }
+}
+
+main#contenido {
+    padding-bottom: 48px;
+}
+
+@media (max-width: 640px) {
+    main#contenido {
+        padding-bottom: 32px;
     }
 }
