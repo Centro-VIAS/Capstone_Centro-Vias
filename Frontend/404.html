@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Centro VIAS | Página no encontrada</title>
+    <link rel="icon" href="/CentroViasLogo.ico" type="image/x-icon" />
+    <style>
+      :root {
+        --green: #5b9654;
+        --green-dark: #397c43;
+        --blue: #5878f4;
+        --yellow: #e7c927;
+        --cyan: #3ab0f5;
+        --orange: #e8a71e;
+        --ink: #171717;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+      }
+
+      header {
+        border-bottom: 4px solid;
+        border-image: linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--blue),
+            var(--green),
+            var(--yellow),
+            var(--orange)
+          )
+          1;
+      }
+
+      .brand {
+        width: min(1200px, calc(100% - 48px));
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 auto;
+        padding: 10px 0;
+        color: var(--green-dark);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .brand img {
+        display: block;
+        width: auto;
+        height: 68px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      main {
+        width: min(720px, calc(100% - 48px));
+        flex: 1;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 16px;
+        margin: 0 auto;
+        padding: 64px 0;
+        text-align: center;
+      }
+
+      .code {
+        color: var(--green-dark);
+        font-size: clamp(72px, 18vw, 144px);
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(24px, 5vw, 36px);
+      }
+
+      p {
+        margin: 0;
+        color: #4d4d4d;
+      }
+
+      .home-link {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 12px 20px;
+        border-radius: 9px;
+        background: var(--green-dark);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .home-link:hover {
+        background: var(--green);
+      }
+
+      .home-link:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Centro VIAS, inicio">
+        <img src="/Images/cropped-logo.png" alt="" />
+        <span>Centro VIAS</span>
+      </a>
+    </header>
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>Página no encontrada</h1>
+      <p>La dirección que buscas no existe o pudo haber cambiado.</p>
+      <a class="home-link" href="/">Volver al inicio</a>
+    </main>
+  </body>
+</html>

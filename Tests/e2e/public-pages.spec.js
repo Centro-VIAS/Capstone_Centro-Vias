@@ -61,6 +61,38 @@ for (const pageCase of pages) {
   });
 }
 
+test('[ROUTING-ADMIN-CANONICAL-001] Canonical admin route loads its page and assets', async ({ page }) => {
+  const assetStatuses = new Map();
+  page.on('response', (response) => {
+    const path = new URL(response.url()).pathname;
+    if (path.startsWith('/Admin-Login/') || path === '/Images/cropped-logo.png') {
+      assetStatuses.set(path, response.status());
+    }
+  });
+
+  const response = await page.goto('/Admin-Login/');
+  expect(response.status()).toBe(200);
+  expect(page.url()).toMatch(/\/Admin-Login\/$/);
+  await expect(page.getByRole('heading', { name: 'Inicio de sesión de administrador' })).toBeVisible();
+  await expect(page.locator('#loginForm')).toBeVisible();
+  expect(assetStatuses.get('/Admin-Login/Admin-Login.css')).toBe(200);
+  expect(assetStatuses.get('/Admin-Login/Admin-Login.js')).toBe(200);
+  expect(assetStatuses.get('/Images/cropped-logo.png')).toBe(200);
+});
+
+test('[ROUTING-404-001] Lowercase admin and unknown routes return the branded 404', async ({ page }) => {
+  for (const path of ['/admin-login/', '/route-that-does-not-exist/']) {
+    const response = await page.goto(path);
+    expect(response.status()).toBe(404);
+    await expect(page).toHaveTitle('Centro VIAS | Página no encontrada');
+    await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/');
+    expect(
+      await page.locator('.brand img').evaluate((image) => image.naturalWidth > 0),
+    ).toBe(true);
+  }
+});
+
 test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvil tutorial render', async ({ page }) => {
   const storyId = '123e4567-e89b-12d3-a456-426614174000';
   const storyQuote = 'Compartir en comunidad nos ayuda a crecer.';
