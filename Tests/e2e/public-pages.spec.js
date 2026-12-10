@@ -152,6 +152,52 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
   await expect(page.getByRole('button', { name: 'Añadir otra historia' })).toHaveCount(0);
 });
 
+test('[DONATIONS-WISHLIST-001] Amazon wishlist products render as linked images only', async ({ page }) => {
+  const wishlistResponsePromise = page.waitForResponse((response) =>
+    response.url().endsWith('/api/wishlist'),
+  );
+  await page.goto('/Donations-Page/Donations-Page.html');
+  const wishlistResponse = await wishlistResponsePromise;
+  expect(wishlistResponse.status()).toBe(200);
+
+  const products = page.locator('.wishlist-product');
+  await expect(products).toHaveCount(4);
+  const wishlistGrid = page.locator('.wishlist-items');
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const columnCount = await wishlistGrid.evaluate((grid) =>
+      getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length,
+    );
+    expect(columnCount).toBe(2);
+  }
+  await expect(products.nth(0).locator('img')).toHaveAttribute(
+    'src',
+    'https://m.media-amazon.com/images/I/test-product-1.jpg',
+  );
+  await expect(products.nth(0).locator('img')).toHaveAttribute(
+    'alt',
+    'Artículo de prueba 1',
+  );
+  await expect(products.nth(0).locator('a')).toHaveAttribute(
+    'href',
+    'https://www.amazon.com/dp/B000000001',
+  );
+  await expect(products.nth(0).locator('a')).toHaveAttribute(
+    'aria-label',
+    'Comprar Artículo de prueba 1 en Amazon',
+  );
+  await expect(products.nth(0).locator('a')).toHaveAttribute('target', '_blank');
+  await expect(products.nth(0)).toHaveText('');
+  await expect(products.nth(1).locator('img')).toHaveAttribute(
+    'alt',
+    'Artículo de prueba 2',
+  );
+  await expect(page.getByRole('link', { name: 'Ver lista de deseos ↗' })).toHaveAttribute(
+    'href',
+    'https://www.amazon.com/registries/gl/guest-view/39VQICK40TPQM?language=en-US',
+  );
+});
+
 test('[ACTIVITY-CAROUSEL-EMPTY-001] Activity carousel shows a disabled empty state', async ({ page }) => {
   await page.route('**/api/photos', (route) =>
     route.fulfill({

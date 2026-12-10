@@ -1,0 +1,16 @@
+name = "centrovias-wishlist-sync"
+main = "workers/wishlist-sync.mjs"
+compatibility_date = "2026-11-19"
+workers_dev = false
+
+[vars]
+WISHLIST_REGISTRY_ID = "39VQICK40TPQM"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "centroviasdb"
+database_id = "6983edc0-d9a0-4362-ae1e-87a18c3e8048"
+migrations_dir = "migrations"

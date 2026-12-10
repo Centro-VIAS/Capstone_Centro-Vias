@@ -40,6 +40,23 @@ CREATE TABLE site_content (
   content_value TEXT NOT NULL,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE wishlist_products (
+  position INTEGER PRIMARY KEY CHECK (position BETWEEN 1 AND 4),
+  item_id TEXT NOT NULL UNIQUE,
+  asin TEXT,
+  name TEXT NOT NULL,
+  image_url TEXT,
+  price TEXT,
+  amazon_url TEXT NOT NULL,
+  last_synced_at TEXT NOT NULL
+);
+INSERT INTO wishlist_products
+  (position, item_id, asin, name, image_url, price, amazon_url, last_synced_at)
+VALUES
+  (1, 'test-item-1', 'B000000001', 'Artículo de prueba 1', 'https://m.media-amazon.com/images/I/test-product-1.jpg', '$19.99', 'https://www.amazon.com/dp/B000000001', '2026-12-10T00:00:00.000Z'),
+  (2, 'test-item-2', 'B000000002', 'Artículo de prueba 2', 'https://m.media-amazon.com/images/I/test-product-2.jpg', NULL, 'https://www.amazon.com/dp/B000000002', '2026-12-10T00:00:00.000Z'),
+  (3, 'test-item-3', 'B000000003', 'Artículo de prueba 3', NULL, '$29.99', 'https://www.amazon.com/dp/B000000003', '2026-12-10T00:00:00.000Z'),
+  (4, 'test-item-4', 'B000000004', 'Artículo de prueba 4', 'https://m.media-amazon.com/images/I/test-product-4.jpg', '$39.99', 'https://www.amazon.com/dp/B000000004', '2026-12-10T00:00:00.000Z');
 `;
 const skippedReasons = {
   'CONTACT-FORM-001': 'No first-party contact form or submission endpoint exists on Contact & Admissions.',

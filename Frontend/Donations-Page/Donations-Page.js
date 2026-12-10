@@ -9,10 +9,117 @@ const tutorialToggle = document.getElementById('donation-tutorial-toggle');
 const tutorialPanel = document.getElementById('donation-tutorial-panel');
 const tutorialVideo = tutorialPanel?.querySelector('video');
 const closeTutorialButton = document.getElementById('close-donation-tutorial');
+const wishlistItems = document.getElementById('wishlist-items');
 let impactStories = [];
 let editingStoryId = null;
 let adminSession = false;
 let savingStory = false;
+
+function getAllowedUrl(value, isImage = false) {
+  if (typeof value !== 'string' || !value) return null;
+
+  try {
+    const url = new URL(value);
+    const isAmazonHost =
+      url.hostname === 'amazon.com' || url.hostname.endsWith('.amazon.com');
+    const isAmazonImageHost =
+      url.hostname.endsWith('.media-amazon.com') ||
+      url.hostname.endsWith('.ssl-images-amazon.com');
+    if (
+      url.protocol !== 'https:' ||
+      (isImage ? !isAmazonImageHost : !isAmazonHost)
+    ) {
+      return null;
+    }
+    return url.href;
+  } catch (_error) {
+    return null;
+  }
+}
+
+function createWishlistProduct(product) {
+  if (
+    !product ||
+    typeof product.name !== 'string' ||
+    !product.name.trim()
+  ) {
+    return null;
+  }
+
+  const amazonUrl = getAllowedUrl(product.amazonUrl);
+  if (!amazonUrl) return null;
+
+  const article = document.createElement('article');
+  article.className = 'wishlist-product';
+
+  const link = document.createElement('a');
+  link.className = 'wishlist-product-link';
+  link.href = amazonUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', `Comprar ${product.name} en Amazon`);
+
+  const imageUrl = getAllowedUrl(product.imageUrl, true);
+  if (imageUrl) {
+    const image = document.createElement('img');
+    image.src = imageUrl;
+    image.alt = product.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    link.appendChild(image);
+  } else {
+    const imagePlaceholder = document.createElement('div');
+    imagePlaceholder.className = 'wishlist-product-image-placeholder';
+    imagePlaceholder.setAttribute('role', 'img');
+    imagePlaceholder.setAttribute('aria-label', product.name);
+    link.appendChild(imagePlaceholder);
+  }
+
+  article.appendChild(link);
+  return article;
+}
+
+async function initializeWishlist() {
+  if (!wishlistItems) return;
+
+  try {
+    const response = await fetch('/api/wishlist', {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    });
+    let result;
+    try {
+      result = await response.json();
+    } catch (_error) {
+      throw new Error('La respuesta de la lista de deseos no es válida.');
+    }
+    if (!response.ok) {
+      throw new Error(result?.error || 'No se pudo cargar la lista de deseos.');
+    }
+    if (!result || !Array.isArray(result.products)) {
+      throw new Error('La respuesta de la lista de deseos no contiene artículos.');
+    }
+
+    const cards = result.products
+      .slice(0, 4)
+      .map(createWishlistProduct)
+      .filter(Boolean);
+    if (cards.length) {
+      wishlistItems.replaceChildren(...cards);
+    } else {
+      const emptyState = document.createElement('p');
+      emptyState.className = 'wishlist-status';
+      emptyState.textContent = 'No hay artículos disponibles en este momento.';
+      wishlistItems.replaceChildren(emptyState);
+    }
+  } catch (error) {
+    console.error('Could not load synchronized Amazon wishlist:', error);
+    const errorState = document.createElement('p');
+    errorState.className = 'wishlist-status';
+    errorState.textContent = 'No se pudo cargar la lista de deseos ahora.';
+    wishlistItems.replaceChildren(errorState);
+  }
+}
 
 if (tutorialToggle && tutorialPanel && tutorialVideo && closeTutorialButton) {
   tutorialToggle.addEventListener('click', () => {
@@ -252,3 +359,4 @@ async function initializeImpactStories() {
 }
 
 window.donationsStoriesReady = initializeImpactStories();
+window.donationsWishlistReady = initializeWishlist();

@@ -113,13 +113,17 @@
           <p class="mut" data-site-content="donations.wishlistDescription">
             Elige un artículo de nuestra lista y envíalo directamente al Centro.
           </p>
-          <div class="wishlist-items">
-            <div class="ph">Artículo 1</div>
-            <div class="ph">Artículo 2</div>
-            <div class="ph">Artículo 3</div>
-            <div class="ph">Artículo 4</div>
+          <div class="wishlist-items" id="wishlist-items" aria-live="polite">
+            <p class="wishlist-status" role="status">Cargando artículos de Amazon…</p>
           </div>
-          <a class="btn y" href="#" data-site-content="donations.wishlistButtonLabel" data-site-content-href="donations.wishlistUrl" data-site-content-hide-empty>Ver lista de deseos ↗</a>
+          <a
+            class="btn y"
+            href="https://www.amazon.com/registries/gl/guest-view/39VQICK40TPQM?language=en-US"
+            data-site-content="donations.wishlistButtonLabel"
+            data-site-content-href="donations.wishlistUrl"
+            data-site-content-fallback-href="https://www.amazon.com/registries/gl/guest-view/39VQICK40TPQM?language=en-US"
+            data-site-content-hide-empty
+          >Ver lista de deseos ↗</a>
         </div>
       </section>
       <section
