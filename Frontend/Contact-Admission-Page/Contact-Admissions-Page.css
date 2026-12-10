@@ -852,13 +852,3 @@ nav a:focus-visible {
         font-size: 13px;
     }
 }
-
-main#contenido {
-    padding-bottom: 48px;
-}
-
-@media (max-width: 640px) {
-    main#contenido {
-        padding-bottom: 32px;
-    }
-}

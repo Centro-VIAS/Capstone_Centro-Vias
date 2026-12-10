@@ -524,13 +524,3 @@ nav a:focus-visible {
         font-size: 13px;
     }
 }
-
-main.w {
-    padding-bottom: 48px;
-}
-
-@media (max-width: 640px) {
-    main.w {
-        padding-bottom: 32px;
-    }
-}
