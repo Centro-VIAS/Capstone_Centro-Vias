@@ -97,9 +97,15 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
   await expect(story.locator('[data-photo-slot]')).toHaveClass(/has-photo/);
   await expect(story.locator('img')).toHaveCSS('object-fit', 'cover');
   const tutorial = page.locator('.donation-tutorial-video');
-  await expect(
-    page.getByRole('heading', { name: '¿Cómo donar por ATH Móvil?' }),
-  ).toBeVisible();
+  const tutorialToggle = page.getByRole('button', {
+    name: '¿Cómo donar por ATH Móvil?',
+  });
+  await expect(tutorialToggle).toBeVisible();
+  await expect(tutorialToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(tutorial).toBeHidden();
+  await tutorialToggle.click();
+  await expect(tutorialToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(tutorial).toBeVisible();
   await expect(tutorial).toHaveAttribute('controls', '');
   await expect(tutorial.locator('source')).toHaveAttribute(
     'src',
@@ -108,6 +114,9 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
   await expect(
     page.locator('a[href^="https://athmovil.blob.core.windows.net/"]'),
   ).toHaveCount(0);
+  await page.getByRole('button', { name: 'Cerrar tutorial' }).click();
+  await expect(tutorial).toBeHidden();
+  await expect(tutorialToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(page.getByRole('button', { name: 'Añadir otra historia' })).toHaveCount(0);
 });
 

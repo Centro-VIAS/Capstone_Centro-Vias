@@ -181,6 +181,10 @@ nav a.on {
   object-fit: contain;
 }
 
+.donation-tutorial-panel {
+  width: 100%;
+}
+
 .impact-story {
   display: flex;
   flex-wrap: wrap;

@@ -76,17 +76,29 @@
           <div class="ph donation-qr" data-photo-slot="donations-feature">
             [ código QR · nombre de la organización · logotipo de ATH Móvil ]
           </div>
-          <h3 data-site-content="donations.tutorialTitle">¿Cómo donar por ATH Móvil?</h3>
-          <video
-            class="donation-tutorial-video"
-            controls
-            playsinline
-            preload="metadata"
-            aria-label="Tutorial para donar por ATH Móvil"
-          >
-            <source src="/Images/AThTutorial.mp4" type="video/mp4" />
-            Tu navegador no admite la reproducción de videos.
-          </video>
+          <button
+            class="btn"
+            id="donation-tutorial-toggle"
+            type="button"
+            aria-controls="donation-tutorial-panel"
+            aria-expanded="false"
+            data-site-content="donations.tutorialTitle"
+          >¿Cómo donar por ATH Móvil?</button>
+          <div class="donation-tutorial-panel" id="donation-tutorial-panel" hidden>
+            <video
+              class="donation-tutorial-video"
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Tutorial para donar por ATH Móvil"
+            >
+              <source src="/Images/AThTutorial.mp4" type="video/mp4" />
+              Tu navegador no admite la reproducción de videos.
+            </video>
+            <button class="btn o" id="close-donation-tutorial" type="button">
+              Cerrar tutorial
+            </button>
+          </div>
         </div>
         <div
           class="card"

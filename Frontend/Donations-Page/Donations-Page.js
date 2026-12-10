@@ -5,10 +5,29 @@ const storyAdmin = document.querySelector('[data-impact-story-admin]');
 const addStoryButton = document.getElementById('add-impact-story');
 const storyForm = document.getElementById('impact-story-form');
 const storyStatus = document.getElementById('impact-story-status');
+const tutorialToggle = document.getElementById('donation-tutorial-toggle');
+const tutorialPanel = document.getElementById('donation-tutorial-panel');
+const tutorialVideo = tutorialPanel?.querySelector('video');
+const closeTutorialButton = document.getElementById('close-donation-tutorial');
 let impactStories = [];
 let editingStoryId = null;
 let adminSession = false;
 let savingStory = false;
+
+if (tutorialToggle && tutorialPanel && tutorialVideo && closeTutorialButton) {
+  tutorialToggle.addEventListener('click', () => {
+    tutorialPanel.hidden = false;
+    tutorialToggle.setAttribute('aria-expanded', 'true');
+    tutorialVideo.focus();
+  });
+
+  closeTutorialButton.addEventListener('click', () => {
+    tutorialVideo.pause();
+    tutorialPanel.hidden = true;
+    tutorialToggle.setAttribute('aria-expanded', 'false');
+    tutorialToggle.focus();
+  });
+}
 
 function getImpactStories(value) {
   if (typeof value !== 'string' || !value.trim()) return [];
