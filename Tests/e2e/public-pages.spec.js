@@ -103,6 +103,12 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
     'href',
     'https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html',
   );
+  await expect(
+    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
+  ).toHaveAttribute('target', '_blank');
+  await expect(
+    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
+  ).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(page.getByRole('button', { name: 'Añadir otra historia' })).toHaveCount(0);
 });
 

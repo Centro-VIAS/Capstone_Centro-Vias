@@ -135,7 +135,7 @@ Do not place the GitHub token in `.env`, `.dev.vars`, frontend files, or Git.
 6. Confirm GitHub receives commits for each image and `Frontend/data/photos.json`.
 7. Browse the activity carousel as a visitor and confirm visitors can navigate the photos but cannot see activity or photo-management controls.
 8. While signed in, choose **Eliminar foto actual** to remove the displayed photo. The placeholder returns when the last photo is removed.
-9. In the admin dashboard's **Donaciones** section, edit the ATH Móvil URL or add impact stories with a quote and author, then save. Open Donaciones while signed in to add or replace each story's photo; visitors see the stories without the photo controls.
+9. In the admin dashboard's **Donaciones** section, edit the ATH Móvil URL. To create, edit, or remove impact stories, open Donaciones while signed in and use the plus button and story controls. Upload or replace each story's photo from its photo placeholder; visitors see the stories without the administration controls. The ATH Móvil donation button opens its link in a new tab.
 
 ## Session and attempt protection
 

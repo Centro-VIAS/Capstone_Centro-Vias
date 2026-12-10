@@ -83,6 +83,8 @@
             data-site-content-href="donations.athUrl"
             data-site-content-fallback-href="https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html"
             data-site-content-hide-empty
+            target="_blank"
+            rel="noopener noreferrer"
           >Donar con ATH Móvil</a>
         </div>
         <div
@@ -170,6 +172,33 @@
           </p>
         </div>
         <div class="impact-story-list" id="additional-impact-stories"></div>
+        <div class="impact-story-admin" data-impact-story-admin hidden>
+          <button
+            class="btn o impact-story-add"
+            id="add-impact-story"
+            type="button"
+            aria-label="Añadir otra historia"
+          ><span aria-hidden="true">+</span></button>
+          <p class="impact-story-status" id="impact-story-status" role="status" aria-live="polite"></p>
+          <form class="impact-story-form" id="impact-story-form" hidden>
+            <label>
+              Cita
+              <textarea name="quote" maxlength="2000" required></textarea>
+            </label>
+            <label>
+              Autor
+              <input name="author" type="text" maxlength="200" required />
+            </label>
+            <label>
+              Foto (opcional)
+              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+            </label>
+            <div class="impact-story-form-actions">
+              <button class="btn" type="submit">Guardar historia</button>
+              <button class="btn o" id="cancel-impact-story" type="button">Cancelar</button>
+            </div>
+          </form>
+        </div>
       </section>
       <section
         class="card"

@@ -18,18 +18,24 @@ async function signIn(page) {
   await expect(page).toHaveURL(/\/Admin-Login\/dashboard$/);
 }
 
-test('[DONATIONS-IMPACT-STORIES-ADMIN-001] Admin can add an impact story', async ({ page }) => {
+test('[DONATIONS-IMPACT-STORIES-ADMIN-001] Admin can add an impact story on Donations', async ({ page }) => {
   await signIn(page);
 
   const donationsGroup = page.locator('.site-content-group-donations');
   await donationsGroup.locator('summary').click();
-  await donationsGroup.getByRole('button', { name: 'Añadir otra historia' }).click();
+  await expect(
+    donationsGroup.getByText('Historias de impacto adicionales'),
+  ).toHaveCount(0);
 
-  const newStory = donationsGroup.locator('.impact-story-editor-row').last();
-  await newStory.locator('[data-story-quote]').fill('Compartimos nuevas experiencias.');
-  await newStory.locator('[data-story-author]').fill('Una familia');
-  await page.getByRole('button', { name: 'Guardar cambios del sitio' }).click();
-  await expect(page.locator('#site-content-status')).toContainText('Cambios guardados');
+  await page.goto('/Donations-Page/Donations-Page.html');
+  await page.getByRole('button', { name: 'Añadir otra historia' }).click();
+  const storyForm = page.locator('#impact-story-form');
+  await storyForm.locator('[name="quote"]').fill('Compartimos nuevas experiencias.');
+  await storyForm.locator('[name="author"]').fill('Una familia');
+  await storyForm.getByRole('button', { name: 'Guardar historia' }).click();
+  await expect(page.locator('.impact-story-extra')).toContainText(
+    'Compartimos nuevas experiencias.',
+  );
 
   const stories = await page.evaluate(async () => {
     const response = await fetch('/api/admin/site-content', {

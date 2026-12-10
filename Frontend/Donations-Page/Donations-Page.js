@@ -1,5 +1,14 @@
 const IMPACT_STORY_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const storyList = document.getElementById('additional-impact-stories');
+const storyAdmin = document.querySelector('[data-impact-story-admin]');
+const addStoryButton = document.getElementById('add-impact-story');
+const storyForm = document.getElementById('impact-story-form');
+const storyStatus = document.getElementById('impact-story-status');
+let impactStories = [];
+let editingStoryId = null;
+let adminSession = false;
+let savingStory = false;
 
 function getImpactStories(value) {
   if (typeof value !== 'string' || !value.trim()) return [];
@@ -46,13 +55,179 @@ function createImpactStory(story) {
   quote.appendChild(author);
 
   article.append(photo, quote);
+  if (adminSession) {
+    const actions = document.createElement('div');
+    actions.className = 'impact-story-actions';
+
+    const editButton = document.createElement('button');
+    editButton.className = 'btn o';
+    editButton.type = 'button';
+    editButton.textContent = 'Editar historia';
+    editButton.addEventListener('click', () => openStoryForm(story));
+
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'btn o';
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Eliminar historia';
+    deleteButton.addEventListener('click', () => deleteImpactStory(story.id));
+
+    actions.append(editButton, deleteButton);
+    article.appendChild(actions);
+  }
   return article;
 }
 
-window.donationsStoriesReady = window.siteContentReady.then((content) => {
-  const storyList = document.getElementById('additional-impact-stories');
+function renderImpactStories() {
+  if (!storyList) return;
+  storyList.replaceChildren(...impactStories.map(createImpactStory));
+}
+
+function openStoryForm(story = null) {
+  editingStoryId = story?.id || null;
+  storyForm.elements.quote.value = story?.quote || '';
+  storyForm.elements.author.value = story?.author || '';
+  storyForm.elements.photo.value = '';
+  storyStatus.textContent = '';
+  storyForm.hidden = false;
+  addStoryButton.hidden = true;
+  storyForm.elements.quote.focus();
+}
+
+function closeStoryForm() {
+  storyForm.reset();
+  storyForm.hidden = true;
+  addStoryButton.hidden = false;
+  editingStoryId = null;
+  storyStatus.textContent = '';
+}
+
+async function readApiResponse(response, fallbackMessage) {
+  let result;
+  try {
+    result = await response.json();
+  } catch (_error) {
+    throw new Error(fallbackMessage);
+  }
+  if (!response.ok) {
+    throw new Error(result.error || fallbackMessage);
+  }
+  return result;
+}
+
+async function saveImpactStories(stories) {
+  const response = await fetch('/api/admin/site-content', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    body: JSON.stringify({
+      content: { 'donations.impactStories': JSON.stringify(stories) },
+    }),
+  });
+  return readApiResponse(response, 'No se pudo guardar la historia.');
+}
+
+async function uploadImpactStoryPhoto(story, file) {
+  const formData = new FormData();
+  formData.set('slot', `donations-story-${story.id}`);
+  formData.set('file', file);
+  formData.set('alt', `Foto de la historia de impacto de ${story.author}`);
+
+  const response = await fetch('/api/admin/photos/upload', {
+    method: 'POST',
+    credentials: 'same-origin',
+    body: formData,
+  });
+  return readApiResponse(response, 'No se pudo subir la foto.');
+}
+
+async function deleteImpactStory(id) {
+  if (!window.confirm('¿Eliminar esta historia de impacto?')) return;
+  const remainingStories = impactStories.filter((story) => story.id !== id);
+  try {
+    await saveImpactStories(remainingStories);
+    impactStories = remainingStories;
+    renderImpactStories();
+
+    const response = await fetch('/api/admin/photos/remove', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ slot: `donations-story-${id}` }),
+    });
+    await readApiResponse(response, 'No se pudo eliminar la foto asociada.');
+    storyStatus.textContent = 'Historia eliminada.';
+  } catch (error) {
+    console.error('Could not delete impact story:', error);
+    storyStatus.textContent =
+      error.message || 'No se pudo eliminar la historia.';
+  }
+}
+
+async function initializeImpactStories() {
   if (!storyList) return;
 
-  const stories = getImpactStories(content['donations.impactStories']);
-  storyList.replaceChildren(...stories.map(createImpactStory));
-});
+  const contentPromise = window.siteContentReady || Promise.resolve({});
+  const sessionPromise = fetch('/api/session', {
+    credentials: 'same-origin',
+    cache: 'no-store',
+  })
+    .then((response) => response.ok)
+    .catch((error) => {
+      console.error('Could not check the administrator session:', error);
+      return false;
+    });
+  const [content, isAdmin] = await Promise.all([contentPromise, sessionPromise]);
+  impactStories = getImpactStories(content['donations.impactStories']);
+  adminSession = isAdmin;
+  renderImpactStories();
+
+  if (!adminSession || !storyAdmin || !storyForm || !storyStatus) return;
+  storyAdmin.hidden = false;
+  addStoryButton.addEventListener('click', () => openStoryForm());
+  document
+    .getElementById('cancel-impact-story')
+    .addEventListener('click', closeStoryForm);
+
+  storyForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (savingStory) return;
+
+    const quote = storyForm.elements.quote.value.trim();
+    const author = storyForm.elements.author.value.trim();
+    const photo = storyForm.elements.photo.files[0];
+    const story = {
+      id: editingStoryId || crypto.randomUUID(),
+      quote,
+      author,
+    };
+    const nextStories = editingStoryId
+      ? impactStories.map((existing) =>
+          existing.id === editingStoryId ? story : existing,
+        )
+      : [...impactStories, story];
+    let storySaved = false;
+    savingStory = true;
+    storyForm.querySelector('[type="submit"]').disabled = true;
+    storyStatus.textContent = 'Guardando historia...';
+
+    try {
+      await saveImpactStories(nextStories);
+      storySaved = true;
+      impactStories = nextStories;
+      editingStoryId = story.id;
+      renderImpactStories();
+      if (photo) await uploadImpactStoryPhoto(story, photo);
+      window.location.reload();
+    } catch (error) {
+      console.error('Could not save impact story:', error);
+      storyStatus.textContent = storySaved
+        ? `Historia guardada, pero hubo un error al procesar la foto: ${error.message}`
+        : error.message || 'No se pudo guardar la historia.';
+    } finally {
+      savingStory = false;
+      storyForm.querySelector('[type="submit"]').disabled = false;
+    }
+  });
+}
+
+window.donationsStoriesReady = initializeImpactStories();
