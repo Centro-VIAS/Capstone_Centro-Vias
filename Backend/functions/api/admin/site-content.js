@@ -8,6 +8,8 @@ const CONTENT_KEY_PATTERN =
   /^(shared|home|team|activities|donations|contact)\.[a-zA-Z0-9._-]{1,100}$/;
 const ACTIVITY_ITEM_KEY_PATTERN =
   /^activities\.item\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const IMPACT_STORY_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function isValidApplicationOptions(value) {
   let options;
@@ -72,6 +74,38 @@ function isValidActivityItem(key, value) {
   );
 }
 
+function isValidImpactStories(value) {
+  let stories;
+  try {
+    stories = JSON.parse(value);
+  } catch (_error) {
+    return false;
+  }
+
+  if (!Array.isArray(stories)) return false;
+
+  const ids = new Set();
+  return stories.every((story) => {
+    if (
+      !story ||
+      typeof story.id !== 'string' ||
+      !IMPACT_STORY_ID_PATTERN.test(story.id) ||
+      ids.has(story.id.toLowerCase()) ||
+      typeof story.quote !== 'string' ||
+      story.quote.trim().length < 1 ||
+      story.quote.length > 2000 ||
+      typeof story.author !== 'string' ||
+      story.author.trim().length < 1 ||
+      story.author.length > 200
+    ) {
+      return false;
+    }
+
+    ids.add(story.id.toLowerCase());
+    return true;
+  });
+}
+
 async function hasAdminAccess(request, env) {
   return Boolean(await getValidSession(request, env));
 }
@@ -134,6 +168,8 @@ export async function onRequestPost({ request, env }) {
         value.length > MAX_CONTENT_LENGTH ||
         (key.startsWith('activities.item.') &&
           !isValidActivityItem(key, value)) ||
+        (key === 'donations.impactStories' &&
+          !isValidImpactStories(value)) ||
         (key === 'contact.applicationOptions' &&
           !isValidApplicationOptions(value)),
     )

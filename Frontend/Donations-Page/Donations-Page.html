@@ -76,7 +76,14 @@
           <div class="ph donation-qr" data-photo-slot="donations-feature">
             [ código QR · nombre de la organización · logotipo de ATH Móvil ]
           </div>
-          <a class="btn" href="#" data-site-content="donations.athButtonLabel" data-site-content-href="donations.athUrl" data-site-content-hide-empty>Donar con ATH Móvil</a>
+          <a
+            class="btn"
+            href="https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html"
+            data-site-content="donations.athButtonLabel"
+            data-site-content-href="donations.athUrl"
+            data-site-content-fallback-href="https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html"
+            data-site-content-hide-empty
+          >Donar con ATH Móvil</a>
         </div>
         <div
           class="card"
@@ -154,7 +161,7 @@
       >
         <h2 data-site-content="donations.storyTitle">Una historia de impacto</h2>
         <div class="impact-story">
-          <div class="ph impact-photo">
+          <div class="ph impact-photo" data-photo-slot="donations-story" data-image-alt="Foto de historia de impacto">
             [ foto ]
           </div>
           <p class="impact-quote">
@@ -162,6 +169,7 @@
             <b style="font-style: normal; color: var(--gd)" data-site-content="donations.storyAuthor">— Nombre, familiar</b>
           </p>
         </div>
+        <div class="impact-story-list" id="additional-impact-stories"></div>
       </section>
       <section
         class="card"
@@ -225,8 +233,8 @@
       </div>
       <div class="footer-bottom">© Centro VIAS</div>
     </footer>
+    <script src="../site-content.js" defer></script>
     <script src="Donations-Page.js" defer></script>
-  <script src="../site-content.js" defer></script>
-  <script src="../photo-loader.js" defer></script>
+    <script src="../photo-loader.js" defer></script>
   </body>
 </html>

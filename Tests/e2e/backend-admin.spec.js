@@ -18,6 +18,33 @@ async function signIn(page) {
   await expect(page).toHaveURL(/\/Admin-Login\/dashboard$/);
 }
 
+test('[DONATIONS-IMPACT-STORIES-ADMIN-001] Admin can add an impact story', async ({ page }) => {
+  await signIn(page);
+
+  const donationsGroup = page.locator('.site-content-group-donations');
+  await donationsGroup.locator('summary').click();
+  await donationsGroup.getByRole('button', { name: 'Añadir otra historia' }).click();
+
+  const newStory = donationsGroup.locator('.impact-story-editor-row').last();
+  await newStory.locator('[data-story-quote]').fill('Compartimos nuevas experiencias.');
+  await newStory.locator('[data-story-author]').fill('Una familia');
+  await page.getByRole('button', { name: 'Guardar cambios del sitio' }).click();
+  await expect(page.locator('#site-content-status')).toContainText('Cambios guardados');
+
+  const stories = await page.evaluate(async () => {
+    const response = await fetch('/api/admin/site-content', {
+      credentials: 'same-origin',
+    });
+    const result = await response.json();
+    return JSON.parse(result.content['donations.impactStories']);
+  });
+  expect(stories).toHaveLength(1);
+  expect(stories[0]).toMatchObject({
+    quote: 'Compartimos nuevas experiencias.',
+    author: 'Una familia',
+  });
+});
+
 test('[AUTH-UNAUTHORIZED-001] Protected dashboard and admin APIs reject unauthenticated access', async ({ page }) => {
   const protectedRequests = [
     { method: 'get', path: '/api/session' },

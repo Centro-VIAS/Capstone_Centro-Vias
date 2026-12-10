@@ -48,9 +48,15 @@ async function applySiteContent() {
             element.rel = 'noopener noreferrer';
           }
         } else if (typeof value === 'string' && !value.trim()) {
-          element.removeAttribute('href');
-          if (element.hasAttribute('data-site-content-hide-empty')) {
-            element.hidden = true;
+          const fallbackHref = element.dataset.siteContentFallbackHref;
+          if (fallbackHref && isSafeContentUrl(fallbackHref)) {
+            element.hidden = false;
+            element.setAttribute('href', fallbackHref);
+          } else {
+            element.removeAttribute('href');
+            if (element.hasAttribute('data-site-content-hide-empty')) {
+              element.hidden = true;
+            }
           }
         }
       });

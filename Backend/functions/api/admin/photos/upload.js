@@ -16,6 +16,7 @@ const SLOT_IDS = new Set([
   'activities-outings',
   'team-feature',
   'donations-feature',
+  'donations-story',
   'contact-feature',
 ]);
 const ACTIVITY_SLOT_IDS = new Set([
@@ -26,6 +27,8 @@ const ACTIVITY_SLOT_IDS = new Set([
 ]);
 const DYNAMIC_ACTIVITY_SLOT_PATTERN =
   /^activity-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const DYNAMIC_DONATION_STORY_SLOT_PATTERN =
+  /^donations-story-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function isActivityPhotoSlot(slot) {
   return (
@@ -72,8 +75,13 @@ export async function onRequestPost(context) {
   const isActivitySlot = typeof slot === 'string' && isActivityPhotoSlot(slot);
   const isTeamProfileSlot =
     typeof slot === 'string' && /^team-profile-[a-zA-Z0-9-]+$/.test(slot);
+  const isDonationStorySlot =
+    typeof slot === 'string' && DYNAMIC_DONATION_STORY_SLOT_PATTERN.test(slot);
   if (
-    (!SLOT_IDS.has(slot) && !isActivitySlot && !isTeamProfileSlot) ||
+    (!SLOT_IDS.has(slot) &&
+      !isActivitySlot &&
+      !isTeamProfileSlot &&
+      !isDonationStorySlot) ||
     !(file instanceof File)
   ) {
     return json({ error: 'Slot o archivo no válido.' }, 400);

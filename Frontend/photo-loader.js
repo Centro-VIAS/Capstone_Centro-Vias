@@ -327,8 +327,10 @@ async function uploadInlinePhoto(slot, file) {
     image.height = 1024;
     image.style.width = '100%';
     image.style.height = '100%';
-    image.style.objectFit = 'cover';
+    image.style.objectFit =
+      slot.dataset.photoSlot === 'donations-feature' ? 'contain' : 'cover';
     slot.appendChild(image);
+    slot.classList.add('has-photo');
     if (status) status.textContent = 'Guardada';
     const removeButton = slot.querySelector('.inline-remove-photo');
     if (removeButton) removeButton.hidden = false;
@@ -359,6 +361,7 @@ async function removeInlinePhoto(slot) {
     }
 
     slot.querySelectorAll('img').forEach((image) => image.remove());
+    slot.classList.remove('has-photo');
     restorePlaceholder(slot);
     document.querySelectorAll('.inline-photo-editor').forEach((editor) => editor.remove());
     setupInlineEditors({});
@@ -422,6 +425,7 @@ function setupAdminNavigation() {
 
 async function initializePhotoManager() {
   await (window.activityListReady || Promise.resolve());
+  await (window.donationsStoriesReady || Promise.resolve());
   const manifest = await loadPublicPhotos();
   setupActivityGalleries(manifest);
 

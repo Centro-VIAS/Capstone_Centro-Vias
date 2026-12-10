@@ -160,16 +160,16 @@ nav a.on {
   padding: 12px;
 }
 
+.ph.has-photo {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
 .donation-qr {
   width: min(100%, 320px);
   aspect-ratio: 1;
   align-self: center;
-}
-
-.donation-qr.has-photo {
-  border: 0;
-  background: transparent;
-  padding: 0;
 }
 
 .impact-story {
@@ -190,6 +190,18 @@ nav a.on {
   min-width: 0;
   font-size: 18px;
   font-style: italic;
+}
+
+.impact-story-list {
+  display: grid;
+  gap: 16px;
+}
+
+.impact-story-extra {
+  padding: 18px;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: #f9fbf7;
 }
 
 .mut {

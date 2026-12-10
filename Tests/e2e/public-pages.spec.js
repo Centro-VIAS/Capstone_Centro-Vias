@@ -61,6 +61,51 @@ for (const pageCase of pages) {
   });
 }
 
+test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvil link render', async ({ page }) => {
+  const storyId = '123e4567-e89b-12d3-a456-426614174000';
+  const storyQuote = 'Compartir en comunidad nos ayuda a crecer.';
+  await page.route('**/api/site-content', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        content: {
+          'donations.athUrl': '',
+          'donations.impactStories': JSON.stringify([
+            { id: storyId, quote: storyQuote, author: 'Familia VIAS' },
+          ]),
+        },
+      }),
+    }),
+  );
+  await page.route('**/api/photos', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        [`donations-story-${storyId}`]: {
+          path: 'Images/photos/impact-story.png',
+          alt: 'Foto de la historia de impacto de Familia VIAS',
+        },
+      }),
+    }),
+  );
+  await page.goto('/Donations-Page/Donations-Page.html');
+
+  const story = page.locator('.impact-story-extra');
+  await expect(story).toContainText(storyQuote);
+  await expect(story).toContainText('Familia VIAS');
+  await expect(story.locator('[data-photo-slot]')).toHaveClass(/has-photo/);
+  await expect(story.locator('img')).toHaveCSS('object-fit', 'cover');
+  await expect(
+    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
+  ).toHaveAttribute(
+    'href',
+    'https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html',
+  );
+  await expect(page.getByRole('button', { name: 'Añadir otra historia' })).toHaveCount(0);
+});
+
 test('[ACTIVITY-CAROUSEL-EMPTY-001] Activity carousel shows a disabled empty state', async ({ page }) => {
   await page.route('**/api/photos', (route) =>
     route.fulfill({
