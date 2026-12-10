@@ -61,7 +61,7 @@ for (const pageCase of pages) {
   });
 }
 
-test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvil link render', async ({ page }) => {
+test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvil tutorial render', async ({ page }) => {
   const storyId = '123e4567-e89b-12d3-a456-426614174000';
   const storyQuote = 'Compartir en comunidad nos ayuda a crecer.';
   await page.route('**/api/site-content', (route) =>
@@ -70,7 +70,6 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
       contentType: 'application/json',
       body: JSON.stringify({
         content: {
-          'donations.athUrl': '',
           'donations.impactStories': JSON.stringify([
             { id: storyId, quote: storyQuote, author: 'Familia VIAS' },
           ]),
@@ -97,18 +96,18 @@ test('[DONATIONS-IMPACT-STORIES-001] Additional impact stories and the ATH Móvi
   await expect(story).toContainText('Familia VIAS');
   await expect(story.locator('[data-photo-slot]')).toHaveClass(/has-photo/);
   await expect(story.locator('img')).toHaveCSS('object-fit', 'cover');
+  const tutorial = page.locator('.donation-tutorial-video');
   await expect(
-    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
-  ).toHaveAttribute(
-    'href',
-    'https://athmovil.blob.core.windows.net/athmovildeeplinking/Deep-Linking/deep-ios.html',
+    page.getByRole('heading', { name: '¿Cómo donar por ATH Móvil?' }),
+  ).toBeVisible();
+  await expect(tutorial).toHaveAttribute('controls', '');
+  await expect(tutorial.locator('source')).toHaveAttribute(
+    'src',
+    '/Images/AThTutorial.mp4',
   );
   await expect(
-    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
-  ).toHaveAttribute('target', '_blank');
-  await expect(
-    page.getByRole('link', { name: 'Donar con ATH Móvil' }),
-  ).toHaveAttribute('rel', 'noopener noreferrer');
+    page.locator('a[href^="https://athmovil.blob.core.windows.net/"]'),
+  ).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Añadir otra historia' })).toHaveCount(0);
 });
 
