@@ -94,5 +94,12 @@
       "path": "Images/photos/activities-cooking-6c23a4ea-0ed9-4067-8e75-e292a4abdf2c.jpg",
       "alt": "Cocina en grupo"
     }
+  ],
+  "activities-puzzles": [
+    {
+      "id": "48ec1b33-f4be-4fb5-80a0-064a784d99c4",
+      "path": "Images/photos/activities-puzzles-48ec1b33-f4be-4fb5-80a0-064a784d99c4.jpg",
+      "alt": "Rompecabezas"
+    }
   ]
 }
